@@ -1,0 +1,76 @@
+{
+ "product": "aroma room ふわもこワンピース（aroma-room:10000997・着る毛布）",
+ "retrieved": "2026-11-29",
+ "sources": {
+  "caption": "楽天 商品説明（rakuten_probe caption・2026-11-29）",
+  "asp": "販売ページの画像（asp0〜asp28・image.rakuten.co.jp/aroma-room/cabinet/fashon/…fuwamoco01…）",
+  "api": "楽天 商品検索 API（2026-11-29）"
+ },
+ "claims": [
+  {
+   "id": "F1",
+   "text": "着る毛布",
+   "source": "caption「ふわふわもこもこの着る毛布」／asp6「着る毛布」"
+  },
+  {
+   "id": "F2",
+   "text": "起きてサッと羽織って",
+   "source": "caption「起きてサッと羽織って忙しい朝にも大活躍」"
+  },
+  {
+   "id": "F3",
+   "text": "外も内も、ふわふわもこもこ",
+   "source": "caption「外側も肌に触れる内側も、ふわふわもこもこの着る毛布」"
+  },
+  {
+   "id": "F4",
+   "text": "シープタッチ",
+   "source": "caption「シープタッチのふわふわルームウェア」／asp9「ぬくもり続くシープタッチ素材」"
+  },
+  {
+   "id": "F5",
+   "text": "約470g",
+   "source": "asp8「ふわもこワンピース：約470g」"
+  },
+  {
+   "id": "F6",
+   "text": "家事もラクラク",
+   "source": "asp8「軽くて動きやすく家事もラクラク」"
+  },
+  {
+   "id": "F7",
+   "text": "立ち襟にもなる2WAY",
+   "source": "asp20「立ち襟にもなる2WAY仕様」「If you fasten the buttons, it becomes a stand-up collar.」"
+  },
+  {
+   "id": "F8",
+   "text": "両サイドにポケット",
+   "source": "asp21「両サイドにポケットが便利」"
+  },
+  {
+   "id": "F9",
+   "text": "4.66 / 3,364件",
+   "source": "楽天 商品検索 API（2026年11月29日時点）review_avg 4.66・reviews 3364"
+  },
+  {
+   "id": "F10",
+   "text": "ネットに入れて洗濯機で洗える",
+   "source": "caption「洗濯ネットに入れて頂ければ洗濯機でのお洗濯も可能です」"
+  },
+  {
+   "id": "F11",
+   "text": "ふわもこワンピース",
+   "source": "caption「【ふわもこワンピース】」"
+  },
+  {
+   "id": "F12",
+   "text": "ウッドボタン",
+   "source": "asp27「About wood button」"
+  }
+ ],
+ "not_used": {
+  "+4.5℃": "比べた条件が書かれていない＝数字の根拠を画面で示せない",
+  "ランキング・販売枚数・満足度": "自社の調べで条件が無い",
+  "価格": "出さない"
+ }
+}

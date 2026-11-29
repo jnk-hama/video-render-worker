@@ -1,0 +1,91 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。jmas #376 の定期の制作（2026-11-29）・#382 A：服を着た人の実写真（販売ページ）の字の無い範囲を全画面・奥行きで動かす。合成なし・映像なし。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fashion01/fuwamoco01r6t18.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fashion01/fuwamoco01r6t24.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fashion01/fuwamoco01r6t25.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fashion01/fuwamoco01r6t26.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fashion01/fuwamoco01r6t34.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01_r5_bn1r.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01_r5_t01.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5p09.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5p11.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5p13.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5p16.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t02.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t03.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t04.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t05.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t06.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t07r.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t08.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t10.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t12r.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t14.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t17.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t19.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t20.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t21.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t22.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t23.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t33.jpg",
+  "https://image.rakuten.co.jp/aroma-room/cabinet/fashon/fuwamoco01r5t36.jpg"
+ ],
+ "videos": [],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "起きたら、毛布を、そのまま着る。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "外も内も、ふわふわ、もこもこ。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "重さは、約よんひゃくななじゅうグラム。家事も、ラクラク。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ボタンを、とめれば、立ち襟にも。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "両サイドに、ポケット。評価は、よんてんろくろく。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ふわもこワンピース。リンクは、プロフィールから。",
+   "speed": 1.0,
+   "pause": 0.4
+  }
+ ],
+ "prep": [
+  [
+   "base"
+  ]
+ ],
+ "depth": true
+}
