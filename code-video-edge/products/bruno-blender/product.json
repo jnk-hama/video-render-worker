@@ -1,0 +1,968 @@
+{
+ "product_key": "bruno-blender",
+ "template": "kinetic",
+ "name": "マルチスティックブレンダー2",
+ "item_no": "BOE140",
+ "genre": "appliance",
+ "target": {
+  "who": "毎日の料理に",
+  "source": "asp3「毎日の『めんどくさい』を『楽しい』に」（F1）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.0
+ },
+ "brand": {
+  "ground": null,
+  "accent": "#3F7A5A",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1",
+   "voice": "line0.mp3",
+   "say": "毎日のめんどくさいを、楽しいに。",
+   "lead": "毎日の「めんどくさい」を、",
+   "hook": "「楽しい」に。",
+   "note": "※写真は販売ページより。"
+  },
+  {
+   "kind": "S2",
+   "source": "F2,F3",
+   "voice": "line1.mp3",
+   "say": "つぶす、混ぜる、刻む、砕く、泡立てる。1台5役。",
+   "list": "つぶす・混ぜる・刻む・砕く・泡立てる",
+   "hook": "1台5役。"
+  },
+  {
+   "kind": "S3",
+   "source": "F4",
+   "voice": "line2.mp3",
+   "say": "玉ねぎのみじん切りも、あっという間に。",
+   "lead": "玉ねぎのみじん切りも、",
+   "hook": "あっという間に。"
+  },
+  {
+   "kind": "S4",
+   "source": "F5,F6",
+   "voice": "line3.mp3",
+   "say": "重さは、約590グラム。片手で、さっと。",
+   "lead": "重さは",
+   "pre": "約",
+   "big": "590",
+   "unit": "g",
+   "hook": "片手で、さっと。"
+  },
+  {
+   "kind": "S5",
+   "source": "F7",
+   "voice": "line4.mp3",
+   "say": "評価は、4.59。",
+   "score": "4.59",
+   "count_label": "レビュー1,788件",
+   "date": "楽天市場 2026年12月3日時点",
+   "note": "※評価・件数は販売ページの表示です。"
+  },
+  {
+   "kind": "S6",
+   "source": "F9",
+   "voice": "line5.mp3",
+   "say": "ブルーノの、マルチスティックブレンダー。リンクは、プロフィールから。",
+   "head": "マルチスティックブレンダー2",
+   "sub": "BRUNO",
+   "cta": "リンクはプロフィールから",
+   "note": "※価格・在庫・色はリンク先でご確認ください。"
+  }
+ ],
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    3.0
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    4.6
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    3.2
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    4.6
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    3.2
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    4.4
+   ]
+  ],
+  "climax": [
+   "S4",
+   "カタテ"
+  ],
+  "music": {
+   "quiet": [
+    "S3"
+   ],
+   "hush": [
+    [
+     [
+      "cue",
+      "S4",
+      "カタテ",
+      -0.5
+     ],
+     [
+      "cue",
+      "S4",
+      "カタテ",
+      0.02
+     ]
+    ]
+   ]
+  },
+  "events": [
+   {
+    "id": "tano",
+    "at": [
+     "cue",
+     "S1",
+     "タノシ"
+    ],
+    "what": "c1 楽しいに",
+    "sfx": [
+     "bell",
+     1567.98,
+     0.45,
+     1.2
+    ],
+    "band": "high"
+   },
+   {
+    "id": "tsubu",
+    "at": [
+     "cue",
+     "S2",
+     "ツブス"
+    ],
+    "what": "c2 5つの動き",
+    "sfx": [
+     "tick",
+     2600,
+     0.4
+    ],
+    "band": "high"
+   },
+   {
+    "id": "go",
+    "at": [
+     "cue",
+     "S2",
+     "イチダイ"
+    ],
+    "what": "c3 1台5役",
+    "sfx": [
+     "whoosh",
+     0.3,
+     600,
+     5000,
+     0.45
+    ],
+    "band": "high"
+   },
+   {
+    "id": "assa",
+    "at": [
+     "cue",
+     "S3",
+     "アットユウマ"
+    ],
+    "what": "c5 あっという間",
+    "sfx": [
+     "tick",
+     2900,
+     0.45
+    ],
+    "band": "high"
+   },
+   {
+    "id": "go9",
+    "at": [
+     "cue",
+     "S4",
+     "ゴヒャク"
+    ],
+    "what": "c6 590g",
+    "sfx": [
+     "tick",
+     2400,
+     0.5
+    ],
+    "band": "high"
+   },
+   {
+    "id": "katate",
+    "at": [
+     "cue",
+     "S4",
+     "カタテ"
+    ],
+    "what": "c7 片手で（山場）",
+    "sfx": [
+     "impact",
+     1.0,
+     1.6
+    ],
+    "band": "low"
+   },
+   {
+    "id": "hyouka",
+    "at": [
+     "cue",
+     "S5",
+     "ヒョオカ"
+    ],
+    "what": "c8 評価",
+    "sfx": [
+     "whoosh",
+     0.35,
+     400,
+     4000,
+     0.5
+    ],
+    "band": "mid"
+   },
+   {
+    "id": "yon",
+    "at": [
+     "cue",
+     "S5",
+     "ヨンテン"
+    ],
+    "what": "c8 4.59",
+    "sfx": [
+     "bell",
+     2093.0,
+     0.5,
+     1.4
+    ],
+    "band": "high"
+   },
+   {
+    "id": "link",
+    "at": [
+     "cue",
+     "S6",
+     "リンクワ"
+    ],
+    "what": "c11 ボタン",
+    "sfx": [
+     "whoosh",
+     0.4,
+     300,
+     3000,
+     0.5
+    ],
+    "band": "mid"
+   },
+   {
+    "id": "under",
+    "at": [
+     "cue",
+     "S6",
+     "プロフィ"
+    ],
+    "what": "c11 押す",
+    "sfx": [
+     "bell",
+     1318.5,
+     0.4,
+     0.9
+    ],
+    "band": "high-mid"
+   }
+  ],
+  "sustain": [
+   {
+    "id": "room",
+    "from": [
+     "t0",
+     "S3"
+    ],
+    "to": [
+     "t1",
+     "S3"
+    ],
+    "sfx": [
+     "roomtone"
+    ],
+    "over_db": -12.0,
+    "what": "台所の静かな音"
+   }
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00tf8tn.sdgff234.g00tf8tn.sdgfgd8f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbruno-official%2F1702907%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fbruno-official%2Fi%2F10000295%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "bruno-official:10000295",
+ "kinetic": {
+  "clips": {},
+  "seqs": {
+   "hero_in": {
+    "n": 100
+   },
+   "jars_in": {
+    "n": 90
+   },
+   "meat_in": {
+    "n": 90
+   },
+   "carrot_in": {
+    "n": 100
+   },
+   "hand_in": {
+    "n": 120
+   },
+   "colA_in": {
+    "n": 90
+   },
+   "colB_in": {
+    "n": 100
+   },
+   "hero_end": {
+    "n": 120
+   }
+  },
+  "flares": [],
+  "cta": {
+   "s": "${S6.cta}",
+   "at": [
+    "ev",
+    "link",
+    0.3
+   ],
+   "press": [
+    "ev",
+    "under"
+   ]
+  },
+  "hand": 0.6,
+  "shots": [
+   {
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c1",
+    "why": "約束：台所のブレンダーへゆっくり寄る",
+    "prod": [
+     {
+      "seq": "hero_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "cap",
+      "s": "${TARGET}",
+      "x": 64,
+      "y": 232,
+      "fx": "mask",
+      "size": 40
+     },
+     {
+      "c": "k",
+      "chip": true,
+      "k": "h2",
+      "s": "${S1.lead}",
+      "x": 64,
+      "y": 298,
+      "fx": "mask",
+      "size": 50
+     },
+     {
+      "c": "b",
+      "chip": true,
+      "k": "h1",
+      "s": "${S1.hook}",
+      "x": 64,
+      "y": 380,
+      "size": 88,
+      "fx": "rise",
+      "at": [
+       "ev",
+       "tano",
+       -0.15
+      ]
+     },
+     {
+      "c": "k",
+      "chip": true,
+      "k": "note",
+      "s": "${S1.note}",
+      "x": 64,
+      "y": 520,
+      "fx": "cut"
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c2",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "why": "旅：道具の並び（泡立て器・カップ）から引く",
+    "prod": [
+     {
+      "seq": "jars_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "cap",
+      "s": "${S2.list}",
+      "x": 64,
+      "y": 1180,
+      "fx": "rise",
+      "size": 40,
+      "at": [
+       "ev",
+       "tsubu",
+       -0.1
+      ]
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.04,
+      1.0
+     ],
+     "ease": "spring",
+     "dur": 1.0,
+     "bounce": 0.08
+    },
+    "id": "c3",
+    "at": [
+     "ev",
+     "go",
+     -0.1
+    ],
+    "why": "旅：1台5役（全景の写真の右寄り）",
+    "prod": [
+     {
+      "seq": "hero_in",
+      "from": 50,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "cap",
+      "s": "${S2.list}",
+      "x": 64,
+      "y": 1180,
+      "fx": "cut",
+      "size": 40
+     },
+     {
+      "c": "b",
+      "chip": true,
+      "k": "h1",
+      "s": "${S2.hook}",
+      "x": 64,
+      "y": 1250,
+      "size": 110,
+      "fx": "rise"
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c4",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "why": "理由：チョッパーで刻んだ肉へ寄る（ピントが肉に来る）",
+    "prod": [
+     {
+      "seq": "meat_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "h2",
+      "s": "${S3.lead}",
+      "x": 64,
+      "y": 232,
+      "fx": "mask",
+      "size": 52
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c5",
+    "at": [
+     "ev",
+     "assa",
+     -0.15
+    ],
+    "why": "理由：刻んだ人参がボウルへ落ちる所",
+    "prod": [
+     {
+      "seq": "carrot_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "h2",
+      "s": "${S3.lead}",
+      "x": 64,
+      "y": 1180,
+      "fx": "cut",
+      "size": 46
+     },
+     {
+      "c": "b",
+      "chip": true,
+      "k": "h1",
+      "s": "${S3.hook}",
+      "x": 64,
+      "y": 1252,
+      "size": 80,
+      "fx": "rise"
+     }
+    ]
+   },
+   {
+    "x": 0.4,
+    "leak": 0.2,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c6",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "why": "山場の前：音が引いて、片手で持つ所へゆっくり寄る",
+    "prod": [
+     {
+      "seq": "hand_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "lab",
+      "s": "${S4.lead}",
+      "x": 64,
+      "y": 1000,
+      "fx": "mask",
+      "size": 44
+     },
+     {
+      "c": "b",
+      "chip": true,
+      "k": "num",
+      "s": "<small>${S4.pre}</small><span class=\"n\">${S4.big}</span><small>${S4.unit}</small>",
+      "x": 64,
+      "y": 1070,
+      "size": 150,
+      "fx": "rise",
+      "at": [
+       "ev",
+       "go9",
+       -0.25
+      ],
+      "count": {
+       "from": 0,
+       "to": 590,
+       "dur": 0.5
+      }
+     }
+    ]
+   },
+   {
+    "x": 0.3,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.04,
+      1.0
+     ],
+     "ease": "spring",
+     "dur": 1.2,
+     "bounce": 0.1
+    },
+    "id": "c7",
+    "at": [
+     "ev",
+     "katate",
+     -0.15
+    ],
+    "why": "山場の着地：片手で、さっと（同じ写真のさらに寄り）",
+    "prod": [
+     {
+      "seq": "hand_in",
+      "from": 70,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "b",
+      "chip": true,
+      "k": "h1",
+      "s": "${S4.hook}",
+      "x": 64,
+      "y": 1180,
+      "size": 96,
+      "fx": "rise"
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c8",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "why": "証拠：評価（白地の1本）",
+    "prod": [
+     {
+      "seq": "colA_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "cap",
+      "s": "<svg width=\"330\" height=\"62\" viewBox=\"0 0 330 62\"><defs><linearGradient id=\"sg\"><stop offset=\"92.8%\" stop-color=\"#E9B949\"/><stop offset=\"92.8%\" stop-color=\"rgba(28,26,23,.2)\"/></linearGradient></defs><path transform=\"translate(33,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(99,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(165,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(231,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(297,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/></svg>",
+      "x": 480,
+      "y": 300,
+      "fx": "rise"
+     },
+     {
+      "c": "b",
+      "chip": true,
+      "k": "num",
+      "s": "<span class=\"n\">${S5.score}</span>",
+      "x": 490,
+      "y": 380,
+      "size": 140,
+      "fx": "rise",
+      "at": [
+       "ev",
+       "hyouka",
+       0.05
+      ],
+      "count": {
+       "from": 0,
+       "to": 4.59,
+       "dec": 2,
+       "dur": 0.6
+      }
+     },
+     {
+      "c": "k",
+      "chip": true,
+      "k": "cap",
+      "s": "${S5.count_label}",
+      "x": 480,
+      "y": 570,
+      "size": 40,
+      "fx": "mask",
+      "at": [
+       "ev",
+       "hyouka",
+       0.4
+      ]
+     },
+     {
+      "c": "k",
+      "chip": true,
+      "k": "cap",
+      "s": "${S5.date}",
+      "x": 480,
+      "y": 640,
+      "size": 24,
+      "fx": "cut",
+      "at": [
+       "ev",
+       "hyouka",
+       0.4
+      ]
+     },
+     {
+      "c": "k",
+      "chip": true,
+      "k": "note",
+      "s": "${S5.note}",
+      "x": 480,
+      "y": 690,
+      "fx": "cut",
+      "at": [
+       "ev",
+       "hyouka",
+       0.4
+      ]
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c9",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "why": "行動の前：色の並び（名前）",
+    "prod": [
+     {
+      "seq": "colB_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "h1",
+      "s": "${S6.head}",
+      "x": 64,
+      "y": 232,
+      "fx": "mask",
+      "size": 58
+     },
+     {
+      "c": "b",
+      "chip": true,
+      "k": "cap",
+      "s": "${S6.sub}",
+      "x": 64,
+      "y": 330,
+      "fx": "mask",
+      "size": 40
+     }
+    ]
+   },
+   {
+    "x": 0.35,
+    "leak": 0.12,
+    "near": 0,
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "id": "c10",
+    "at": [
+     "ev",
+     "link",
+     -0.1
+    ],
+    "why": "行動：台所の全景へ引いてボタン",
+    "prod": [
+     {
+      "seq": "hero_end",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [
+     {
+      "c": "k",
+      "chip": true,
+      "k": "h1",
+      "s": "${S6.head}",
+      "x": 64,
+      "y": 244,
+      "fx": "cut",
+      "size": 58
+     },
+     {
+      "c": "k",
+      "chip": true,
+      "k": "note",
+      "s": "${S6.note}",
+      "x": 64,
+      "y": 340,
+      "fx": "cut",
+      "at": [
+       "ev",
+       "link",
+       0.3
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

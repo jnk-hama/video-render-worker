@@ -1,0 +1,77 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。jmas #376 の定期の制作（2026-12-03）・#382 A：販売ページの実写真の字の無い範囲を全画面・奥行きで動かす。合成なし・映像なし。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_3/1702907_fv_green.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_02.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_03.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_04.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_05.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_06.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_07.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_08.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_09.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_10.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_11.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_3/1702907_frost_green.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_3/1702907_holiday_co.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2026_1/1702907_page2_13.jpg",
+  "https://image.rakuten.co.jp/bruno-official/cabinet/item/2025_2/brender_tyui.jpg"
+ ],
+ "videos": [],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "毎日のめんどくさいを、楽しいに。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "つぶす、混ぜる、刻む、砕く、泡立てる。いちだい、ごやく。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "玉ねぎのみじん切りも、あっという間に。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "重さは、約ごひゃくきゅうじゅうグラム。片手で、さっと。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、よんてんごーきゅう。",
+   "speed": 1.0,
+   "pause": 0.4
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ブルーノの、マルチスティックブレンダー。リンクは、プロフィールから。",
+   "speed": 1.0,
+   "pause": 0.4
+  }
+ ],
+ "prep": [
+  [
+   "base"
+  ]
+ ],
+ "depth": true
+}
