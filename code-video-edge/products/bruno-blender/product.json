@@ -472,7 +472,7 @@
       "k": "cap",
       "s": "${S2.list}",
       "x": 64,
-      "y": 1180,
+      "y": 300,
       "fx": "rise",
       "size": 40,
       "at": [
@@ -523,7 +523,7 @@
       "k": "cap",
       "s": "${S2.list}",
       "x": 64,
-      "y": 1180,
+      "y": 300,
       "fx": "cut",
       "size": 40
      },
@@ -533,7 +533,7 @@
       "k": "h1",
       "s": "${S2.hook}",
       "x": 64,
-      "y": 1250,
+      "y": 370,
       "size": 110,
       "fx": "rise"
      }
@@ -752,7 +752,7 @@
     "cam": {
      "z": [
       1.0,
-      1.03
+      1.05
      ],
      "ease": "slow"
     },
@@ -761,11 +761,11 @@
      "t0",
      "S5"
     ],
-    "why": "証拠：評価（白地の1本）",
+    "why": "証拠：評価（台所の道具の並び・白地は止まって見えたため）",
     "prod": [
      {
-      "seq": "colA_in",
-      "from": 0,
+      "seq": "jars_in",
+      "from": 30,
       "box": [
        0,
        0,
@@ -781,7 +781,7 @@
       "chip": true,
       "k": "cap",
       "s": "<svg width=\"330\" height=\"62\" viewBox=\"0 0 330 62\"><defs><linearGradient id=\"sg\"><stop offset=\"92.8%\" stop-color=\"#E9B949\"/><stop offset=\"92.8%\" stop-color=\"rgba(28,26,23,.2)\"/></linearGradient></defs><path transform=\"translate(33,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(99,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(165,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(231,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/><path transform=\"translate(297,31) scale(1.35)\" fill=\"url(#sg)\" d=\"M0,-22 L6.5,-7 L22.5,-6.5 L10,3.5 L14,19 L0,10 L-14,19 L-10,3.5 L-22.5,-6.5 L-6.5,-7 Z\"/></svg>",
-      "x": 480,
+      "x": 64,
       "y": 300,
       "fx": "rise"
      },
@@ -790,7 +790,7 @@
       "chip": true,
       "k": "num",
       "s": "<span class=\"n\">${S5.score}</span>",
-      "x": 490,
+      "x": 74,
       "y": 380,
       "size": 140,
       "fx": "rise",
@@ -811,7 +811,7 @@
       "chip": true,
       "k": "cap",
       "s": "${S5.count_label}",
-      "x": 480,
+      "x": 64,
       "y": 570,
       "size": 40,
       "fx": "mask",
@@ -826,7 +826,7 @@
       "chip": true,
       "k": "cap",
       "s": "${S5.date}",
-      "x": 480,
+      "x": 64,
       "y": 640,
       "size": 24,
       "fx": "cut",
@@ -841,7 +841,7 @@
       "chip": true,
       "k": "note",
       "s": "${S5.note}",
-      "x": 480,
+      "x": 64,
       "y": 690,
       "fx": "cut",
       "at": [
@@ -868,7 +868,7 @@
      "t0",
      "S6"
     ],
-    "why": "行動の前：色の並び（名前）",
+    "why": "行動の前：色の並び（字を置かない＝商品が画面いっぱい）",
     "prod": [
      {
       "seq": "colB_in",
@@ -882,28 +882,7 @@
       "backdrop": true
      }
     ],
-    "text": [
-     {
-      "c": "k",
-      "chip": true,
-      "k": "h1",
-      "s": "${S6.head}",
-      "x": 64,
-      "y": 232,
-      "fx": "mask",
-      "size": 58
-     },
-     {
-      "c": "b",
-      "chip": true,
-      "k": "cap",
-      "s": "${S6.sub}",
-      "x": 64,
-      "y": 330,
-      "fx": "mask",
-      "size": 40
-     }
-    ]
+    "text": []
    },
    {
     "x": 0.35,
@@ -948,12 +927,22 @@
       "size": 58
      },
      {
+      "c": "b",
+      "chip": true,
+      "k": "cap",
+      "s": "${S6.sub}",
+      "x": 64,
+      "y": 340,
+      "fx": "mask",
+      "size": 40
+     },
+     {
       "c": "k",
       "chip": true,
       "k": "note",
       "s": "${S6.note}",
       "x": 64,
-      "y": 340,
+      "y": 410,
       "fx": "cut",
       "at": [
        "ev",

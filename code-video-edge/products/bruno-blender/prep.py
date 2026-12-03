@@ -17,7 +17,7 @@ except Exception: FF = os.environ.get("FFMPEG", "ffmpeg")
 A = lambda i: Image.open(os.path.join(src, f"asp{i}.jpg")).convert("RGB")
 if G != "base": sys.exit(f"組の名前が違う: {G}")
 # 1) 縦 9:16 の範囲（元の画素・字の無い所・目で決めた）→ 1080×1920
-SHOTS = {"hero": (1, (560, 0, 1055, 880)), "jars": (1, (1000, 0, 1495, 880)), "meat": (6, (177, 380, 638, 1200)),
+SHOTS = {"hero": (1, (400, 0, 895, 880)), "jars": (1, (1000, 0, 1495, 880)), "meat": (6, (177, 380, 638, 1200)),
          "carrot": (6, (1000, 380, 1475, 1225)), "hand": (7, (500, 390, 976, 1236)), "colA": (12, (60, 650, 594, 1600)),
          "colB": (12, (1040, 650, 1574, 1600))}
 for name, (i, bx) in SHOTS.items():
