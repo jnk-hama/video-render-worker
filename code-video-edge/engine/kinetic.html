@@ -13,6 +13,7 @@
 <script src="edge_tokens.js"></script>
 <script src="motionkit.js"></script>
 <script src="stagekit.js"></script>
+<script src="phosphor.js"></script>
 <style>
   :root { --ink:#1C1A17; --acc:#1F7FBF; --gold:#E9B949; --cream:#FFF6E3; }
   html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#F3EEE6; }
@@ -31,6 +32,8 @@
   .t .c { display:inline-block; overflow:hidden; vertical-align:top; padding:0 .01em .12em; margin-bottom:-.12em; }
   .t .ci { display:inline-block; will-change:transform; }
   .t.flip { perspective:700px; } .t.flip .c { overflow:visible; }
+  .t .ic { display:inline-block; width:1em; height:1em; margin-right:.28em; vertical-align:-.14em; color:var(--acc); transform-origin:50% 60%; }   /* 字の頭のアイコン（Phosphor・#383）：強調色の1点。字より 0.08秒先に弾んで出る */
+  .t .ic svg { display:block; width:100%; height:100%; }
   .h1 { font:900 112px/1.12 "Noto Sans JP"; letter-spacing:.01em; }
   .h2 { font:700 56px/1.2 "Noto Sans JP"; letter-spacing:.03em; }
   .num { font:900 210px/1 "Noto Sans JP"; letter-spacing:-.02em; font-feature-settings:"tnum" 1, "palt" 0; }
@@ -161,9 +164,11 @@ for (const s of SH) {
 
   // ---------- 動く字（#ui）：mask＝1字ずつ下から／flip＝1字ずつ奥から回って起きる／slam＝奥から飛んできてぶつかる（揺れ・色ずれ）／rise／cut ----------
   for (const x of s.text || []) { const a = R(x.at, s.a), zz = x.to ? R(x.to) : s.z, raw = txt(x.s), per = x.fx === "mask" || x.fx === "flip";
-    const html = per ? [...raw.replace(/<[^>]+>/g, "")].map((ch) => `<span class="c"><span class="ci">${ch === " " ? "&nbsp;" : ch}</span></span>`).join("") : raw;
+    if (x.icon && !(window.PH || {})[x.icon]) throw new Error(`${s.id}: アイコン ${x.icon} が phosphor.js に無い（factory/ph_pick.mjs で足す）`);
+    const ich = x.icon ? `<span class="ic"><svg viewBox="0 0 256 256" fill="currentColor">${PH[x.icon]}</svg></span>` : "";
+    const html = ich + (per ? [...raw.replace(/<[^>]+>/g, "")].map((ch) => `<span class="c"><span class="ci">${ch === " " ? "&nbsp;" : ch}</span></span>`).join("") : raw);
     const e = el("div", { class: `t ${x.k} ${x.c || "w"}${x.fx === "flip" ? " flip" : ""}${x.chip ? " chip" : ""}`, style: `left:${x.x}px;top:${x.y}px;${x.size ? `font-size:${x.size}px;` : ""}` }, html);
-    const cis = [...e.querySelectorAll(".ci")], cn = x.count ? e.querySelector(".n") : null, c = x.count;
+    const cis = [...e.querySelectorAll(".ci")], cn = x.count ? e.querySelector(".n") : null, c = x.count, ic = e.querySelector(".ic");
     if (x.count && !cn) throw new Error(`${s.id}: count の字に <span class="n"> が無い`);
     if (x.fx === "slam") SHAKES.push([a + 0.16, x.shake == null ? 16 : x.shake]);
     const sh = x.blob ? el("div", { class: "sh", style: `background:${x.c === "k" ? "rgba(255,250,240,.7)" : `rgba(18,14,10,${typeof x.blob === "number" ? x.blob : 0.55})`}` }, "", $("shade")) : null;
@@ -174,6 +179,7 @@ for (const s of SH) {
       const u = first ? 9 : t - a, out = clamp((t - (zz - 0.12)) / 0.12), o = (x.fx === "cut" || first ? 1 : clamp(u / 0.06)) * (1 - out);
       e.style.opacity = o.toFixed(3); if (sh) sh.style.opacity = o.toFixed(3);
       let tf = "", fl = "";
+      if (ic) { const k = SP(u + 0.08, 0.5, 0.35); ic.style.transform = `scale(${k.toFixed(4)}) rotate(${((1 - k) * -14).toFixed(2)}deg)`; }   // 弾むのは出る時だけ（#355 の決まり）
       // 奥から飛んできてぶつかる：小さい所からバネで大きくなり、行き過ぎて戻る。行き過ぎても右の枠（x 900）を越えない所で止める（セーフ領域・#333）
       if (x.fx === "slam") { const k = SP(u, 0.55, 0.3), mx = Math.max(1, (900 - x.x) / Math.max(1, e.offsetWidth)); tf = `scale(${Math.min(mx, 0.35 + 0.65 * k).toFixed(4)})`; fl = u < 0.18 ? `blur(${(10 * (1 - u / 0.18)).toFixed(2)}px)` : ""; }
       else if (x.fx === "rise") tf = `translateY(${((1 - SP(u, 0.6, 0.25)) * 60).toFixed(2)}px)`;
