@@ -34,6 +34,9 @@
   .t.flip { perspective:700px; } .t.flip .c { overflow:visible; }
   .t .ic { display:inline-block; width:1em; height:1em; margin-right:.28em; vertical-align:-.14em; color:var(--acc); transform-origin:50% 60%; }   /* 字の頭のアイコン（Phosphor・#383）：強調色の1点。字より 0.08秒先に弾んで出る */
   .t .ic svg { display:block; width:100%; height:100%; }
+  /* 字幕（K.native・#384）：伸びている商品動画の字幕の形＝白・太字・黒いふち・画面の中ほどに1行ずつ。札（白い角丸）にしない */
+  .t.subt { left:64px; width:836px; text-align:center; font:900 68px/1.28 "Noto Sans JP"; letter-spacing:.02em; color:#fff; -webkit-text-stroke:13px #17130E; paint-order:stroke fill; text-shadow:0 6px 22px rgba(0,0,0,.35); transform-origin:50% 60%; }
+  .t.subt small { display:block; font:700 30px/1.5 "Noto Sans JP"; -webkit-text-stroke:7px #17130E; letter-spacing:.03em; }
   .h1 { font:900 112px/1.12 "Noto Sans JP"; letter-spacing:.01em; }
   .h2 { font:700 56px/1.2 "Noto Sans JP"; letter-spacing:.03em; }
   .num { font:900 210px/1 "Noto Sans JP"; letter-spacing:-.02em; font-feature-settings:"tnum" 1, "palt" 0; }
@@ -83,7 +86,8 @@ if (P.brand && P.brand.accent) document.documentElement.style.setProperty("--acc
 { const vv = /^voicevox:([^/]+)/.exec((P.prep && P.prep.voice) || ""); if (vv) { const c = document.createElement("div"); c.id = "credit"; c.textContent = `VOICEVOX:${vv[1]}`; document.body.appendChild(c); } }
 
 // ---------- カット：始まり a・終わり z（＝次の始まり）。次が溶けて入る x 秒の間だけ残る ----------
-const XD = 0.12;
+const NV = !!K.native;   // 伸びている実写の商品動画の作り（#384）：切り替えは切るだけ・光漏れ・粒なし・語りの字幕
+const XD = NV ? 0 : 0.12;
 const SH = K.shots.map((s, i) => Object.assign({}, s, { i, a: i === 0 ? 0 : R(s.at) }));
 SH.forEach((s) => { if (s.i > 0 && s.x == null) s.x = XD; });
 SH.forEach((s, i) => { const nx = SH[i + 1]; s.nx = nx; s.z = nx ? nx.a : TL.end + 1; s.zx = s.z + (nx ? nx.x : 0); if (s.z - s.a < 0.3) throw new Error(`カット ${s.id} が短すぎる ${(s.z - s.a).toFixed(2)}秒`); });
@@ -201,9 +205,17 @@ for (const s of SH) {
         e.style.fontWeight = act ? "900" : "500"; e.style.color = act ? "" : (x.c || "w") === "w" ? "#E6DCCF" : "#463F38"; tf += ` translateX(${(14 * kk).toFixed(2)}px)`; e.style.transform = tf; } }); }   // 同梱の太さは 500/700/900 だけ（800 は合成の太字＝点検の豆腐で落ちた）
 }
 
+// ---------- 字幕（K.native・#384）：語りの1行ごとに、その場面の sub を出す（言っている間だけ・次の行で替わる）。手本の2本は字幕＝語りそのもの ----------
+if (NV) TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
+  const a = Math.max(0, v.start - 0.05), z = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
+  const e = el("div", { class: "t subt", style: `top:${K.suby || 1150}px` }, txt(b.sub), $("ui"));
+  U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const k = i === 0 ? 1 : SP(t - a, 0.3, 0.32); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.05)).toFixed(3);
+    e.style.transform = `translateY(${((1 - k) * 22).toFixed(2)}px) scale(${(0.93 + 0.07 * k).toFixed(4)})`; }); });
+
 // ---------- 舞う粒（#near・視差 1.6）：ボケた光の粒。カットの near で濃さを決める。乱数なし（hash） ----------
 { const N = 26, ps = Array.from({ length: N }, (_, k) => sv("circle", { fill: "#FFF4D6", filter: hash(k + 3) > 0.5 ? "url(#nb)" : "" }, $("near")));
-  U.push(() => { const t = T(), s = SH.reduce((a, x) => (t >= x.a ? x : a), SH[0]), dens = s.near == null ? 0.5 : s.near, cam = camOf(s, t);
+  U.push(() => { const t = T(), s = SH.reduce((a, x) => (t >= x.a ? x : a), SH[0]), dens = s.near == null ? (NV ? 0 : 0.5) : s.near, cam = camOf(s, t);
     ps.forEach((p, k) => { const sp = 30 + 50 * hash(k + 11), y = ((hash(k) * 2100 + t * sp) % 2100) - 90, x = hash(k + 5) * 1080 + 40 * Math.sin(t * 0.7 + k), r = 3 + 16 * Math.pow(hash(k + 9), 2.2);
       p.setAttribute("cx", (x - cam.x * 1.6).toFixed(1)); p.setAttribute("cy", (y - cam.y * 1.6).toFixed(1)); p.setAttribute("r", (r * (1 + (cam.z - 1) * 1.6)).toFixed(2));
       p.setAttribute("opacity", (dens * (0.25 + 0.5 * hash(k + 21)) * (0.6 + 0.4 * Math.sin(t * 1.3 + k))).toFixed(3)); }); }); }
@@ -211,7 +223,7 @@ for (const s of SH) {
 // ---------- 質感（#post）：光漏れ（動く暖かい光）・フレアの通過・粒子。周辺の陰りは 22% まで（暗くしない・#366） ----------
 { const L1 = el("div", { class: "leak", style: "width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle, rgba(255,190,110,.55) 0%, rgba(255,150,80,.18) 40%, rgba(255,140,60,0) 70%)" }, "", $("post"));
   const L2 = el("div", { class: "leak", style: "width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle, rgba(255,236,190,.5) 0%, rgba(255,220,160,0) 68%)" }, "", $("post"));
-  U.push(() => { const t = T(), s = SH.reduce((a, x) => (t >= x.a ? x : a), SH[0]), k = s.leak == null ? 0.35 : s.leak;
+  U.push(() => { const t = T(), s = SH.reduce((a, x) => (t >= x.a ? x : a), SH[0]), k = s.leak == null ? (NV ? 0 : 0.35) : s.leak;
     [[L1, -300 + 260 * Math.sin(t * 0.37), -420 + 180 * Math.cos(t * 0.29)], [L2, 520 + 220 * Math.cos(t * 0.31), 1150 + 260 * Math.sin(t * 0.23)]].forEach(([n, x, y], j) => {
       n.style.display = k > 0.01 ? "block" : "none"; n.style.left = x.toFixed(1) + "px"; n.style.top = y.toFixed(1) + "px"; n.style.opacity = (k * (0.7 + 0.3 * Math.sin(t * 0.9 + j * 2))).toFixed(3); }); });
   // フレア：横に長い光の帯と、反対側へ動く輪 3つ（レンズの中の反射）。K.flares の時刻に 0.7秒で横切る

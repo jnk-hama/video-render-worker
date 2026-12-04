@@ -67,8 +67,16 @@ da, db, dc = (np.abs(fr[1:-1] - fr[:-2]).mean((1, 2)), np.abs(fr[2:] - fr[1:-1])
 pops = (np.nonzero((da > 4) & (db > 4) & (dc < 0.35 * np.minimum(da, db)))[0] + 1).tolist()
 R["1コマだけ飛び出すコマ"] = {"ok": not pops, "コマ": pops[:10]}
 # 1コマで画面の 30% 超が変わらない（洪水・アイリスを速く緩めると1コマで画面の半分が変わる・#334。v3 の最大 13.6%／直す前の v4 55.5%）
-chg = (np.abs(fr[1:] - fr[:-1]) > 30).mean((1, 2)); big = [[round((i + 1) / TL["fps"], 3), round(float(chg[i]) * 100, 1)] for i in np.argsort(chg)[::-1][:5] if chg[i] > 0.30]
-R["1コマで画面の30%超が変わらない"] = {"ok": not big, "最大%": round(float(chg.max()) * 100, 1), "越えたコマ": big}
+#   native（#384・切るだけの切り替え）：設計書が決めたカットの頭の ±1.5コマだけは数えない（普通のカットは1コマで全部が替わる）。それ以外のコマは同じ線で見る
+PJ = json.load(open(pj)); KN = PJ.get("kinetic") or {}; CUTS = []
+if KN.get("native"):
+    SC_ = {s["id"]: s for s in TL["scenes"]}; EV_ = {e["id"]: e["t"] for e in TL.get("events", [])}
+    for s in KN["shots"][1:]:
+        a = s.get("at"); CUTS.append(a if isinstance(a, (int, float)) else SC_[a[1]]["t0"] + (a[2] if len(a) > 2 else 0) if a[0] == "t0" else SC_[a[1]]["t1"] + (a[2] if len(a) > 2 else 0) if a[0] == "t1" else EV_[a[1]] + (a[2] if len(a) > 2 else 0))
+    if len(CUTS) != len(KN["shots"]) - 1: sys.exit("カットの時刻が読めない（読まずに合格にしない）")
+atcut = lambda t: any(abs(t - c) <= 1.5 / TL["fps"] for c in CUTS)
+chg = (np.abs(fr[1:] - fr[:-1]) > 30).mean((1, 2)); big = [[round((i + 1) / TL["fps"], 3), round(float(chg[i]) * 100, 1)] for i in np.argsort(chg)[::-1] if chg[i] > 0.30 and not atcut((i + 1) / TL["fps"])][:5]
+R["1コマで画面の30%超が変わらない"] = {"ok": not big, "最大%": round(float(chg.max()) * 100, 1), "越えたコマ": big, "数えないカットの頭": [round(c, 3) for c in CUTS]}
 
 # 7) 音：−14 LUFS・TP ≤ −1・拍の同期（1フレーム以内）・効果音は全体として音楽より下
 e = subprocess.run([FF, "-hide_banner", "-i", V, "-vn", "-af", "loudnorm=print_format=summary", "-f", "null", "-"], capture_output=True, text=True).stderr
