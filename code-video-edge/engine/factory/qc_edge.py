@@ -74,6 +74,17 @@ if KN.get("native"):
     for s in KN["shots"][1:]:
         a = s.get("at"); CUTS.append(a if isinstance(a, (int, float)) else SC_[a[1]]["t0"] + (a[2] if len(a) > 2 else 0) if a[0] == "t0" else SC_[a[1]]["t1"] + (a[2] if len(a) > 2 else 0) if a[0] == "t1" else EV_[a[1]] + (a[2] if len(a) > 2 else 0))
     if len(CUTS) != len(KN["shots"]) - 1: sys.exit("カットの時刻が読めない（読まずに合格にしない）")
+    # 語りと絵を合わせる（#385・オーナー「ナレーションとシーンが合ってない」）：切り替えは「語りの行の頭（場面の切れ目）」か「言葉の頭（score.events の cue）」だけ。
+    #   決めた秒数で切ると、言っている物と違う絵に替わる（v1 は 1.5秒・1.6秒の所で切っていた）
+    HEADS = [s["t0"] for s in TL["scenes"]] + list(EV_.values())
+    off = [[round(c, 3), round(min(abs(c - h) for h in HEADS), 3)] for c in CUTS if min(abs(c - h) for h in HEADS) > 0.12]
+    R["カットは語りか言葉の頭"] = {"ok": not off, "ずれたカット": off, "調べたカット": len(CUTS)}
+    #   絵が先（#385）：カットごとに「この絵の間に言う言葉」says を書き、その時に流れている語りの文に入っていること（絵と言葉の組を、書く時に必ず決める）
+    SAY_ = {b["kind"]: b["say"] for b in PJ["beats"]}; starts = [0.0] + CUTS; nos = []
+    for s, t in zip(KN["shots"], starts):
+        sc = max((x for x in TL["scenes"] if x["t0"] <= t + 0.13), key=lambda x: x["t0"])
+        if not s.get("says") or s["says"] not in SAY_.get(sc["id"], ""): nos.append([s["id"], s.get("says"), sc["id"]])
+    R["絵と語りの組"] = {"ok": not nos, "合わないカット": nos}
 atcut = lambda t: any(abs(t - c) <= 1.5 / TL["fps"] for c in CUTS)
 chg = (np.abs(fr[1:] - fr[:-1]) > 30).mean((1, 2)); big = [[round((i + 1) / TL["fps"], 3), round(float(chg[i]) * 100, 1)] for i in np.argsort(chg)[::-1] if chg[i] > 0.30 and not atcut((i + 1) / TL["fps"])][:5]
 R["1コマで画面の30%超が変わらない"] = {"ok": not big, "最大%": round(float(chg.max()) * 100, 1), "越えたコマ": big, "数えないカットの頭": [round(c, 3) for c in CUTS]}
@@ -86,7 +97,10 @@ if "voice_over_bed_db" in TL["loudness"]:   # 語りの時：声と背景の差�
     R["声と背景の差"] = {"ok": TL["loudness"]["voice_over_bed_db"] >= 9, "dB": TL["loudness"]["voice_over_bed_db"]}
 if tx.get("credit") is not None:   # #308 VOICEVOX の声の時だけ。クレジット「VOICEVOX:話者名」が出ているか
     R["VOICEVOXクレジット"] = {"ok": tx["credit"]["ok"], **{k: v for k, v in tx["credit"].items() if k != "ok"}}
-R["拍の同期"] = {"ok": TL["beat_sync_worst_frames"] <= 1.0, "最大のずれ（フレーム）": TL["beat_sync_worst_frames"], "休符": [b["b"] for b in TL["beats"] if b.get("rest")]}
+if TL.get("music_file"):   # 既製の曲（#386）：120BPM の格子が無い＝拍は測れない。切り替えは「カットは語りか言葉の頭」で見る native の時だけ通す（測らずに合格にしない）
+    R["拍の同期"] = {"ok": bool(KN.get("native")) and "カットは語りか言葉の頭" in R, "既製の曲": TL["music_file"], "見方": "拍ではなく言葉の頭で切る（native）"}
+else:
+    R["拍の同期"] = {"ok": TL["beat_sync_worst_frames"] <= 1.0, "最大のずれ（フレーム）": TL["beat_sync_worst_frames"], "休符": [b["b"] for b in TL["beats"] if b.get("rest")]}
 Lq = TL["loudness"]; R["効果音は音楽より下（全体）"] = {"ok": Lq["sfx_below_music_Leq"], "音楽Leq": Lq["music_Leq_db"], "効果音Leq": Lq["sfx_Leq_db"],
                                               "参考_積算LUFS（ゲートで無音を除く）": {"音楽": Lq["music_stem_I"], "効果音": Lq["sfx_stem_I"]}}
 

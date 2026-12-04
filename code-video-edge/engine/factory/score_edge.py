@@ -140,6 +140,20 @@ music_dry = music.copy()                              # 拍は「残響と声の
 put(music, cr, bt(DROP_B), 0.10, pan=-0.2)
 music = g["reverb"](music, 1.8, 0.22)
 music *= np.clip((END - np.arange(N) / SR) / 0.6, 0, 1)           # 最後の0.6秒で引く
+# 既製の曲（#386・score.music.file＝<声の置き場の隣>/music/ の wav、from＝使い始めの秒）：合成の曲を同じ大きさで置き換える。
+#   by の曲は作者名を music_credit.json に書き、post.py が投稿文に入れる。拍の格子は曲と合わないので拍の点検は使わない
+MF = SC.get("music", {}).get("file")
+if MF:
+    mp = os.path.join(os.path.dirname(os.path.abspath(VDIR)), "music", MF); meta = json.load(open(os.path.splitext(mp)[0] + ".json"))
+    json.dump([meta], open(f"{OUT}/music_credit.json", "w"), ensure_ascii=False, indent=1)   # by（作者名の表記が要る）は post.py が投稿文に書く（#331）
+    subprocess.run([FF, "-v", "error", "-y", "-i", mp, "-ac", "2", "-ar", str(SR), f"{OUT}/music_src.wav"], check=True)
+    sr_, x = wavfile.read(f"{OUT}/music_src.wav"); x = x.astype(np.float64); x = x.T if x.ndim > 1 else np.vstack([x, x])
+    if sr_ != SR: x = signal.resample_poly(x, SR, sr_, axis=1)
+    i0 = int(SC["music"].get("from", 0) * SR); x = x[:2, i0:i0 + N]
+    if x.shape[1] < N: sys.exit(f"曲 {MF} が短い（{x.shape[1] / SR:.1f}秒＜{END}秒）")
+    x *= np.clip(np.arange(N) / SR / 0.05, 0, 1) * np.clip((END - np.arange(N) / SR) / 0.8, 0, 1)
+    x *= np.sqrt(np.mean(music ** 2)) / (np.sqrt(np.mean(x ** 2)) + 1e-12)   # 合成の曲と同じ大きさ（この後の声の下げ・14dB の計算は同じ）
+    music, music_dry = x, x.copy()
 
 # ---------------- 出来事（効果音と絵のきっかけ）。時刻は言葉か場面の切れ目から ----------------
 # 出来事は product.json の score.events を上から順に読む（効果音の合成の順＝並びの順なので、並びを変えると音も変わる）
@@ -227,7 +241,7 @@ envh = np.sqrt(np.convolve(mono ** 2, np.ones(hop * 2) / (hop * 2), "same"))[::h
 beats, worst = [], 0.0
 for b in range(0, END_B):
     t = bt(b)
-    if b > LAST_NOTE_B or inq(b): beats.append({"b": b, "t": t, "frame": fr(t), "rest": True}); continue   # 最後の余韻・静かな場面（音の頭を置いていない拍）
+    if MF or b > LAST_NOTE_B or inq(b): beats.append({"b": b, "t": t, "frame": fr(t), "rest": True}); continue   # 最後の余韻・静かな場面・既製の曲（120BPM の格子に乗っていない＝拍は測らない）
     c = int(t * 1000); lo, hi = max(0, c - 40), min(len(envh), c + 40)
     d = np.diff(envh[lo:hi]); k = lo + int(np.argmax(d)) + 1
     det = k / 1000; err = (det - t) * FPS
@@ -238,7 +252,7 @@ timing = {
     "scenes": [{"id": s, "b0": x0, "b1": x1, "t0": bt(x0), "t1": bt(x1), "f0": fr(bt(x0)), "f1": fr(bt(x1))} for s, x0, x1 in SCENES],
     "voice": VOICE,
     "events": [{"id": e, "t": round(t, 3), "frame": fr(t), "what": w, "sfx": fn is not None, "band": band} for e, t, w, fn, band in EVENTS],
-    "beats": beats, "beat_sync_worst_frames": round(worst, 2),
+    "beats": beats, "beat_sync_worst_frames": round(worst, 2), "music_file": MF,
     "loudness": {"mix_I": final["input_i"], "mix_TP": final["input_tp"], "music_stem_I": stem_m["input_i"], "sfx_stem_I": stem_s["input_i"],
                  "voice_over_bed_db": voice_over_bed,
                  # 積算 LUFS はゲートで無音を除く＝まばらな効果音は「鳴っている間だけ」の大きさになる。全体の取り分は無ゲートの Leq で見る

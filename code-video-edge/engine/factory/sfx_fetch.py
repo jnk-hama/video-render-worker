@@ -88,10 +88,40 @@ def download_wav(item, wav_path, ff):
     os.remove(tmp)
 
 
+def fetch_music(queries, outdir, ff):
+    """音楽（#386）：Openverse の music・30秒〜2分・商用可。1語につき候補3曲（表記不要の cc0/pdm を先に）。
+    曲はこちらでは聞けないので、選ぶのは描画側（テンポ・明るさを数で見る）とオーナーの耳。帰属が要る by は作者名を保存し投稿文に書く"""
+    mdir = os.path.join(outdir, "music"); os.makedirs(mdir, exist_ok=True)
+    for q in queries:
+        try:
+            res = _get_json(API + "?" + urllib.parse.urlencode({"q": q, "license_type": "commercial", "page_size": "20", "category": "music", "length": "medium"})).get("results", [])
+        except Exception as e:
+            sys.exit(f"::error::music: 検索に失敗 {q}: {type(e).__name__}: {e}")
+        ok = [r for r in res if (r.get("license") or "").strip().lower() in ALLOWED and r.get("url")]
+        ok.sort(key=lambda r: (r.get("license") or "").strip().lower() == "by")   # cc0/pdm を先に（並びの中の順は関連度のまま）
+        if not ok: print(f"::warning::music: 商用可の曲が無い: {q}（{len(res)}件）→ 飛ばす"); continue
+        for k, item in enumerate(ok[:3]):
+            slug = f"{slug_of(q)}_{k}"; wav_p = os.path.join(mdir, slug + ".m4a"); src = item["url"]   # 圧縮して返す（wav 10曲で 100MB を越え push が断られた）
+            if not src.startswith("https://"): continue
+            tmp = wav_p + ".src"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": UA}), timeout=120) as r, open(tmp, "wb") as o: o.write(r.read())
+                subprocess.run([ff, "-v", "error", "-y", "-i", tmp, "-vn", "-ac", "2", "-ar", "48000", "-t", "90", "-c:a", "aac", "-b:a", "192k", wav_p], check=True); os.remove(tmp)
+            except Exception as e:
+                print(f"::warning::music: 取り込みに失敗 {src}: {e}"); continue
+            lic = (item.get("license") or "").strip().lower()
+            json.dump({"q": q, "slug": slug, "license": lic, "attribution_required": lic in ATTRIB_REQUIRED, "creator": item.get("creator"), "title": item.get("title"),
+                       "license_url": item.get("license_url"), "foreign_landing_url": item.get("foreign_landing_url"), "url": src, "source": item.get("source"),
+                       "attribution": item.get("attribution"), "duration": item.get("duration"), "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+                      open(os.path.join(mdir, slug + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"music: 取得 {q} ({slug}・{lic}) {item.get('title')} by {item.get('creator')}")
+
+
 def main():
     reqp, outdir = sys.argv[1], sys.argv[2]
     ff = os.environ.get("FFMPEG", "ffmpeg")
     req = json.load(open(reqp, encoding="utf-8"))
+    if req.get("music"): fetch_music(req["music"], outdir, ff)
     queries = req.get("sfx") or []
     if not queries:
         print("sfx: 依頼なし（スキップ）")

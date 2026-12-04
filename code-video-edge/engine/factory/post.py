@@ -6,8 +6,8 @@ P = json.load(open(sys.argv[1])); B = P["beats"]; post = P.get("post", {})
 # #331 帰属表示（CC-BY 等）：所有者名を説明文に記載する。cc0/pdm は記載不要
 credit_lines = []
 if len(sys.argv) > 2:
-    cp = os.path.join(sys.argv[2], "credits.json")
-    if os.path.exists(cp):
+    for cp in (os.path.join(sys.argv[2], f) for f in ("credits.json", "music_credit.json")):   # music_credit＝既製の曲（score_edge・#386）
+        if not os.path.exists(cp): continue
         for c in json.load(open(cp)):
             if c.get("attribution_required"):
                 credit_lines.append(f"音源: {(c.get('title') or '').strip()} by {c.get('creator') or '不明'}（{(c.get('license') or '').upper()}） {c.get('source') or ''}".strip())
