@@ -215,6 +215,31 @@ if (NV) TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (!b || !b.sub) 
     const k = i === 0 ? 1 : SP(t - a, 0.3, 0.32); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.05)).toFixed(3);
     e.style.transform = `translateY(${((1 - k) * 22).toFixed(2)}px) scale(${(0.93 + 0.07 * k).toFixed(4)})`; }); });
 
+// ---------- 評価の星（K.stars・#388）：5つが順に弾んで出る → 金が左から満ちて評価の値ちょうどで止まる（4.67 なら5つ目は 67%）→ 光が1度だけ横切る ----------
+//   値は設計書の beats の rating（字幕の数字と同じ1か所）。字ではない絵なので点検の字の数には入らない。星は字幕の上（黒いふちで写真の上でも読める）
+if (NV && K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.scenes.find((x) => x.id === st.beat);
+  if (!(v > 0 && v <= 5) || !sc) throw new Error(`星：beats ${st.beat} の rating（0〜5）か場面が無い`);
+  const S = st.size || 104, G = Math.round(S * 0.2), W = 5 * S + 4 * G, X0 = Math.round(482 - W / 2), Y0 = st.y || 930, a = R(st.at, sc.t0) + 0.05, z = sc.t1;
+  const P5 = "M12 2.2l2.95 6.02 6.63.96-4.8 4.67 1.13 6.6L12 17.33 6.09 20.45l1.13-6.6-4.8-4.67 6.63-.96z";
+  const svg = sv("svg", { width: W, height: S + 40, viewBox: `0 0 ${W} ${S + 40}`, style: `position:absolute;left:${X0}px;top:${Y0 - 20}px;overflow:visible;visibility:hidden;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))` }, $("ui"));
+  const defs = sv("defs", {}, svg), gr = sv("linearGradient", { id: "stg", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  [["0", "#FFF1B8"], ["0.45", "#FFD24A"], ["1", "#E8A21F"]].forEach(([o, c]) => sv("stop", { offset: o, "stop-color": c }, gr));
+  const shine = sv("linearGradient", { id: "sts", x1: 0, y1: 0, x2: 1, y2: 0 }, defs);
+  [["0", "rgba(255,255,255,0)"], ["0.5", "rgba(255,255,255,.85)"], ["1", "rgba(255,255,255,0)"]].forEach(([o, c]) => sv("stop", { offset: o, "stop-color": c }, shine));
+  const stars = Array.from({ length: 5 }, (_, i) => { const cx = i * (S + G) + S / 2, cy = 20 + S / 2, g = sv("g", {}, svg);
+    sv("path", { d: P5, fill: "rgba(23,19,14,.42)", stroke: "#17130E", "stroke-width": 1.15, "stroke-linejoin": "round" }, g);   // 地の星（暗い半透明＝満ちていない所が見分けられる・黒いふち）
+    const cp = sv("clipPath", { id: `stc${i}` }, defs), cr = sv("rect", { x: 2, y: 0, width: 0, height: 24 }, cp);
+    sv("path", { d: P5, fill: "url(#stg)", "clip-path": `url(#stc${i})` }, g);   // 金（満ちた分だけ）
+    const sh = sv("rect", { x: -10, y: 0, width: 8, height: 24, fill: "url(#sts)", "clip-path": `url(#stk${i})`, opacity: 0 }, g);
+    const kp = sv("clipPath", { id: `stk${i}` }, defs); sv("path", { d: P5 }, kp);
+    return { g, cr, sh, cx, cy }; });
+  U.push(() => { const t = T(), on = t >= a - 0.05 && t < z; svg.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const fill = v * E.outQuart(clamp((t - a - 0.35) / 0.75)), gl = (t - a - 1.25) / 0.6;
+    stars.forEach((s, i) => { const k = SP(t - a - 0.07 * i, 0.42, 0.38), sk = (S / 24) * k;
+      s.g.setAttribute("transform", `translate(${s.cx.toFixed(2)},${s.cy.toFixed(2)}) scale(${sk.toFixed(4)}) translate(-12,-12)`);
+      s.cr.setAttribute("width", (20 * clamp(fill - i) + (fill - i > 0 ? 2 : 0)).toFixed(3));   // 星の幅（x 2〜22）の中で満ちる
+      const on2 = gl > 0 && gl < 1 && fill - i > 0; s.sh.setAttribute("opacity", on2 ? "1" : "0"); if (on2) s.sh.setAttribute("x", (-10 + 44 * gl - i * 2).toFixed(2)); }); }); }
+
 // ---------- 舞う粒（#near・視差 1.6）：ボケた光の粒。カットの near で濃さを決める。乱数なし（hash） ----------
 { const N = 26, ps = Array.from({ length: N }, (_, k) => sv("circle", { fill: "#FFF4D6", filter: hash(k + 3) > 0.5 ? "url(#nb)" : "" }, $("near")));
   U.push(() => { const t = T(), s = SH.reduce((a, x) => (t >= x.a ? x : a), SH[0]), dens = s.near == null ? (NV ? 0 : 0.5) : s.near, cam = camOf(s, t);
