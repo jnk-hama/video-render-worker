@@ -94,7 +94,8 @@ def fetch_music(queries, outdir, ff):
     mdir = os.path.join(outdir, "music"); os.makedirs(mdir, exist_ok=True)
     for q in queries:
         try:
-            res = _get_json(API + "?" + urllib.parse.urlencode({"q": q, "license_type": "commercial", "page_size": "20", "category": "music", "length": "medium"})).get("results", [])
+            res = _get_json(API + "?" + urllib.parse.urlencode({"q": q, "license": "cc0,pdm", "page_size": "20", "category": "music"})).get("results", [])   # 表記不要を先に探す（#386）
+            if not res: res = _get_json(API + "?" + urllib.parse.urlencode({"q": q, "license_type": "commercial", "page_size": "20", "category": "music", "length": "medium"})).get("results", [])
         except Exception as e:
             sys.exit(f"::error::music: 検索に失敗 {q}: {type(e).__name__}: {e}")
         ok = [r for r in res if (r.get("license") or "").strip().lower() in ALLOWED and r.get("url")]

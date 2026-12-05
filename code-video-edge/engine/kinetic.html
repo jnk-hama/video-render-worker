@@ -36,6 +36,7 @@
   .t .ic svg { display:block; width:100%; height:100%; }
   /* 字幕（K.native・#384）：伸びている商品動画の字幕の形＝白・太字・黒いふち・画面の中ほどに1行ずつ。札（白い角丸）にしない */
   .t.subt { left:64px; width:836px; text-align:center; font:900 68px/1.28 "Noto Sans JP"; letter-spacing:.02em; color:#fff; -webkit-text-stroke:13px #17130E; paint-order:stroke fill; text-shadow:0 6px 22px rgba(0,0,0,.35); transform-origin:50% 60%; }
+  .t.subt b { font-weight:900; color:var(--hl, #FFD84A); }   /* 字幕の中の鍵の言葉（数字・物の名前）だけ差し色（#387）。1行に1か所まで */
   .t.subt small { display:block; font:700 30px/1.5 "Noto Sans JP"; -webkit-text-stroke:7px #17130E; letter-spacing:.03em; }
   .h1 { font:900 112px/1.12 "Noto Sans JP"; letter-spacing:.01em; }
   .h2 { font:700 56px/1.2 "Noto Sans JP"; letter-spacing:.03em; }
@@ -104,6 +105,7 @@ const camOf = (s, t) => {
   const k = c.ease === "spring" ? SP(u, dur, c.bounce == null ? 0.22 : c.bounce) : c.ease === "slow" ? E.outQuart(u / D) : E.outExpo(u / dur);
   const L = (v, d) => (v ? lerp(v[0], v[1], k) : d);
   let z = L(c.z, 1.04), x = L(c.x, 0), y = L(c.y, 0), r = L(c.r, 0), blur = 0;
+  if (NV && K.punch && s.i > 0 && u >= 0) z *= 1 + K.punch * (1 - SP(u, 0.35, 0));   // native のパンチ（#387）：切った瞬間だけ少し寄っていて 0.35秒で戻る（言葉の頭に勢い）
   // マッチカット：入る側は前の勢いを初速に（zoom＝寄った所から少し戻って止まる・spin＝前の回転から 0 へ）
   if (s.mx && t >= s.a) { const q = 1 - SP(u, 0.5, 0.18); if (s.mx === "zoom") { z *= 1 + 0.28 * q; blur += 9 * q; } if (s.mx === "spin") r += -9 * q; }
   // 出る側：次が zoom なら最後の 0.22秒で加速して寄る・spin なら回りだす（ぶれは描く側の SUB で付く）
