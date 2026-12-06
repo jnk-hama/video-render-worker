@@ -1,0 +1,102 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。jmas #384 native：商品は販売ページの実物の写真だけ。全画面2枚は奥行きで動かし、他は帯＋同じ写真のぼかし背景。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_1.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_10.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_12.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_14.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_14a.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_2.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_3.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_4.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden/bousuiburasi_8.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_3.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_4.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_5.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_6.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b1.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b2.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b3.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b4.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b5.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b6.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_t_pc_b7.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_tt_1.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_ttpc_1.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_ttpc_2.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/etc_kaden2/bousuiburasi_ttpc_3.jpg"
+ ],
+ "videos": [],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "お風呂掃除、もうゴシゴシしない。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "押し付けても、回転が止まらない。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "浴槽も、窓のサッシも、床も。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "キッチンの焦げつきも。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "水に強い、アイピーエックスなな。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "丸くて、手になじむ。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.41。レビュー、417件。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "プラスマイナスゼロの、コードレス電動ブラシ。リンクは、プロフィールから。",
+   "speed": 1.12,
+   "pause": 0.15
+  }
+ ],
+ "prep": [
+  [
+   "base"
+  ]
+ ],
+ "depth": true
+}

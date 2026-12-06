@@ -1,0 +1,625 @@
+{
+ "product_key": "pmz-brush",
+ "template": "kinetic",
+ "name": "コードレス電動ブラシ",
+ "item_no": "XJR-J010",
+ "genre": "cleaning",
+ "target": {
+  "who": "お風呂掃除",
+  "source": "商品名「…お風呂掃除 防水 ハンディ…」（F14）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.12
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F3,F14",
+   "voice": "line0.mp3",
+   "say": "お風呂掃除、もうゴシゴシしない。",
+   "sub": "お風呂掃除<br>もう<b>ゴシゴシ</b>しない<small>※写真は販売ページより。</small>"
+  },
+  {
+   "kind": "S2",
+   "source": "F2",
+   "voice": "line1.mp3",
+   "say": "押し付けても、回転が止まらない。",
+   "sub": "押し付けても<br>回転が<b>止まらない</b>"
+  },
+  {
+   "kind": "S3",
+   "source": "F5,F7,F4",
+   "voice": "line2.mp3",
+   "say": "浴槽も、窓のサッシも、床も。",
+   "sub": "浴槽も、窓のサッシも<br><b>床</b>も"
+  },
+  {
+   "kind": "S4",
+   "source": "F6",
+   "voice": "line3.mp3",
+   "say": "キッチンの焦げつきも。",
+   "sub": "キッチンの<b>焦げつき</b>も"
+  },
+  {
+   "kind": "S5",
+   "source": "F8",
+   "voice": "line4.mp3",
+   "say": "水に強い、アイピーエックスなな。",
+   "sub": "水に強い<b>IPX7</b>"
+  },
+  {
+   "kind": "S6",
+   "source": "F12",
+   "voice": "line5.mp3",
+   "say": "丸くて、手になじむ。",
+   "sub": "丸くて<b>手になじむ</b>"
+  },
+  {
+   "kind": "S7",
+   "source": "F13",
+   "voice": "line6.mp3",
+   "say": "評価は、4.41。レビュー、417件。",
+   "sub": "評価<b>4.41</b><small>レビュー417件・楽天市場 2026年12月6日時点<br>※評価・件数は販売ページの表示です。</small>",
+   "rating": "4.41"
+  },
+  {
+   "kind": "S8",
+   "source": "F11",
+   "voice": "line7.mp3",
+   "say": "プラスマイナスゼロの、コードレス電動ブラシ。リンクは、プロフィールから。",
+   "sub": "±0<br>コードレス電動ブラシ<small>リンクはプロフィールから<br>※価格・在庫はリンク先でご確認ください。</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#5E6B57",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00qb0ln.sdgfff32.g00qb0ln.sdgfgbc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Froomy%2Fpmz24apr23h01%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Froomy%2Fi%2F10016061%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "roomy:10016061",
+ "kinetic": {
+  "native": true,
+  "suby": 1060,
+  "punch": 0.03,
+  "hand": 0.6,
+  "flares": [],
+  "seqs": {
+   "scrub_in": {
+    "n": 90
+   },
+   "press_in": {
+    "n": 90
+   }
+  },
+  "clips": {},
+  "shots": [
+   {
+    "id": "c1",
+    "says": "お風呂掃除",
+    "why": "タイルを泡で洗う手（寄る）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "seq": "scrub_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c2",
+    "says": "押し付けても",
+    "why": "浴室の床に押し付ける手（少し引く）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "seq": "press_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S2"
+    ]
+   },
+   {
+    "id": "c3",
+    "says": "回転が止まらない",
+    "why": "泡の中で回るブラシの寄り",
+    "at": [
+     "ev",
+     "kaiten"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_foam.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_foam.jpg",
+      "box": [
+       -20,
+       370,
+       1120,
+       562
+      ],
+      "box2": [
+       -70,
+       342,
+       1220,
+       618
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c4",
+    "says": "浴槽も",
+    "why": "言った順に、浴槽→サッシ→床の帯が出る",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "img": "b_tub.jpg",
+      "box": [
+       0,
+       0,
+       1080,
+       636
+      ],
+      "rise": 120,
+      "at": [
+       "t0",
+       "S3"
+      ],
+      "backdrop": true
+     },
+     {
+      "img": "b_sash.jpg",
+      "box": [
+       0,
+       642,
+       1080,
+       636
+      ],
+      "rise": 120,
+      "at": [
+       "ev",
+       "sasshi",
+       -0.05
+      ],
+      "backdrop": true
+     },
+     {
+      "img": "b_floor.jpg",
+      "box": [
+       0,
+       1284,
+       1080,
+       636
+      ],
+      "rise": 120,
+      "at": [
+       "ev",
+       "yuka",
+       -0.05
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "far": {
+     "img": "b_tub.jpg",
+     "blur": [
+      34,
+      34
+     ]
+    }
+   },
+   {
+    "id": "c5",
+    "says": "焦げつきも",
+    "why": "流しで焦げを落とす",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_koge.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_koge.jpg",
+      "box": [
+       -20,
+       370,
+       1120,
+       562
+      ],
+      "box2": [
+       -70,
+       342,
+       1220,
+       618
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c6",
+    "says": "水に強い",
+    "why": "水をかけても動く",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_water.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_water.jpg",
+      "box": [
+       -20,
+       340,
+       1120,
+       618
+      ],
+      "box2": [
+       -70,
+       312,
+       1220,
+       674
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c7",
+    "says": "手になじむ",
+    "why": "両手で持つ丸いかたち",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_hold.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_hold.jpg",
+      "box": [
+       -20,
+       370,
+       1120,
+       562
+      ],
+      "box2": [
+       -70,
+       342,
+       1220,
+       618
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c8",
+    "says": "評価は",
+    "why": "タイルの台に置いた本体＋評価の星",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_hero.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_hero.jpg",
+      "box": [
+       -20,
+       90,
+       1120,
+       936
+      ],
+      "box2": [
+       -70,
+       62,
+       1220,
+       992
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c9",
+    "says": "コードレス電動ブラシ",
+    "why": "台所の全体（蛇口と本体・横長）＝評価の寄りと違う構図",
+    "at": [
+     "t0",
+     "S8"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_kitchen.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_kitchen.jpg",
+      "box": [
+       -30,
+       420,
+       1140,
+       457
+      ],
+      "box2": [
+       -90,
+       396,
+       1260,
+       505
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c10",
+    "says": "リンクは",
+    "why": "2色（ホワイト・ブラウングレー）で終わる",
+    "at": [
+     "ev",
+     "link"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_colors.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_colors.jpg",
+      "box": [
+       -20,
+       330,
+       1120,
+       496
+      ],
+      "box2": [
+       -70,
+       305,
+       1220,
+       546
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   }
+  ],
+  "stars": {
+   "beat": "S7",
+   "at": [
+    "t0",
+    "S7"
+   ]
+  }
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.2
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    2.0
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    2.4
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    1.6
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    1.8
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    1.6
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    2.4
+   ],
+   [
+    "S8",
+    "line7.mp3",
+    3.0
+   ]
+  ],
+  "climax": [
+   "S3",
+   "ユカ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": []
+  },
+  "events": [
+   {
+    "id": "kaiten",
+    "at": [
+     "cue",
+     "S2",
+     "カイテン"
+    ],
+    "what": "回転"
+   },
+   {
+    "id": "sasshi",
+    "at": [
+     "cue",
+     "S3",
+     "サッシ"
+    ],
+    "what": "サッシ"
+   },
+   {
+    "id": "yuka",
+    "at": [
+     "cue",
+     "S3",
+     "ユカ"
+    ],
+    "what": "床"
+   },
+   {
+    "id": "link",
+    "at": [
+     "cue",
+     "S8",
+     "リンクワ"
+    ],
+    "what": "リンク"
+   }
+  ],
+  "sustain": []
+ }
+}
