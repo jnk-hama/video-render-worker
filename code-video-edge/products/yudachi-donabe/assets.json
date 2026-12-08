@@ -1,0 +1,100 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。jmas #384 native：商品は販売ページの実物の写真だけ。全画面のうち2枚は奥行きで動かし、他は帯＋同じ写真のぼかし背景。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new1.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new2.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new3.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new4.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new5.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new6.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new7.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new8.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new9.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new10.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new11.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new12.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new13.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new14.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new15.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new16.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new17.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new20.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new21.jpg",
+  "https://shop.r10s.jp/yudachigama/cabinet/01330784/01504917/2021web171.jpg",
+  "https://shop.r10s.jp/yudachigama/cabinet/01330784/web171tw-1.jpg",
+  "https://image.rakuten.co.jp/yudachigama/cabinet/01330784/nabekeijyo/nabekeijyo.jpg"
+ ],
+ "videos": [],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "冬の鍋が、わが家だけの鍋になる。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ふたには、職人の手描きで、名前が入ります。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "色は、12色から選べます。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "春も、夏も、秋も、冬も。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "IHプレート付きで、IHでも使えます。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、特別感のある贈り物になりました、の声。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.73。レビュー、957件。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "名前入りの土鍋。リンクは、プロフィールから。",
+   "speed": 1.12,
+   "pause": 0.15
+  }
+ ],
+ "prep": [
+  [
+   "base"
+  ]
+ ],
+ "depth": true
+}

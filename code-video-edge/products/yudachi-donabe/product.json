@@ -1,0 +1,652 @@
+{
+ "product_key": "yudachi-donabe",
+ "template": "kinetic",
+ "name": "名前入りの土鍋",
+ "item_no": "yudachigama:10000119",
+ "genre": "kitchen",
+ "target": {
+  "who": "贈り物",
+  "source": "商品名「結婚祝い 新築祝い 名入れ プレゼント…」（F12）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.12
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1,F2",
+   "voice": "line0.mp3",
+   "say": "冬の鍋が、わが家だけの鍋になる。",
+   "sub": "冬の鍋が<br><b>わが家だけ</b>の鍋になる<small>※写真は販売ページより。</small>"
+  },
+  {
+   "kind": "S2",
+   "source": "F1,F2",
+   "voice": "line1.mp3",
+   "say": "ふたには、職人の手描きで、名前が入ります。",
+   "sub": "ふたには<br>職人の<b>手描き</b>で<br>名前が入ります<small>「〇〇家の鍋」（〇〇は5文字程度）</small>"
+  },
+  {
+   "kind": "S3",
+   "source": "F3",
+   "voice": "line2.mp3",
+   "say": "色は、12色から選べます。",
+   "sub": "色は<b>12色</b>から<br>選べます"
+  },
+  {
+   "kind": "S4",
+   "source": "F9",
+   "voice": "line3.mp3",
+   "say": "春も、夏も、秋も、冬も。",
+   "sub": "春も、夏も<br>秋も、<b>冬</b>も"
+  },
+  {
+   "kind": "S5",
+   "source": "F6",
+   "voice": "line4.mp3",
+   "say": "IHプレート付きで、IHでも使えます。",
+   "sub": "<b>IHプレート</b>付きで<br>IHでも使えます<small>付属のIHプレート使用時</small>"
+  },
+  {
+   "kind": "S6",
+   "source": "F11",
+   "voice": "line5.mp3",
+   "say": "レビューには、特別感のある贈り物になりました、の声。",
+   "sub": "<b>「特別感のある</b><br>贈り物になりました」<small>購入者のレビューより（楽天市場・8月3日投稿）</small>"
+  },
+  {
+   "kind": "S7",
+   "source": "F10",
+   "voice": "line6.mp3",
+   "say": "評価は、4.73。レビュー、957件。",
+   "sub": "評価<b>4.73</b><small>レビュー957件・楽天市場 2026年12月8日時点<br>※評価・件数は販売ページの表示です。</small>",
+   "rating": "4.73"
+  },
+  {
+   "kind": "S8",
+   "source": "F12",
+   "voice": "line7.mp3",
+   "say": "名前入りの土鍋。リンクは、プロフィールから。",
+   "sub": "夕立窯<br><b>名前入り</b>の土鍋<small>リンクはプロフィールから<br>※価格・在庫はリンク先でご確認ください。</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#B4532A",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00qwdfn.sdgff9ea.g00qwdfn.sdgfg4c7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fyudachigama%2F10000119%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fyudachigama%2Fi%2F10000119%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "yudachigama:10000119",
+ "kinetic": {
+  "native": true,
+  "suby": 1060,
+  "punch": 0.03,
+  "hand": 0.6,
+  "flares": [],
+  "seqs": {
+   "lid_in": {
+    "n": 90
+   },
+   "ih_in": {
+    "n": 90
+   }
+  },
+  "clips": {},
+  "shots": [
+   {
+    "id": "c1",
+    "says": "わが家だけの鍋",
+    "why": "名前の入ったふたへ寄る（奥行き）＝この商品にしか無い物から始める",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "seq": "lid_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c2",
+    "says": "ふたには",
+    "why": "白地の黒い鍋＝ふたの名前が一番大きく見える写真",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_pot.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_pot.jpg",
+      "box": [
+       -10,
+       250,
+       1100,
+       748
+      ],
+      "box2": [
+       -55,
+       220,
+       1190,
+       809
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c3",
+    "says": "名前が入ります",
+    "why": "オレンジのふたの手描きの名前に寄る",
+    "at": [
+     "ev",
+     "namae"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_lid.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_lid.jpg",
+      "box": [
+       -30,
+       290,
+       1140,
+       730
+      ],
+      "box2": [
+       -80,
+       258,
+       1240,
+       794
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c4",
+    "says": "色は",
+    "why": "12色のふた（販売ページの順に4×3）",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_gift.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_colors.jpg",
+      "box": [
+       40,
+       230,
+       1000,
+       755
+      ],
+      "box2": [
+       10,
+       207,
+       1060,
+       801
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c5",
+    "says": "春も",
+    "why": "春の鍋（全画面）",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "img": "f_spring.jpg",
+      "backdrop": true,
+      "box": [
+       -20,
+       -36,
+       1120,
+       1992
+      ],
+      "box2": [
+       -60,
+       -107,
+       1200,
+       2134
+      ]
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c6",
+    "says": "夏も",
+    "why": "夏の鍋（全画面）＝言葉の頭で切る",
+    "at": [
+     "ev",
+     "natsu"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "img": "f_summer.jpg",
+      "backdrop": true,
+      "box": [
+       -20,
+       -36,
+       1120,
+       1992
+      ],
+      "box2": [
+       -60,
+       -107,
+       1200,
+       2134
+      ]
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c7",
+    "says": "秋も",
+    "why": "秋の鍋（全画面）",
+    "at": [
+     "ev",
+     "aki"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "img": "f_autumn.jpg",
+      "backdrop": true,
+      "box": [
+       -20,
+       -36,
+       1120,
+       1992
+      ],
+      "box2": [
+       -60,
+       -107,
+       1200,
+       2134
+      ]
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c8",
+    "says": "冬も",
+    "why": "冬の鍋（全画面）＝山場",
+    "at": [
+     "ev",
+     "fuyu"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "img": "f_winter.jpg",
+      "backdrop": true,
+      "box": [
+       -20,
+       -36,
+       1120,
+       1992
+      ],
+      "box2": [
+       -60,
+       -107,
+       1200,
+       2134
+      ]
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c9",
+    "says": "IHでも使えます",
+    "why": "IH の上の鍋（奥行き・少し引く）",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "seq": "ih_in",
+      "from": 0,
+      "box": [
+       0,
+       0,
+       1080,
+       1920
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c10",
+    "says": "特別感のある贈り物",
+    "why": "ふたりで土鍋を持つ（販売ページの写真）＝贈り物の声",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "prod": [
+     {
+      "img": "f_gift.jpg",
+      "backdrop": true,
+      "box": [
+       -20,
+       -36,
+       1120,
+       1992
+      ],
+      "box2": [
+       -60,
+       -107,
+       1200,
+       2134
+      ]
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c11",
+    "says": "評価は",
+    "why": "水引と花の贈り物の鍋＋評価の星",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_gift.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_gift.jpg",
+      "box": [
+       -30,
+       330,
+       1140,
+       486
+      ],
+      "box2": [
+       -80,
+       309,
+       1240,
+       529
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c12",
+    "says": "名前入りの土鍋",
+    "why": "魚介と青いふた＝最後も名前のふた",
+    "at": [
+     "t0",
+     "S8"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_sea.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_sea.jpg",
+      "box": [
+       -30,
+       290,
+       1140,
+       730
+      ],
+      "box2": [
+       -80,
+       258,
+       1240,
+       794
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   }
+  ],
+  "stars": {
+   "beat": "S7",
+   "at": [
+    "t0",
+    "S7"
+   ]
+  }
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.4
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    3.1
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    2.1
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    2.2
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    3.0
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    3.7
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    3.7
+   ],
+   [
+    "S8",
+    "line7.mp3",
+    2.8
+   ]
+  ],
+  "climax": [
+   "S4",
+   "フユ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": []
+  },
+  "events": [
+   {
+    "id": "namae",
+    "at": [
+     "cue",
+     "S2",
+     "ナマエガ"
+    ],
+    "what": "名前"
+   },
+   {
+    "id": "natsu",
+    "at": [
+     "cue",
+     "S4",
+     "ナツ"
+    ],
+    "what": "夏"
+   },
+   {
+    "id": "aki",
+    "at": [
+     "cue",
+     "S4",
+     "アキ"
+    ],
+    "what": "秋"
+   },
+   {
+    "id": "fuyu",
+    "at": [
+     "cue",
+     "S4",
+     "フユ"
+    ],
+    "what": "冬"
+   },
+   {
+    "id": "link",
+    "at": [
+     "cue",
+     "S8",
+     "リンクワ"
+    ],
+    "what": "リンク"
+   }
+  ],
+  "sustain": []
+ }
+}
