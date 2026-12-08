@@ -38,7 +38,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "ふたには、職人の手描きで、名前が入ります。",
+   "text": "ふたに、職人が名前を手描き。",
    "speed": 1.12,
    "pause": 0.15
   },
@@ -86,7 +86,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "名前入りの土鍋。リンクは、プロフィールから。",
+   "text": "わが家の土鍋。楽天ポイント、10倍。リンクは、プロフィールから。",
    "speed": 1.12,
    "pause": 0.15
   }
