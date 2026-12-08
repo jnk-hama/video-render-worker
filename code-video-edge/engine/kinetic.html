@@ -219,7 +219,8 @@ for (const s of SH) {
 // ---------- 字幕（K.native・#384）：語りの1行ごとに、その場面の sub を出す（言っている間だけ・次の行で替わる）。手本の2本は字幕＝語りそのもの ----------
 if (NV) TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return;   // レビューの札が字幕の代わり（下）
   if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
-  const a = Math.max(0, v.start - 0.05), z = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
+  const sc = TL.scenes.find((x) => x.id === v.scene), zn = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
+  const a = Math.max(0, v.start - 0.05), z = sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;   // 場面の終わり（切った所）で消す。次の場面の白いレビューの札に黄の字が残って明るさの点検で落ちた（土鍋 v3・Actions）
   const e = el("div", { class: "t subt", style: `top:${K.suby || 1150}px` }, txt(b.sub), $("ui"));
   U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     const k = i === 0 ? 1 : SP(t - a, 0.3, 0.32); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.05)).toFixed(3);
