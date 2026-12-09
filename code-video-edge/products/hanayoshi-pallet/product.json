@@ -1,0 +1,601 @@
+{
+ "product_key": "hanayoshi-pallet",
+ "template": "kinetic",
+ "name": "パレット",
+ "item_no": "hanayoshi:10001099",
+ "genre": "gift",
+ "target": {
+  "who": "クリスマス",
+  "source": "冬ver の写真「大人のクリスマスを彩る」（F3）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.12
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1,F2",
+   "voice": "line0.mp3",
+   "say": "クリスマスに、長く飾れる花を。",
+   "sub": "クリスマスに<br><b>長く飾れる</b>花を<small>※写真は販売ページより。</small>"
+  },
+  {
+   "kind": "S2",
+   "source": "F3",
+   "voice": "line1.mp3",
+   "say": "赤いバラに、トナカイの飾り。",
+   "sub": "赤いバラに<br><b>トナカイ</b>の飾り"
+  },
+  {
+   "kind": "S3",
+   "source": "F4",
+   "voice": "line2.mp3",
+   "say": "冬は、赤と白の、小さなおうち。",
+   "sub": "冬は、赤と白の<br>小さな<b>おうち</b>"
+  },
+  {
+   "kind": "S4",
+   "source": "F5",
+   "voice": "line3.mp3",
+   "say": "色は、24色から選べます。",
+   "sub": "色は<b>24色</b>から<br>選べます"
+  },
+  {
+   "kind": "S5",
+   "source": "F6",
+   "voice": "line4.mp3",
+   "say": "クリアケースに、リボンをかけて届きます。",
+   "sub": "<b>クリアケース</b>に<br>リボンをかけて届きます"
+  },
+  {
+   "kind": "S6",
+   "source": "F8",
+   "voice": "line5.mp3",
+   "say": "レビューには、プレゼント用、喜ばれました、の声。",
+   "review": {
+    "name": "景虎0374さん",
+    "meta": "50代・男性",
+    "date": "2026/03/07",
+    "stars": 5,
+    "text": "春らしい色合いと小鳥が可愛かったのでプレゼント用、喜ばれました。",
+    "src": "購入者のレビューより（楽天市場）",
+    "y": 880
+   }
+  },
+  {
+   "kind": "S7",
+   "source": "F7",
+   "voice": "line6.mp3",
+   "say": "評価は、4.6。レビュー、にまんさんぜんけん以上。",
+   "sub": "評価<b>4.6</b><small>レビュー23,415件・楽天市場 2026年12月9日時点<br>※評価・件数は販売ページの表示です。</small>",
+   "rating": "4.6"
+  },
+  {
+   "kind": "S8",
+   "source": "F9",
+   "voice": "line7.mp3",
+   "say": "花由の、パレット。リンクは、プロフィールから。",
+   "sub": "花由の<big>パレット</big><small>プリザーブドフラワー・リンクはプロフィールから<br>※価格・在庫はリンク先でご確認ください。</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#B8323A",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00pyc2n.sdgff37b.g00pyc2n.sdgfg18d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhanayoshi%2Fzp1004%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhanayoshi%2Fi%2F10001099%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "hanayoshi:10001099",
+ "kinetic": {
+  "native": true,
+  "suby": 1060,
+  "punch": 0.03,
+  "hand": 0.6,
+  "flares": [],
+  "seqs": {},
+  "clips": {},
+  "shots": [
+   {
+    "id": "c1",
+    "says": "長く飾れる花",
+    "why": "クリスマスの赤いアレンジ（横幅いっぱい）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_xmas.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_xmas.jpg",
+      "box": [
+       0,
+       0,
+       1080,
+       1213
+      ],
+      "box2": [
+       -32,
+       0,
+       1145,
+       1286
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": []
+   },
+   {
+    "id": "c2",
+    "says": "トナカイの飾り",
+    "why": "トナカイの飾りの付いた赤い2つ",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_xmas2.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_xmas2.jpg",
+      "box": [
+       -294,
+       0,
+       1667,
+       700
+      ],
+      "box2": [
+       -344,
+       0,
+       1767,
+       742
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S2"
+    ]
+   },
+   {
+    "id": "c3",
+    "says": "冬は",
+    "why": "冬のお家2つ（赤と白）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_houses.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_houses.jpg",
+      "box": [
+       -220,
+       0,
+       1520,
+       760
+      ],
+      "box2": [
+       -265,
+       0,
+       1611,
+       806
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S3"
+    ]
+   },
+   {
+    "id": "c5",
+    "says": "白の",
+    "why": "白いお家（グリーンハウス）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_green.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_green.jpg",
+      "box": [
+       0,
+       0,
+       1407,
+       760
+      ],
+      "box2": [
+       0,
+       0,
+       1491,
+       806
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "ev",
+     "shiro"
+    ]
+   },
+   {
+    "id": "c6",
+    "says": "色は",
+    "why": "色違いが並ぶ",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_colors.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_colors.jpg",
+      "box": [
+       -103,
+       0,
+       1286,
+       900
+      ],
+      "box2": [
+       -141,
+       0,
+       1363,
+       954
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S4"
+    ]
+   },
+   {
+    "id": "c7",
+    "says": "クリアケース",
+    "why": "クリアケースとリボン",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_case.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_case.jpg",
+      "box": [
+       0,
+       0,
+       1703,
+       620
+      ],
+      "box2": [
+       0,
+       0,
+       1805,
+       657
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S5"
+    ]
+   },
+   {
+    "id": "c8",
+    "says": "プレゼント用",
+    "why": "春の小鳥のアレンジ＝レビューの人が買った物（春ver）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_spring.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_spring.jpg",
+      "box": [
+       -7,
+       0,
+       1094,
+       1080
+      ],
+      "box2": [
+       -40,
+       0,
+       1160,
+       1145
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S6"
+    ]
+   },
+   {
+    "id": "c9",
+    "says": "評価は",
+    "why": "贈る場面の写真の並び＋評価の星",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_scene.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_scene.jpg",
+      "box": [
+       -120,
+       0,
+       1320,
+       880
+      ],
+      "box2": [
+       -159,
+       0,
+       1399,
+       933
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S7"
+    ]
+   },
+   {
+    "id": "c10",
+    "says": "パレット",
+    "why": "赤いお家の寄り＋商品名を大きく",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_coral_top.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_coral_top.jpg",
+      "box": [
+       0,
+       0,
+       1080,
+       1243
+      ],
+      "box2": [
+       -32,
+       0,
+       1145,
+       1318
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "t0",
+     "S8"
+    ]
+   },
+   {
+    "id": "c11",
+    "says": "リンクは",
+    "why": "白いお家の寄りで終わる（赤と白の両方）",
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "ease": "slow"
+    },
+    "far": {
+     "img": "b_green_top.jpg",
+     "blur": [
+      30,
+      30
+     ]
+    },
+    "prod": [
+     {
+      "img": "b_green_top.jpg",
+      "box": [
+       0,
+       0,
+       1080,
+       1243
+      ],
+      "box2": [
+       -32,
+       0,
+       1145,
+       1318
+      ],
+      "backdrop": true
+     }
+    ],
+    "text": [],
+    "at": [
+     "ev",
+     "link"
+    ]
+   }
+  ],
+  "stars": {
+   "beat": "S7",
+   "at": [
+    "t0",
+    "S7"
+   ]
+  }
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.6
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    2.3
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    2.7
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    2.5
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    2.9
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    3.6
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    3.9
+   ],
+   [
+    "S8",
+    "line7.mp3",
+    3.2
+   ]
+  ],
+  "climax": [
+   "S3",
+   "シロ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": []
+  },
+  "events": [
+   {
+    "id": "shiro",
+    "at": [
+     "cue",
+     "S3",
+     "シロ"
+    ],
+    "what": "白"
+   },
+   {
+    "id": "link",
+    "at": [
+     "cue",
+     "S8",
+     "リンクワ"
+    ],
+    "what": "リンク"
+   }
+  ],
+  "sustain": []
+ }
+}

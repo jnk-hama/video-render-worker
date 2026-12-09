@@ -1,0 +1,106 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。jmas #384 native：商品は販売ページの実物の写真だけ。全画面のうち2枚は奥行きで動かし、他は帯＋同じ写真のぼかし背景。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_14_aya20.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_15_memo22.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_23ten.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_hira_info2.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_hy_info.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_review_2612.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004_scene.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004acl2n1.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004bd12_2026.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004bd12_26mn.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004bd_text.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004casen2.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004ccln1_2310.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004co2.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004kodawari2n2.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004main_23.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004rui.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004sizen1.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004tp1n1.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004tp2n1.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004tp4n2.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/preserved/zp1004zml_n2.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/springgift/2026/zp1004z_26sp_75.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/wintergift/26/zp1004_26ch.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/wintergift/26/zp1004_26wi.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/wintergift/26/zp1004_26wic.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/wintergift/26/zp1004_26wich_top.jpg",
+  "https://image.rakuten.co.jp/hanayoshi/cabinet/wintergift/26/zp1004_26wig.jpg"
+ ],
+ "videos": [],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "クリスマスに、長く飾れる花を。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "赤いバラに、トナカイの飾り。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "冬は、赤と白の、小さなおうち。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "色は、24色から選べます。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "クリアケースに、リボンをかけて届きます。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、プレゼント用、喜ばれました、の声。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.6。レビュー、にまんさんぜんけん以上。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "花由の、パレット。リンクは、プロフィールから。",
+   "speed": 1.12,
+   "pause": 0.15
+  }
+ ],
+ "prep": [
+  [
+   "base"
+  ]
+ ],
+ "depth": false
+}
