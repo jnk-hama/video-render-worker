@@ -574,7 +574,10 @@
   ],
   "music": {
    "quiet": [],
-   "hush": []
+   "hush": [],
+   "file": "20f24815fe1d_2.m4a",
+   "from": 1,
+   "bed_db": 18
   },
   "events": [
    {

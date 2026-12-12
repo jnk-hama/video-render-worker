@@ -102,5 +102,26 @@
    "base"
   ]
  ],
- "depth": false
+ "depth": false,
+ "music": [
+  {
+   "file": "20f24815fe1d_2.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1198566&format=mp32",
+   "meta": {
+    "q": "christmas piano",
+    "slug": "20f24815fe1d_2",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Gerry Baird",
+    "title": "O Little Town of Bethlehem",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1198566",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1198566&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"O Little Town of Bethlehem\" by Gerry Baird is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 180000,
+    "fetched_at": "2026-12-11T10:04:03Z"
+   }
+  }
+ ]
 }

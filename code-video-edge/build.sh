@@ -35,6 +35,13 @@ for i, u in enumerate(A["asp_images"]):
 for i, u in enumerate(A.get("videos", [])):   # 本物の映像（Pexels・商用可・jmas #370）。Pexels の動画の住所だけ通す。公開リポジトリには置かない（実行時に取り、ジョブと一緒に消える）
     if not re.fullmatch(r"https://videos\.pexels\.com/video-files/\d+/[\w-]+\.mp4", u): sys.exit(f"Pexels の動画の住所ではない: {i}")
     subprocess.run(["curl", "-fsSL", "-o", f"{dl}/vid{i}.mp4", u], check=True)
+for m in A.get("music", []):   # 既製の曲（jmas #386 #393：商品ごとに小さめの BGM）。Jamendo の置き場だけ通す。作者名の札（meta）は score_edge が投稿文の作者表示に使う
+    if not re.fullmatch(r"https://prod-\d+\.storage\.jamendo\.com/\?trackid=\d+&format=mp3\d", m["url"]) or not re.fullmatch(r"[\w-]+\.m4a", m["file"]): sys.exit("曲の住所か名前の形が違う")
+    md = os.path.join(os.path.dirname(vdir), "music"); os.makedirs(md, exist_ok=True); raw = f"{dl}/music_raw.mp3"
+    subprocess.run(["curl", "-fsSL", "-o", raw, m["url"]], check=True)
+    import imageio_ffmpeg
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-i", raw, "-vn", "-c:a", "aac", "-b:a", "192k", f"{md}/{m['file']}"], check=True)
+    json.dump(m["meta"], open(os.path.join(md, m["file"].rsplit(".", 1)[0] + ".json"), "w"), ensure_ascii=False, indent=1)
 sys.path.insert(0, "factory"); import prep
 for i, line in enumerate(A["lines"]):
     prep.vv_synth(line, f"{vdir}/line{i}.mp3")

@@ -202,7 +202,7 @@ for v in VOICE: put(voice, synth.voice_decode(os.path.join(VDIR, v["file"]), TEM
 env = np.abs(voice[0]); env = g["lp"](env, 6, 2); env = np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
 music *= 1 - 0.72 * env; sfx *= 1 - 0.35 * env       # 言葉と同時に鳴る打つ音（cue）は残したいので効果音は浅く下げる
 vm = env > 0.5; r = lambda x: 20 * np.log10(np.sqrt(np.mean(x[:, vm] ** 2)) + 1e-12)
-need = 14.0 - (r(voice) - r(music + sfx))
+need = SC.get("music", {}).get("bed_db", 14.0) - (r(voice) - r(music + sfx))   # 声と背景の差の狙い。既製の曲は 18（オーナー「邪魔にならない程度で商品ごとに常に」2026-12-12・#393）
 if need > 0: music *= 10 ** (-need / 20); sfx *= 10 ** (-need / 20)
 voice_over_bed = round(r(voice) - r(music + sfx), 1)
 
