@@ -93,8 +93,8 @@
  "item_code": "yudachigama:10000119",
  "kinetic": {
   "native": true,
-  "suby": 1150,
-  "punch": 0.06,
+  "suby": 1180,
+  "punch": 0.03,
   "hand": 0.6,
   "flares": [],
   "seqs": {
@@ -149,28 +149,32 @@
      "ease": "slow"
     },
     "far": {
-     "color": "#F7A531"
+     "img": "b_pot.jpg",
+     "blur": [
+      14,
+      14
+     ]
     },
     "prod": [
      {
       "img": "b_pot.jpg",
       "box": [
-       -166,
+       -526,
        0,
-       1412,
-       960
+       2133,
+       1450
       ],
       "box2": [
-       -208,
+       -590,
        0,
-       1497,
-       1018
+       2261,
+       1537
       ],
-      "backdrop": true
+      "backdrop": true,
+      "mask": "btm"
      }
     ],
-    "text": [],
-    "pill": "#7FE0EA"
+    "text": []
    },
    {
     "id": "c3",
@@ -188,28 +192,32 @@
      "ease": "slow"
     },
     "far": {
-     "color": "#F7A1C0"
+     "img": "b_lid.jpg",
+     "blur": [
+      14,
+      14
+     ]
     },
     "prod": [
      {
       "img": "b_lid.jpg",
       "box": [
-       -608,
+       -1187,
        0,
-       1688,
-       1080
+       2267,
+       1450
       ],
       "box2": [
-       -709,
+       -1323,
        0,
-       1789,
-       1145
+       2403,
+       1537
       ],
-      "backdrop": true
+      "backdrop": true,
+      "mask": "btm"
      }
     ],
-    "text": [],
-    "pill": "#FFD84A"
+    "text": []
    },
    {
     "id": "c4",
@@ -227,7 +235,11 @@
      "ease": "slow"
     },
     "far": {
-     "color": "#FFD84A"
+     "img": "b_colors.jpg",
+     "blur": [
+      14,
+      14
+     ]
     },
     "prod": [
      {
@@ -247,8 +259,7 @@
       "backdrop": true
      }
     ],
-    "text": [],
-    "pill": "#FF8FB8"
+    "text": []
    },
    {
     "id": "c5",
@@ -471,28 +482,32 @@
      "ease": "slow"
     },
     "far": {
-     "color": "#A6D95B"
+     "img": "b_colors.jpg",
+     "blur": [
+      14,
+      14
+     ]
     },
     "prod": [
      {
       "img": "b_gift.jpg",
       "box": [
-       -374,
+       -775,
        0,
-       1828,
-       780
+       2930,
+       1250
       ],
       "box2": [
-       -429,
+       -863,
        0,
-       1938,
-       827
+       3105,
+       1325
       ],
-      "backdrop": true
+      "backdrop": true,
+      "mask": "btm"
      }
     ],
-    "text": [],
-    "pill": "#FFD84A"
+    "text": []
    },
    {
     "id": "c12",
@@ -510,28 +525,32 @@
      "ease": "slow"
     },
     "far": {
-     "color": "#3CC8D8"
+     "img": "b_sea.jpg",
+     "blur": [
+      14,
+      14
+     ]
     },
     "prod": [
      {
       "img": "b_sea.jpg",
       "box": [
-       -608,
+       -1187,
        0,
-       1688,
-       1080
+       2267,
+       1450
       ],
       "box2": [
-       -709,
+       -1323,
        0,
-       1789,
-       1145
+       2403,
+       1537
       ],
-      "backdrop": true
+      "backdrop": true,
+      "mask": "btm"
      }
     ],
-    "text": [],
-    "pill": "#FFD84A"
+    "text": []
    }
   ],
   "stars": {
@@ -539,11 +558,8 @@
    "at": [
     "t0",
     "S7"
-   ]
-  },
-  "pop": {
-   "pill": "#FFD84A",
-   "why": "オーナー「もっとポップにあとボカシは極力少なく！」2026-12-13。地はふたの12色から"
+   ],
+   "y": 1010
   }
  },
  "score": {
