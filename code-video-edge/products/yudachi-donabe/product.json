@@ -73,10 +73,10 @@
   },
   {
    "kind": "S8",
-   "source": "F12,F13",
+   "source": "F12",
    "voice": "line7.mp3",
-   "say": "わが家の土鍋。楽天ポイント、10倍。リンクは、プロフィールから。",
-   "sub": "<big>わが家の土鍋</big><b>楽天ポイント10倍</b><small>夕立窯の名入れ土鍋・リンクはプロフィールから<br>12月11日 1:59まで（販売ページの表示・12月8日時点）</small>"
+   "say": "わが家の土鍋。リンクは、プロフィールから。",
+   "sub": "<big>わが家の土鍋</big><small>夕立窯の名入れ土鍋・リンクはプロフィールから<br>※価格・在庫はリンク先でご確認ください。</small>"
   }
  ],
  "brand": {
@@ -93,8 +93,8 @@
  "item_code": "yudachigama:10000119",
  "kinetic": {
   "native": true,
-  "suby": 1060,
-  "punch": 0.03,
+  "suby": 1150,
+  "punch": 0.06,
   "hand": 0.6,
   "flares": [],
   "seqs": {
@@ -149,11 +149,7 @@
      "ease": "slow"
     },
     "far": {
-     "img": "b_pot.jpg",
-     "blur": [
-      30,
-      30
-     ]
+     "color": "#F7A531"
     },
     "prod": [
      {
@@ -173,7 +169,8 @@
       "backdrop": true
      }
     ],
-    "text": []
+    "text": [],
+    "pill": "#7FE0EA"
    },
    {
     "id": "c3",
@@ -191,11 +188,7 @@
      "ease": "slow"
     },
     "far": {
-     "img": "b_lid.jpg",
-     "blur": [
-      30,
-      30
-     ]
+     "color": "#F7A1C0"
     },
     "prod": [
      {
@@ -215,7 +208,8 @@
       "backdrop": true
      }
     ],
-    "text": []
+    "text": [],
+    "pill": "#FFD84A"
    },
    {
     "id": "c4",
@@ -233,11 +227,7 @@
      "ease": "slow"
     },
     "far": {
-     "img": "b_gift.jpg",
-     "blur": [
-      30,
-      30
-     ]
+     "color": "#FFD84A"
     },
     "prod": [
      {
@@ -257,7 +247,8 @@
       "backdrop": true
      }
     ],
-    "text": []
+    "text": [],
+    "pill": "#FF8FB8"
    },
    {
     "id": "c5",
@@ -480,11 +471,7 @@
      "ease": "slow"
     },
     "far": {
-     "img": "b_gift.jpg",
-     "blur": [
-      30,
-      30
-     ]
+     "color": "#A6D95B"
     },
     "prod": [
      {
@@ -504,7 +491,8 @@
       "backdrop": true
      }
     ],
-    "text": []
+    "text": [],
+    "pill": "#FFD84A"
    },
    {
     "id": "c12",
@@ -522,11 +510,7 @@
      "ease": "slow"
     },
     "far": {
-     "img": "b_sea.jpg",
-     "blur": [
-      30,
-      30
-     ]
+     "color": "#3CC8D8"
     },
     "prod": [
      {
@@ -546,7 +530,8 @@
       "backdrop": true
      }
     ],
-    "text": []
+    "text": [],
+    "pill": "#FFD84A"
    }
   ],
   "stars": {
@@ -555,6 +540,10 @@
     "t0",
     "S7"
    ]
+  },
+  "pop": {
+   "pill": "#FFD84A",
+   "why": "オーナー「もっとポップにあとボカシは極力少なく！」2026-12-13。地はふたの12色から"
   }
  },
  "score": {
@@ -606,7 +595,10 @@
   ],
   "music": {
    "quiet": [],
-   "hush": []
+   "hush": [],
+   "file": "1f78770eb618_1.m4a",
+   "from": 0,
+   "bed_db": 18
   },
   "events": [
    {

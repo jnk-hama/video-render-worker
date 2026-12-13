@@ -86,7 +86,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "わが家の土鍋。楽天ポイント、10倍。リンクは、プロフィールから。",
+   "text": "わが家の土鍋。リンクは、プロフィールから。",
    "speed": 1.12,
    "pause": 0.15
   }
@@ -96,5 +96,26 @@
    "base"
   ]
  ],
- "depth": true
+ "depth": true,
+ "music": [
+  {
+   "file": "1f78770eb618_1.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+   "meta": {
+    "q": "happy ukulele",
+    "slug": "1f78770eb618_1",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Léo Lago",
+    "title": "Le Surfuku",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1215453",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Le Surfuku\" by Léo Lago is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 185000,
+    "fetched_at": "2026-12-13T15:45:53Z"
+   }
+  }
+ ]
 }

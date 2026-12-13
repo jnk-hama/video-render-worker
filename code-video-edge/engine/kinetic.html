@@ -47,6 +47,13 @@
   .rvw .rvt { font:900 54px/1.38 "Noto Sans JP"; white-space:normal; letter-spacing:.01em; }
   .rvw .rvf { margin-top:14px; padding-top:12px; border-top:2px solid #EEE8E1; font:500 26px/1.3 "Noto Sans JP"; color:#6B635A; }
   .t.subt big { display:block; font:900 112px/1.12 "Noto Sans JP"; -webkit-text-stroke:17px #17130E; letter-spacing:.02em; margin:4px 0 6px; }   /* 最後の場面の商品名（オーナー「商品名はしっかり認識出来るように」2026-12-08）。1本に1か所・6〜7字まで */
+  /* ポップ（K.pop・オーナー「もっとポップにあとボカシは極力少なく！」2026-12-13）：ぼかしの地をやめて商品の色のべた塗り＋水玉。字幕の鍵の言葉は色の札・黒い太いふちと固い影（貼ったシールの形）。周辺の陰り・粒子なし */
+  .pop .t.subt { font-size:78px; -webkit-text-stroke:15px #17130E; }
+  .pop .t.subt b { color:#17130E; -webkit-text-stroke:0; background:var(--pill, #FFD84A); border:6px solid #17130E; border-radius:18px; padding:0 .14em 2px; margin:0 .06em; box-shadow:0 8px 0 #17130E; text-shadow:none; display:inline-block; line-height:1.15; }
+  .pop .t.subt big { color:var(--pill, #FFD84A); text-shadow:0 12px 0 #17130E; }
+  .pop .rvw { border:6px solid #17130E; box-shadow:14px 16px 0 #17130E; }
+  .pop .rvw .rvt { font-size:46px; }   /* 本文を1行に（16字＝736px）。2行で「なりま／した」と切れた */
+  .popbg { position:absolute; left:-60px; top:-60px; width:1200px; height:2040px; display:none; }
   .h1 { font:900 112px/1.12 "Noto Sans JP"; letter-spacing:.01em; }
   .h2 { font:700 56px/1.2 "Noto Sans JP"; letter-spacing:.03em; }
   .num { font:900 210px/1 "Noto Sans JP"; letter-spacing:-.02em; font-feature-settings:"tnum" 1, "palt" 0; }
@@ -92,6 +99,10 @@ const COPY = Object.fromEntries(P.beats.map((b) => [b.kind, b]));
 const txt = (s) => s.replace(/\$\{(\w+)(?:\.(\w+))?\}/g, (_, k, f) => { const v = k === "TARGET" ? P.target.who : (COPY[k] || {})[f]; if (v == null) throw new Error(`設計書の字が無い: ${k}.${f}`); return v; });
 const show = (im, src) => { if (im.getAttribute("src") !== src) { im.setAttribute("src", src); WAITS.push(im.decode().catch(() => {})); } };
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const POP = K.pop || null;   // ポップ（上の CSS の説明）
+if (POP) { document.body.classList.add("pop"); $("vig").style.display = "none"; $("grain").style.display = "none"; }
+// 字幕の色の札（--pill）：今のカットの pill か、K.pop.pill（既定の色）。カットが替わると札の色も替わる
+if (POP) U.push(() => { const t = T(), s = SH.reduce((m, x) => (t >= x.a ? x : m), SH[0]); document.body.style.setProperty("--pill", s.pill || POP.pill || "#FFD84A"); });
 if (P.brand && P.brand.accent) document.documentElement.style.setProperty("--acc", P.brand.accent);   // PR の札の色＝設計書のブランド色（点検「描画されたブランド色」と同じ値）
 { const vv = /^voicevox:([^/]+)/.exec((P.prep && P.prep.voice) || ""); if (vv) { const c = document.createElement("div"); c.id = "credit"; c.textContent = `VOICEVOX:${vv[1]}`; document.body.appendChild(c); } }
 
@@ -135,7 +146,12 @@ const place = (node, box, cam, p, extra = "") => {
 
 for (const s of SH) {
   // 奥（#far）：本物の映像 clip か、奥行きの連番 seq をぼかした物。rate＜1 で溜め（ゆっくり）
-  if (s.far) { const g = s.far, im = el("img", { alt: "" }, "", $("far")), n = g.img ? 1 : g.seq ? NN("seqs", g.seq) : NN("clips", g.clip), base = g.base ? SH.find((x) => x.id === g.base).a : s.a;
+  // ポップの地（far.color）：べた塗り＋水玉（ぼかさない）。水玉は視差 0.35 で少しだけ動く。pill＝この場面の字幕の札の色
+  if (s.far && s.far.color) { const g = s.far, d = el("div", { class: "popbg", style: `background-color:${g.color};${g.dots === false ? "" : `background-image:radial-gradient(circle, ${g.dot || "rgba(255,255,255,.38)"} 13px, transparent 14px);background-size:84px 84px;`}` }, "", $("far"));
+    U.push(() => { const t = T(); if (!onS(s, t)) { d.style.display = "none"; return; } d.style.display = "block";
+      const cam = camOf(s, t); d.style.transform = `translate(${(-cam.x * 0.35).toFixed(2)}px, ${(-cam.y * 0.35 - (t - s.a) * 14).toFixed(2)}px)`; d.style.opacity = io(s, t).toFixed(3);
+      }); }
+  else if (s.far) { const g = s.far, im = el("img", { alt: "" }, "", $("far")), n = g.img ? 1 : g.seq ? NN("seqs", g.seq) : NN("clips", g.clip), base = g.base ? SH.find((x) => x.id === g.base).a : s.a;
     U.push(() => { const t = T(); if (!onS(s, t)) { im.style.display = "none"; return; } im.style.display = "block";
       const i = frameAt(n, Math.floor((t - base) * 30 * (g.rate || 1) + 1e-6) + (g.from || 0), g.mode || "pp");
       show(im, g.img ? `${DIR}img/${g.img}` : g.seq ? `${DIR}dp/${g.seq}_${pad(i)}.jpg` : `${DIR}fv/${g.clip}_${pad(i)}.jpg`);   // img＝同じ写真を大きくぼかして奥に敷く（写真の縁を地の色に溶かす・r2）
@@ -223,8 +239,9 @@ if (NV) TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review 
   const a = Math.max(0, v.start - 0.05), z = sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;   // 場面の終わり（切った所）で消す。次の場面の白いレビューの札に黄の字が残って明るさの点検で落ちた（土鍋 v3・Actions）
   const e = el("div", { class: "t subt", style: `top:${K.suby || 1150}px` }, txt(b.sub), $("ui"));
   U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
-    const k = i === 0 ? 1 : SP(t - a, 0.3, 0.32); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.05)).toFixed(3);
-    e.style.transform = `translateY(${((1 - k) * 22).toFixed(2)}px) scale(${(0.93 + 0.07 * k).toFixed(4)})`; }); });
+    const k = i === 0 ? 1 : SP(t - a, POP ? 0.42 : 0.3, POP ? 0.5 : 0.32); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.05)).toFixed(3);
+    e.style.transform = POP ? `translateY(${((1 - k) * 40).toFixed(2)}px) rotate(${((1 - k) * -5).toFixed(3)}deg) scale(${(0.72 + 0.28 * k).toFixed(4)})`   // ポップ：小さい所から弾んで行き過ぎて戻る
+                            : `translateY(${((1 - k) * 22).toFixed(2)}px) scale(${(0.93 + 0.07 * k).toFixed(4)})`; }); });
 
 // ---------- 購入者のレビューの札（beats の review）：場面の頭で下から弾んで出る → 本文が1字ずつ（語りの速さ）→ 場面の終わりまで残す ----------
 //   review = { name, meta, date, text, src, stars(1〜5), y }。字は全部設計書から（言葉を変えずに引用・#390）。星は字ではなく絵（点検の字の数に入らない）
