@@ -15,6 +15,7 @@ const SKIP = new Set(["kind", "voice", "say", "source", "broll", "frames", "alt_
 const expected = [];
 const walk = (v, key) => {
   if (SKIP.has(key)) return;
+  if (key === "review" && v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => k !== "name" && walk(x, k));   // レビューの名前は型がモザイクにする＝画面に字は出ない（#396）
   if (typeof v === "string" && /\.(png|jpe?g|mp3|mp4)$/i.test(v)) return;   // ファイル名は画面に出ない
   if (typeof v === "string") v.split(/<br\s*\/?>/i).forEach((s) => { s = s.replace(/<[^>]+>/g, ""); if (s.trim()) expected.push(s); });
   else if (Array.isArray(v)) (key === "bars" ? v.map((x) => x[0]) : v).forEach((x) => walk(x, key));   // 棒は名前だけ（色名は出ない）
