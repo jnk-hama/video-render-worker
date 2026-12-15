@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<!-- 映画のカメラの型（lux・2026-12-14）：オーナー「型をぶっ壊して、もっと没入感のあるリアルなスタイルでクオリティもモーションも派手な型に」「汎用動画すぎて人が手を止めない」
+     ・1枚の WebGL2 の画面で全部を合成する。販売ページの実物の写真（#370）と、その奥行き（単眼の深さ）だけで「本物のカメラ」を作る：
+       奥行きで動く視差（近い物ほど動く 2.5D のドリー）／奥行きでのピント送り（被写界深度）／釉薬の上を走る光（深さから出した面の向き）
+     ・つなぎはシェーダー：方向のぶれのホイップ・寄りの抜け（ズームスルー）・奥行きで現れる・光の焼け。全部 0.2〜0.4秒で、語りの頭（カットの時刻）が真ん中
+     ・仕上げ：やわらかい光のにじみ（ブルーム）・赤いハレーション・フィルムの粒・ごく弱い周辺の陰り（22% まで・#366）・字幕の帯だけ少しぼかす（オーナー「下段テロップ周辺をすこしぼかす」#394）
+     ・全部の値は時刻 t だけの関数（seek(t)・qc_seek）。字は DOM（#ui）＝点検の字の読みがそのまま使える
+     設計書：template "lux"・kinetic.native true・kinetic.shots[{id, says, at, plate{img, depth, crop, focal}, cam{z, x, y, r, par, ramp}, focus{d:[a,b], ap}, sweep{at, dur, dir}, tin{fx, dur, dir}, title}]
+-->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts2/fonts.css">
+<script src="edge_tokens.js"></script>
+<script src="motionkit.js"></script>
+<script src="stagekit.js"></script>
+<style>
+  html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#0E0C0A; }
+  body { position:relative; font-family:"Noto Sans JP",sans-serif; font-feature-settings:"palt" 1; color:#fff; }
+  #world, #ui { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; }
+  #world .m { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  #gl { display:block; width:1080px; height:1920px; }
+  /* 字幕：白・太め・黒いふちは細く＋やわらかい影（高級の字幕＝太い縁取りをしない）。帯は WebGL 側で少しぼかして少し落とす */
+  .t { position:absolute; white-space:nowrap; visibility:hidden; }
+  .t.subt { left:64px; width:836px; text-align:center; font:700 62px/1.34 "Noto Sans JP"; letter-spacing:.04em; color:#fff;
+            -webkit-text-stroke:8px rgba(16,12,8,.9); paint-order:stroke fill; text-shadow:0 4px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.6); transform-origin:50% 60%; }
+  .t.subt b { font-weight:700; color:#F3D9A4; }   /* 鍵の言葉は淡い金（黄色の札にしない） */
+  .t.subt small { display:block; font:500 28px/1.5 "Noto Sans JP"; letter-spacing:.06em; -webkit-text-stroke:4px rgba(16,12,8,.9); }
+  .t.subt big { display:block; font:700 104px/1.12 "Shippori Mincho"; letter-spacing:.08em; -webkit-text-stroke:6px rgba(16,12,8,.85); margin:0 0 10px; }
+  .t.subt .c { display:inline-block; }
+  /* 見出し（明朝・字間を広く・1字ずつ下からマスクで）：場面の頭に1つだけ */
+  .t.ttl { left:64px; width:836px; text-align:center; font:700 92px/1.2 "Shippori Mincho"; letter-spacing:.14em; color:#fff;
+           text-shadow:0 6px 30px rgba(0,0,0,.5); -webkit-text-stroke:4px rgba(16,12,8,.6); paint-order:stroke fill; }
+  .t.ttl .c { display:inline-block; overflow:hidden; vertical-align:top; padding:0 0 .1em; margin-bottom:-.1em; }
+  .t.ttl .ci { display:inline-block; will-change:transform; }
+  .t.ttl small { display:block; font:500 30px/1.6 "Noto Sans JP"; letter-spacing:.3em; margin-top:10px; -webkit-text-stroke:3px rgba(16,12,8,.6); }
+  /* 購入者のレビュー：すりガラスの札（白い角丸の札＝カード感を避け、暗い半透明＋細い光の縁） */
+  .rvw { position:absolute; left:64px; width:836px; box-sizing:border-box; padding:34px 44px 30px; background:rgba(18,14,10,.58); border-radius:24px;
+         box-shadow:inset 0 0 0 1.5px rgba(255,240,215,.28), 0 24px 60px rgba(0,0,0,.35); color:#fff; visibility:hidden; transform-origin:50% 100%; }
+  .rvw .rvh { display:flex; align-items:center; gap:16px; font:700 34px/1.2 "Noto Sans JP"; }
+  .rvw .rva { width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.14); flex:none; } .rvw .rva svg { display:block; width:100%; height:100%; }
+  .rvw .rvm { font:500 28px/1.2 "Noto Sans JP"; color:#E2D6C4; }
+  .rvw .rvs { display:flex; align-items:center; gap:14px; margin:16px 0 12px; font:500 28px/1 "Noto Sans JP"; color:#E2D6C4; } .rvw .rvs svg { display:block; }
+  .rvw .rvt { font:500 44px/1.45 "Shippori Mincho"; white-space:normal; letter-spacing:.04em; }
+  .rvw .rvf { margin-top:16px; padding-top:12px; border-top:1.5px solid rgba(255,240,215,.22); font:500 26px/1.3 "Noto Sans JP"; color:#E2D6C4; }
+  #pr { position:absolute; left:64px; top:176px; width:76px; height:40px; box-sizing:border-box; font:700 24px/40px "Noto Sans JP"; text-align:center; color:#fff; border-radius:6px; letter-spacing:.08em; background:var(--acc,#8A6A3A); z-index:3; }
+  #credit { position:absolute; left:156px; top:182px; font:500 20px/1 "Noto Sans JP"; letter-spacing:.04em; color:#fff; background:rgba(28,26,23,.6); padding:6px 10px; border-radius:6px; z-index:3; }
+</style></head>
+<body>
+<div id="world"><div class="m" data-backdrop="1"><canvas id="gl" width="1080" height="1920" data-product="1"></canvas></div></div>
+<div id="ui"><div id="pr">PR</div></div>
+<script>
+const TL = window.TIMELINE, P = window.PRODUCT, K = P.kinetic, { clamp, lerp } = EDGE, { el, $ } = SK, E = EDGE.E, SP = MK.springBD;
+if (!K || !K.shots || K.shots.length < 10) throw new Error("設計書に kinetic.shots が無いか、10カット未満（#377）");
+const DIR = `p/${P.product_key}/`, U = SK.U, T = () => SK.T, WAITS = [], pad = (i) => String(i).padStart(4, "0");
+const evT = (id) => { const e = TL.events.find((x) => x.id === id); if (!e) throw new Error(`timing.json に出来事 ${id} が無い`); return e.t; };
+const scOf = (id) => { const s = TL.scenes.find((x) => x.id === id); if (!s) throw new Error(`timing.json に場面 ${id} が無い`); return s; };
+const R = (a, d) => a == null ? d : typeof a === "number" ? a : a[0] === "ev" ? evT(a[1]) + (a[2] || 0) : a[0] === "t0" ? scOf(a[1]).t0 + (a[2] || 0) : a[0] === "t1" ? scOf(a[1]).t1 + (a[2] || 0) : (() => { throw new Error(`時刻の形が違う: ${JSON.stringify(a)}`); })();
+const COPY = Object.fromEntries(P.beats.map((b) => [b.kind, b]));
+if (P.brand && P.brand.accent) document.documentElement.style.setProperty("--acc", P.brand.accent);
+{ const vv = /^voicevox:([^/]+)/.exec((P.prep && P.prep.voice) || ""); if (vv) { const c = document.createElement("div"); c.id = "credit"; c.textContent = `VOICEVOX:${vv[1]}`; document.body.appendChild(c); } }
+
+// ---------- カット：始まり a。つなぎ（tin）は a を真ん中に dur 秒。前のカットは a + dur/2 まで描く ----------
+const SH = K.shots.map((s, i) => Object.assign({}, s, { i, a: i === 0 ? 0 : R(s.at) }));
+SH.forEach((s, i) => { const nx = SH[i + 1]; s.nx = nx; s.z = nx ? nx.a : TL.end + 1; const d = s.tin && s.tin.fx !== "cut" ? (s.tin.dur || 0.3) : 0; s.h = i ? d / 2 : 0;
+  if (s.z - s.a < 0.3) throw new Error(`カット ${s.id} が短すぎる ${(s.z - s.a).toFixed(2)}秒`); });
+
+// ---------- 時間の曲げ（スピードランプ）：始めと終わりは速く、真ん中はゆっくり＝ f(u) = u + k sin(2πu)/2π ----------
+const ramp = (u, k) => { u = clamp(u); return k ? u + k * Math.sin(2 * Math.PI * u) / (2 * Math.PI) : u; };
+
+// ---------- WebGL2 ----------
+const cv = $("gl"), gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: false, alpha: false });
+if (!gl) throw new Error("WebGL2 が使えない（chrome.mjs の WEBGL=1・設計書の webgl: true）");
+const W = 1080, H = 1920;
+const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + src.slice(0, 200)); return s; };
+const VS = `#version 300 es
+in vec2 p; out vec2 v; void main(){ v = p * 0.5 + 0.5; v.y = 1.0 - v.y; gl_Position = vec4(p, 0, 1); }`;   // v＝画面の uv（左上が 0,0）
+const prog = (fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float;\nin vec2 v; out vec4 o;\n" + fs)); gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name.replace(/\[0\]$/, "")] = gl.getUniformLocation(p, a.name); } return { p, u }; };
+{ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); }
+const tex = (w, h, data) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (w) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data || null); return t; };
+const fbo = (w, h, mip) => { const t = tex(w, h); if (mip) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h }; };
+const bindT = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
+const draw = (target, pr, set) => { gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.f : null); gl.viewport(0, 0, target ? target.w : W, target ? target.h : H); gl.useProgram(pr.p); set(pr.u); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+
+// 写真の板：画面の uv → 写真の uv（M：2×3）→ 奥行きで視差（近い物ほど動く）。面の向き（深さの傾き）で釉薬の上を走る光。a＝深さ（近い=1）
+const P_PLATE = prog(`
+uniform sampler2D C, D; uniform vec3 M0, M1; uniform vec2 par; uniform float dz, df, hasD, sweepPos, sweepAmt, iw, ih; uniform vec2 sweepDir, fc, lo, hi;
+float dep(vec2 q){ return hasD > 0.5 ? texture(D, q).r : 0.5; }
+void main(){
+  vec2 q0 = vec2(dot(M0, vec3(v, 1.0)), dot(M1, vec3(v, 1.0)));
+  vec2 q = q0;
+  for (int i = 0; i < 6; i++) { float d = clamp(dep(q) - df, -0.3, 0.3); q = q0 - par * d - (q0 - fc) * dz * d; }   // 逆に解く（視差の写像は q→q0 の向き）。差を ±0.3 で止める＝輪郭の裂けと形の曲がりを防ぐ（商品の形を変えない #068）
+  q = clamp(q, lo, hi);   // 写真の切り取りの外（販売ページの字など）を拾わない
+  vec3 c = texture(C, q).rgb; float d = dep(q);
+  if (sweepAmt > 0.0 && hasD > 0.5) {   // 光の帯（画面の対角を走る）× 面の向きの鏡面（深さの傾きから）。明るい所に少しだけ（#366：暗くしない・#068：描き変えない＝足すのは光だけ・弱く）
+    vec2 e = vec2(1.5 / iw, 1.5 / ih);
+    float dx = dep(q + vec2(e.x, 0.)) - dep(q - vec2(e.x, 0.)), dy = dep(q + vec2(0., e.y)) - dep(q - vec2(0., e.y));
+    vec3 n = normalize(vec3(-dx * 18.0, -dy * 18.0, 1.0)), h = normalize(vec3(sweepDir * 0.55, 1.0));
+    float band = exp(-pow((dot(v - 0.5, sweepDir) - sweepPos) / 0.09, 2.0));
+    float spec = pow(max(dot(n, h), 0.0), 28.0), lum = dot(c, vec3(0.299, 0.587, 0.114));
+    c += sweepAmt * band * (0.10 + 0.55 * spec) * smoothstep(0.15, 0.75, lum) * vec3(1.0, 0.97, 0.92);
+  }
+  o = vec4(c, d);
+}`);
+// ピントのぼかし（半分の大きさ・黄金角の 24 点）：ぼけの大きさ coc＝|深さ−ピント|×絞り。手前の物が奥ににじまないよう、点ごとに自分の coc で重みをつける
+const P_DOF = prog(`
+uniform sampler2D S; uniform float focus, ap, maxR; uniform vec2 px;
+void main(){
+  vec4 c0 = texture(S, v); float r0 = min(maxR, max(0.0, abs(c0.a - focus) - 0.12) * ap);   // ピントの合う厚み（±0.12）＝商品は必ず鮮明（浅いピントで商品をぼかすと安く見える・撮影の調査）。ぼかすのは背景だけ
+  float lod = clamp(log2(max(1.0, r0 * 2.0 / 2.5)), 0.0, 3.0);   // 点の間が空く大きなぼけは、先に縮めてぼかした絵（ミップ）から拾う＝二重の像にしない
+  c0 = textureLod(S, v, lod); vec3 acc = c0.rgb; float wsum = 1.0;
+  for (int i = 0; i < 24; i++) { float fi = float(i) + 0.5, r = sqrt(fi / 24.0) * r0, th = fi * 2.39996;
+    vec4 s = textureLod(S, v + vec2(cos(th), sin(th)) * r * px, lod); float rs = min(maxR, max(0.0, abs(s.a - focus) - 0.12) * ap);
+    float w = smoothstep(r - 1.0, r + 1.0, max(rs, r0 * 0.6)); acc += s.rgb * w; wsum += w; }
+  o = vec4(acc / wsum, r0 / maxR);
+}`);
+// つなぎ＋ピントの合成（全画面）：A（出る）と B（入る）を、それぞれ鮮明とぼけを混ぜてから、つなぎの種類で合わせる
+const P_COMP = prog(`
+uniform sampler2D A, Ab, B, Bb; uniform float q, fx, hasB, fA, fB; uniform vec2 dir;
+vec3 shot(sampler2D S, sampler2D Sb, vec2 u){ u = clamp(u, vec2(0.001), vec2(0.999)); vec4 b = texture(Sb, u); return mix(texture(S, u).rgb, b.rgb, smoothstep(0.12, 0.4, b.a)); }   // ぼけが 1.2px（半分の大きさ）までは鮮明な絵のまま
+float sdep(sampler2D S, vec2 u){ return texture(S, clamp(u, vec2(0.001), vec2(0.999))).a; }
+float eio(float x){ return x < 0.5 ? 16.0*x*x*x*x*x : 1.0 - pow(-2.0*x + 2.0, 5.0) / 2.0; }
+void main(){
+  if (hasB < 0.5) { o = vec4(shot(A, Ab, v), 1.0); return; }
+  vec3 ca, cb; float m;
+  if (fx < 1.5) {   // 1 ホイップ：横に振る。真ん中で一番ぶれる（方向のぶれ 12点）
+    float e = eio(q), bl = pow(sin(3.14159 * q), 2.0) * 0.16; ca = vec3(0.); cb = vec3(0.);
+    for (int i = 0; i < 12; i++) { float k = (float(i) / 11.0 - 0.5) * bl;
+      ca += shot(A, Ab, v + dir * (e * 1.0 + k)); cb += shot(B, Bb, v + dir * ((e - 1.0) * 1.0 + k)); }
+    ca /= 12.0; cb /= 12.0; m = smoothstep(0.42, 0.58, q);
+  } else if (fx < 2.5) {   // 2 寄りの抜け：A に飛び込み、B が奥から止まる（放射のぶれ 10点）
+    vec2 c = vec2(0.5, 0.45); float sa = 1.0 + 1.6 * q * q, sb = 0.55 + 0.45 * (1.0 - pow(1.0 - q, 3.0)), bl = sin(3.14159 * q) * 0.10; ca = vec3(0.); cb = vec3(0.);
+    for (int i = 0; i < 10; i++) { float k = 1.0 - bl * float(i) / 9.0;
+      ca += shot(A, Ab, c + (v - c) / (sa / k)); cb += shot(B, Bb, c + (v - c) * sb * k); }
+    ca /= 10.0; cb /= 10.0; m = smoothstep(0.35, 0.65, q);
+  } else if (fx < 3.5) {   // 3 奥行きで現れる：B の近い物から先に（境目に細い光）
+    ca = shot(A, Ab, v); cb = shot(B, Bb, v); float d = sdep(B, v), th = 1.15 - 1.3 * q;
+    m = smoothstep(th - 0.06, th + 0.06, d); float edge = exp(-pow((d - th) / 0.035, 2.0)) * sin(3.14159 * q);
+    cb += edge * vec3(1.0, 0.86, 0.62) * 0.55;
+  } else {   // 4 光の焼け：暖かい光が横切りながら溶ける（白く飛ばさない＝最大 +0.35）
+    ca = shot(A, Ab, v); cb = shot(B, Bb, v); m = smoothstep(0.3, 0.7, q);
+    float g = sin(3.14159 * q), x = dot(v, normalize(dir)) - (q * 1.6 - 0.3);
+    vec3 leak = vec3(1.0, 0.62, 0.30) * exp(-x * x / 0.08) * 0.35 * g + vec3(1.0, 0.85, 0.65) * 0.10 * g;
+    ca += leak; cb += leak;
+  }
+  o = vec4(mix(ca, cb, m), 1.0);
+}`);
+// 光のにじみ用：明るい所だけ（1/4 の大きさ）→ 横・縦のぼかし
+const P_BRIGHT = prog(`uniform sampler2D S; void main(){ vec3 c = texture(S, v).rgb; float l = dot(c, vec3(0.299,0.587,0.114)); o = vec4(c * smoothstep(0.62, 0.95, l), 1.0); }`);
+const P_BLUR = prog(`uniform sampler2D S; uniform vec2 d; void main(){ vec3 a = vec3(0.); float w[5] = float[](0.227, 0.194, 0.121, 0.054, 0.016);
+  a += texture(S, v).rgb * w[0]; for (int i = 1; i < 5; i++) { a += texture(S, v + d * float(i)).rgb * w[i]; a += texture(S, v - d * float(i)).rgb * w[i]; } o = vec4(a, 1.0); }`);
+// 仕上げ：にじみ・赤いハレーション・字幕の帯だけ少しぼかして少し落とす・ごく弱い周辺の陰り・フィルムの粒・色ずれ（端だけ）・やわらかい肩のトーン
+const P_FINAL = prog(`
+uniform sampler2D S, Bl, Bs; uniform float t, bloom, band0, band1, bandAmt, grain, vig; uniform vec2 res;
+float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
+vec3 tone(vec3 c){ return c * (1.0 + c / 9.0) / (1.0 + c / 1.9) * 1.32; }   // 肩だけ丸める（暗部と中間はほぼそのまま＝暗くしない）
+void main(){
+  vec2 cc = v - 0.5; float r2 = dot(cc * vec2(0.5625, 1.0), cc * vec2(0.5625, 1.0));
+  vec2 ca = cc * r2 * 0.006;   // 色ずれ：端だけ・最大 2px ほど
+  vec3 c = vec3(texture(S, v + ca).r, texture(S, v).g, texture(S, v - ca).b);
+  float bm = smoothstep(band0 - 0.06, band0 + 0.02, v.y) * (1.0 - smoothstep(band1 - 0.02, band1 + 0.06, v.y));   // 字幕の帯
+  vec3 bs = texture(Bs, v).rgb; float bl = dot(bs, vec3(0.299, 0.587, 0.114));
+  c = mix(c, bs, bm * bandAmt * 0.85); c *= 1.0 - bm * bandAmt * (0.18 + 0.42 * smoothstep(0.35, 0.85, bl));   // 字幕の帯：明るい背景の所だけ深く落とす（暗い所はほぼそのまま＝全体は暗くしない #366）・4.5:1 を守る
+  vec3 b = texture(Bl, v).rgb; c += b * bloom; c += b * vec3(0.55, 0.16, 0.06) * bloom * 0.9;   // にじみ＋ハレーション（赤）
+  c = tone(c);
+  c *= 1.0 - vig * smoothstep(0.10, 0.42, r2);
+  float g = hash(v * res + fract(t * 23.17) * 931.0) - 0.5; c += g * grain * (0.6 + 0.4 * (1.0 - dot(c, vec3(0.33))));
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`);
+
+// ---------- 素材：写真と奥行き（読み込んで板に） ----------
+const IMGS = {}; const loadImg = (src) => IMGS[src] || (IMGS[src] = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(`読めない: ${src}`)); im.src = src; }));
+const TEX = {}; const texOf = async (src) => TEX[src] || (TEX[src] = (async () => { const im = await loadImg(src); const t = tex(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); return { t, w: im.naturalWidth, h: im.naturalHeight }; })());
+const PL = {};   // ショットの板（color, depth, w, h）
+// 実写の映像（plate.seq＝fv/<名前>_0000.jpg … の連番・n コマ・30コマ/秒・rate＜1 でゆっくり）：コマは seek のたびに読んで、そのショットの板に上げる（全部を先に読むと重い）
+const SEQ = {}, seqSrc = (s, t) => { const p = s.plate, n = p.n, i = Math.floor(Math.max(0, t - s.a + (p.lead || 0)) * 30 * (p.rate || 1) + 1e-6) + (p.from || 0), m = 2 * (n - 1), k = ((i % m) + m) % m; return `${DIR}fv/${p.seq}_${pad(k >= n ? m - k : k)}.jpg`; };
+const seqLoad = async (t) => { const need = SH.filter((s) => s.plate.seq && t >= s.a - s.h - 0.01 && t < s.z + (s.nx ? s.nx.h : 0) + 0.01);
+  for (const s of need) { const src = seqSrc(s, t), q = SEQ[s.id]; if (q.src === src) continue; const im = await loadImg(src); delete IMGS[src];
+    gl.bindTexture(gl.TEXTURE_2D, q.c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); q.c.w = im.naturalWidth; q.c.h = im.naturalHeight; q.src = src; } };
+const prepare = async () => { for (const s of SH) { const p = s.plate; if (!p || !(p.img || p.seq)) throw new Error(`${s.id}: plate.img か plate.seq が無い`);
+  if (p.seq) { if (!p.n) throw new Error(`${s.id}: plate.n（コマ数）が無い`); const im = await loadImg(`${DIR}fv/${p.seq}_0000.jpg`), t0 = tex(); gl.bindTexture(gl.TEXTURE_2D, t0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    PL[s.id] = SEQ[s.id] = { c: { t: t0, w: im.naturalWidth, h: im.naturalHeight }, d: null, fd: 0.5, src: "" }; continue; }
+  const c = await texOf(`${DIR}img/${p.img}`), d = p.depth ? await texOf(`${DIR}img/${p.depth}`) : null; PL[s.id] = { c, d, fd: 0.5 };
+  if (d) { const im = await loadImg(`${DIR}img/${p.depth}`), g = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); g.canvas.width = im.naturalWidth; g.canvas.height = im.naturalHeight; g.drawImage(im, 0, 0);
+    const cr = p.crop || [0, 0, c.w, c.h], f = p.focal || [0.5, 0.5], x = Math.round(cr[0] + cr[2] * f[0]), y = Math.round(cr[1] + cr[3] * f[1]), r = Math.round(Math.min(cr[2], cr[3]) * 0.04);
+    const px = g.getImageData(x - r, y - r, 2 * r + 1, 2 * r + 1).data; let sum = 0; for (let i = 0; i < px.length; i += 4) sum += px[i]; PL[s.id].fd = sum / (px.length / 4) / 255; } } };   // ピントの自動：見せたい所の周り（短辺の 4%）の奥行きの平均
+
+// 画面の uv → 写真の uv（cover・crop・焦点の周りの寄り z・横 x/y（画面の高さの割合）・回転 r）
+const affine = (s, t) => { const p = s.plate, pl = PL[s.id], cr = p.crop || [0, 0, pl.c.w, pl.c.h], cam = s.cam || {}, D = Math.max(0.3, s.z - s.a);
+  const u = ramp((t - s.a) / D, cam.ramp == null ? 0.55 : cam.ramp), k = E.inOutCubic(u), L = (v, d) => (v ? lerp(v[0], v[1], k) : d);
+  const z = L(cam.z, 1.06), x = L(cam.x, 0), y = L(cam.y, 0), r = L(cam.r, 0) * Math.PI / 180;
+  const ia = cr[2] / cr[3], sa = W / H, cov = Math.max(1, sa / ia) * (cam.over || 1.07);   // 板の高さ（画面の高さ=1）
+  const fx = (p.focal || [0.5, 0.5]), cs = Math.cos(r), sn = Math.sin(r);
+  // 画面の点 (v) → 中心からの差（画面の高さの単位）→ 回転・寄り・横 → 写真の中の位置（crop の 0..1）→ 元の写真の uv
+  const ax = sa, sc = 1 / (z * cov);
+  const m00 = cs * sc * ax, m01 = sn * sc, m10 = -sn * sc * ax, m11 = cs * sc;   // (dvx,dvy) → 写真の高さ単位
+  const kx = 1 / ia, ky = 1;   // 高さ単位 → crop の 0..1
+  const ox = fx[0] - x * kx / cov, oy = fx[1] - y / cov;
+  const cx = cr[0] / pl.c.w, cy = cr[1] / pl.c.h, wx = cr[2] / pl.c.w, wy = cr[3] / pl.c.h;
+  // q = c + w * ( o + K * R * (v - 0.5) )
+  const A0 = wx * kx * m00, A1 = wx * kx * m01, B0 = wy * ky * m10, B1 = wy * ky * m11;
+  return { M0: [A0, A1, cx + wx * ox - 0.5 * (A0 + A1)], M1: [B0, B1, cy + wy * oy - 0.5 * (B0 + B1)], u, k, fc: [cx + wx * fx[0], cy + wy * fx[1]], lo: [cx + 0.5 / pl.c.w, cy + 0.5 / pl.c.h], hi: [cx + wx - 0.5 / pl.c.w, cy + wy - 0.5 / pl.c.h] }; };
+
+const FA = fbo(W, H, true), FB = fbo(W, H, true), DA = fbo(W / 2, H / 2), DB = fbo(W / 2, H / 2), FC = fbo(W, H), Q1 = fbo(W / 4, H / 4), Q2 = fbo(W / 4, H / 4), Q3 = fbo(W / 4, H / 4), Q4 = fbo(W / 4, H / 4);
+const renderShot = (s, t, F, Dq) => { const pl = PL[s.id], af = affine(s, t), cam = s.cam || {}, fo = s.focus || {}, sw = s.sweep;
+  const par = cam.par ? [lerp(cam.par[0][0], cam.par[1][0], af.k), lerp(cam.par[0][1], cam.par[1][1], af.k)] : [0, 0], dz = cam.dz ? lerp(cam.dz[0], cam.dz[1], af.k) : 0;
+  let sp = 0, sa = 0; if (sw) { const a0 = R(sw.at, s.a), u = (t - a0) / (sw.dur || 1.1); if (u > 0 && u < 1) { sp = lerp(-0.75, 0.75, E.inOutCubic(u)); sa = (sw.amt || 1) * Math.sin(Math.PI * u); } }
+  draw(F, P_PLATE, (u) => { bindT(0, pl.c.t); bindT(1, pl.d ? pl.d.t : pl.c.t); gl.uniform1i(u.C, 0); gl.uniform1i(u.D, 1); gl.uniform3fv(u.M0, af.M0); gl.uniform3fv(u.M1, af.M1);
+    gl.uniform2fv(u.par, par); gl.uniform1f(u.dz, dz); gl.uniform1f(u.df, pl.fd); gl.uniform1f(u.hasD, pl.d ? 1 : 0); gl.uniform2fv(u.fc, af.fc); gl.uniform2fv(u.lo, af.lo); gl.uniform2fv(u.hi, af.hi);   // df＝視差の軸＝見せたい所の奥行き（そこは動かず、手前と奥が逆に動く）
+    gl.uniform1f(u.sweepPos, sp); gl.uniform1f(u.sweepAmt, sa); const dv = sw && sw.dir ? sw.dir : [0.8, 0.6], n = Math.hypot(...dv); gl.uniform2f(u.sweepDir, dv[0] / n, dv[1] / n);
+    gl.uniform1f(u.iw, pl.c.w); gl.uniform1f(u.ih, pl.c.h); });
+  gl.bindTexture(gl.TEXTURE_2D, F.t); gl.generateMipmap(gl.TEXTURE_2D);
+  // ピント：d[0]→d[1] を at から dur 秒で送る（ラックフォーカス）。"auto"＝写真の見せたい所（focal）の奥行き
+  const fu = fo.at != null ? E.inOutCubic((t - R(fo.at, s.a)) / (fo.dur || 0.6)) : af.k, fd = (fo.d || ["auto"]).map((x) => (x === "auto" ? pl.fd : x)), focus = lerp(fd[0], fd[fd.length - 1], fd.length > 1 ? fu : 0);
+  draw(Dq, P_DOF, (u) => { bindT(0, F.t); gl.uniform1i(u.S, 0); gl.uniform1f(u.focus, focus); gl.uniform1f(u.ap, pl.d ? (fo.ap == null ? 16 : fo.ap) : 0); gl.uniform1f(u.maxR, 10); gl.uniform2f(u.px, 1 / (W / 2), 1 / (H / 2)); }); };
+const FX = { whip: 1, zoom: 2, depth: 3, burn: 4 };
+const frame = (t) => {
+  const cur = SH.reduce((m, x) => (t >= x.a - x.h ? x : m), SH[0]);
+  const inT = cur.i > 0 && cur.h > 0 && t < cur.a + cur.h, prev = inT ? SH[cur.i - 1] : null;
+  renderShot(cur, t, FA, DA); if (prev) renderShot(prev, t, FB, DB);
+  const q = prev ? clamp((t - (cur.a - cur.h)) / (2 * cur.h)) : 0, tin = cur.tin || {}, dv = tin.dir || [1, 0];
+  draw(FC, P_COMP, (u) => { bindT(0, prev ? FB.t : FA.t); bindT(1, prev ? DB.t : DA.t); bindT(2, FA.t); bindT(3, DA.t);
+    gl.uniform1i(u.A, 0); gl.uniform1i(u.Ab, 1); gl.uniform1i(u.B, 2); gl.uniform1i(u.Bb, 3); gl.uniform1f(u.q, q); gl.uniform1f(u.fx, FX[tin.fx] || 1); gl.uniform1f(u.hasB, prev ? 1 : 0); gl.uniform2f(u.dir, dv[0], dv[1]); });
+  draw(Q1, P_BRIGHT, (u) => { bindT(0, FC.t); gl.uniform1i(u.S, 0); });
+  draw(Q2, P_BLUR, (u) => { bindT(0, Q1.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 2.2 / (W / 4), 0); });
+  draw(Q1, P_BLUR, (u) => { bindT(0, Q2.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 0, 2.2 / (H / 4)); });
+  // 字幕の帯のぼかし用（全体を 1/4 でぼかした物）
+  draw(Q3, P_BLUR, (u) => { bindT(0, FC.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 1.6 / (W / 4), 0); });
+  draw(Q4, P_BLUR, (u) => { bindT(0, Q3.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 0, 1.6 / (H / 4)); });
+  const G = K.grade || {}, sy = (K.suby || 1180) / H;
+  draw(null, P_FINAL, (u) => { bindT(0, FC.t); bindT(1, Q1.t); bindT(2, Q4.t); gl.uniform1i(u.S, 0); gl.uniform1i(u.Bl, 1); gl.uniform1i(u.Bs, 2);
+    gl.uniform1f(u.t, t); gl.uniform1f(u.bloom, G.bloom == null ? 0.22 : G.bloom); gl.uniform1f(u.grain, G.grain == null ? 0.045 : G.grain); gl.uniform1f(u.vig, G.vig == null ? 0.16 : G.vig);
+    gl.uniform1f(u.band0, sy - 0.02); gl.uniform1f(u.band1, sy + (G.bandH || 0.15)); gl.uniform1f(u.bandAmt, subOn(t) ? 1 : 0); gl.uniform2f(u.res, W, H); });
+};
+let READYGL = false;   // 写真を板にする前（SK.boot の最初の seek）は描かない
+U.push(() => { if (READYGL) frame(T()); });
+
+// ---------- 字幕（語りの1行ごと・その場面の sub）：言葉の頭で下から少し浮いて現れる（0.35秒・行き過ぎなし） ----------
+const SUBS = [];
+TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return; if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
+  const sc = TL.scenes.find((x) => x.id === v.scene), zn = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
+  const a = Math.max(0, v.start - 0.05), z = sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;
+  const e = el("div", { class: "t subt", style: `top:${K.suby || 1180}px` }, b.sub, $("ui")); SUBS.push([a, z]);
+  U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const k = i === 0 ? 1 : SP(t - a, 0.35, 0); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.12)).toFixed(3); e.style.transform = `translateY(${((1 - k) * 18).toFixed(2)}px)`; }); });
+const subOn = (t) => SUBS.some(([a, z]) => t >= a - 0.1 && t < z + 0.1) || TL.scenes.some((sc) => (COPY[sc.id] || {}).review && t >= sc.t0 - 0.1 && t < sc.t1);
+
+// ---------- 見出し（カットの title：明朝・1字ずつ下からマスク・字間が少し詰まって止まる） ----------
+for (const s of SH) if (s.title) { const x = s.title, a = R(x.at, s.a), zz = x.to ? R(x.to) : s.z, chars = [...x.s];
+  const e = el("div", { class: "t ttl", style: `top:${x.y || 360}px` }, chars.map((c) => `<span class="c"><span class="ci">${c}</span></span>`).join("") + (x.sm ? `<small>${x.sm}</small>` : ""), $("ui"));
+  const cis = [...e.querySelectorAll(".ci")], smE = e.querySelector("small");
+  U.push(() => { const t = T(), on = t >= a && t < zz; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; const u = t - a;
+    cis.forEach((ci, i) => { const k = E.outExpo((u - i * 0.045) / 0.7); ci.style.transform = `translateY(${((1 - k) * 105).toFixed(2)}%)`; });
+    e.style.letterSpacing = `${(0.14 + 0.1 * (1 - E.outQuart(u / 1.4))).toFixed(4)}em`; e.style.opacity = (1 - clamp((t - (zz - 0.2)) / 0.2)).toFixed(3);
+    if (smE) smE.style.opacity = clamp((u - 0.35) / 0.4).toFixed(3); }); }
+
+// ---------- 購入者のレビュー（すりガラスの札・本文は1字ずつ）：言葉を変えずに引用・出典と投稿日（#390） ----------
+TL.scenes.forEach((sc) => { const b = COPY[sc.id], rv = b && b.review; if (!rv) return;
+  for (const k of ["name", "date", "text", "src"]) if (!rv[k]) throw new Error(`レビュー：場面 ${sc.id} の review.${k} が無い`);
+  const n = Math.max(1, Math.min(5, Math.round(rv.stars || 5))), P5 = "M12 2.2l2.95 6.02 6.63.96-4.8 4.67 1.13 6.6L12 17.33 6.09 20.45l1.13-6.6-4.8-4.67 6.63-.96z";
+  const st = Array.from({ length: 5 }, (_, i) => `<path transform="translate(${i * 40},0) scale(1.55)" d="${P5}" fill="${i < n ? "#E9C27A" : "rgba(255,255,255,.25)"}"/>`).join("");
+  const av = `<svg viewBox="0 0 56 56"><circle cx="28" cy="21" r="10" fill="rgba(255,255,255,.55)"/><path d="M10 49c2-10 9-15 18-15s16 5 18 15z" fill="rgba(255,255,255,.55)"/></svg>`;
+  const card = el("div", { class: "rvw", style: `top:${rv.y || 1000}px` }, `<div class="rvh"><span class="rva">${av}</span><span>${rv.name}</span>${rv.meta ? `<span class="rvm">${rv.meta}</span>` : ""}</div>`
+    + `<div class="rvs"><svg width="196" height="37" viewBox="0 0 196 37">${st}</svg><span>${rv.date}</span></div><div class="rvt">${[...rv.text].map((c) => `<span class="rc">${c}</span>`).join("")}</div><div class="rvf">${rv.src}</div>`, $("ui"));
+  const cs = [...card.querySelectorAll(".rc")], a = sc.t0 - 0.05, z = sc.t1, v = TL.voice.find((x) => x.scene === sc.id), ta = (v ? v.start : sc.t0) + 0.3, td = Math.max(0.6, Math.min(1.6, cs.length * 0.07));
+  U.push(() => { const t = T(), on = t >= a && t < z; card.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const k = E.outExpo((t - a) / 0.6); card.style.transform = `translateY(${((1 - k) * 60).toFixed(2)}px)`; card.style.opacity = clamp((t - a) / 0.2).toFixed(3);
+    const m = cs.length * clamp((t - ta) / td); cs.forEach((c, i) => { c.style.opacity = clamp(m - i).toFixed(3); }); }); });
+
+// ---------- 評価の星（K.stars）：金が左から満ちて値で止まる（字ではなく絵） ----------
+if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.scenes.find((x) => x.id === st.beat);
+  if (!(v > 0 && v <= 5) || !sc) throw new Error(`星：beats ${st.beat} の rating（0〜5）か場面が無い`);
+  const S = st.size || 86, G = Math.round(S * 0.24), Wd = 5 * S + 4 * G, X0 = Math.round(482 - Wd / 2), Y0 = st.y || 1040, a = R(st.at, sc.t0) + 0.05, z = sc.t1;
+  const P5 = "M12 2.2l2.95 6.02 6.63.96-4.8 4.67 1.13 6.6L12 17.33 6.09 20.45l1.13-6.6-4.8-4.67 6.63-.96z", NS = SK.NS;
+  const svg = document.createElementNS(NS, "svg"); Object.entries({ width: Wd, height: S, viewBox: `0 0 ${Wd} ${S}`, style: `position:absolute;left:${X0}px;top:${Y0}px;visibility:hidden;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))` }).forEach(([k, x]) => svg.setAttribute(k, x)); $("ui").appendChild(svg);
+  const mk = (tag, at, par) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, x]) => e.setAttribute(k, x)); par.appendChild(e); return e; };
+  const defs = mk("defs", {}, svg);
+  const stars = Array.from({ length: 5 }, (_, i) => { const g = mk("g", { transform: `translate(${i * (S + G)},0) scale(${S / 24})` }, svg);
+    mk("path", { d: P5, fill: "none", stroke: "#E9C27A", "stroke-width": 0.9, "stroke-linejoin": "round" }, g);
+    const cp = mk("clipPath", { id: `lc${i}` }, defs), cr = mk("rect", { x: 2, y: 0, width: 0, height: 24 }, cp); mk("path", { d: P5, fill: "#E9C27A", "clip-path": `url(#lc${i})` }, g); return cr; });
+  U.push(() => { const t = T(), on = t >= a && t < z; svg.style.visibility = on ? "visible" : "hidden"; if (!on) return; svg.style.opacity = clamp((t - a) / 0.3).toFixed(3);
+    const fill = v * E.outQuart(clamp((t - a - 0.25) / 1.0)); stars.forEach((cr, i) => cr.setAttribute("width", (20 * clamp(fill - i) + (fill - i > 0 ? 2 : 0)).toFixed(3))); }); }
+
+// ---------- 起動：写真を板にしてから READY ----------
+SK.boot([400, 500, 700]);
+window.READY = window.READY.then(async () => { await prepare(); READYGL = true; for (const w of [500, 700]) await document.fonts.load(`${w} 60px "Shippori Mincho"`, $("ui").textContent);
+  for (const w of [500, 700]) await document.fonts.load(`${w} 40px "Noto Sans JP"`, $("ui").textContent + "0123456789.");
+  window.seek(0); return true; });
+{ const seek0 = window.seek; window.seek = async (t) => { if (READYGL) await seqLoad(t); seek0(t); gl.finish(); }; }   // 映像のコマを読み終えてから描く（render.mjs は seek の Promise を待つ）
+</script>
+</body></html>

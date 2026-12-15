@@ -1,5 +1,5 @@
 {
- "_comment": "素材の取り方（edge-video.yml）。jmas #384 native：商品は販売ページの実物の写真だけ。全画面のうち2枚は奥行きで動かし、他は帯＋同じ写真のぼかし背景。実行時に取り、ここには置かない",
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux（2026-12-14）：商品は販売ページの実物の写真と、その奥行き（Depth Anything V2 Small）だけ。冒頭の雪は Pexels 19602962（無料・商用可）。実行時に取り、ここには置かない",
  "asp_images": [
   "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new1.jpg",
   "https://image.rakuten.co.jp/yudachigama/cabinet/02079858/web171-26new2.jpg",
@@ -24,7 +24,9 @@
   "https://shop.r10s.jp/yudachigama/cabinet/01330784/web171tw-1.jpg",
   "https://image.rakuten.co.jp/yudachigama/cabinet/01330784/nabekeijyo/nabekeijyo.jpg"
  ],
- "videos": [],
+ "videos": [
+  "https://videos.pexels.com/video-files/19602962/19602962-hd_1080_1920_60fps.mp4"
+ ],
  "lines": [
   {
    "engine": "voicevox",
@@ -93,28 +95,28 @@
  ],
  "prep": [
   [
-   "base"
+   "all"
   ]
  ],
  "depth": true,
  "music": [
   {
-   "file": "1f78770eb618_1.m4a",
-   "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+   "file": "de77b84936ba_2.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1640780&format=mp32",
    "meta": {
-    "q": "happy ukulele",
-    "slug": "1f78770eb618_1",
+    "q": "cinematic piano",
+    "slug": "de77b84936ba_2",
     "license": "by",
     "attribution_required": true,
-    "creator": "Léo Lago",
-    "title": "Le Surfuku",
+    "creator": "zero-project",
+    "title": "A forgotten promise",
     "license_url": "https://creativecommons.org/licenses/by/3.0/",
-    "foreign_landing_url": "https://www.jamendo.com/track/1215453",
-    "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+    "foreign_landing_url": "https://www.jamendo.com/track/1640780",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1640780&format=mp32",
     "source": "jamendo",
-    "attribution": "\"Le Surfuku\" by Léo Lago is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
-    "duration": 185000,
-    "fetched_at": "2026-12-13T15:45:53Z"
+    "attribution": "\"A forgotten promise\" by zero-project is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 232000,
+    "fetched_at": "2026-12-14T23:27:11Z"
    }
   }
  ]

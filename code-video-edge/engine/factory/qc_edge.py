@@ -85,7 +85,9 @@ if KN.get("native"):
         sc = max((x for x in TL["scenes"] if x["t0"] <= t + 0.13), key=lambda x: x["t0"])
         if not s.get("says") or s["says"] not in SAY_.get(sc["id"], ""): nos.append([s["id"], s.get("says"), sc["id"]])
     R["絵と語りの組"] = {"ok": not nos, "合わないカット": nos}
-atcut = lambda t: any(abs(t - c) <= 1.5 / TL["fps"] for c in CUTS)
+#   映画のカメラの型（lux・2026-12-14）：設計書の tin（つなぎ：ホイップ・寄りの抜け・奥行き・光の焼け）は、カットの頭を真ん中に dur 秒かけて替える＝その間も「切り替え」として数えない
+HW = [((s.get("tin") or {}).get("dur", 0) / 2 if (s.get("tin") or {}).get("fx", "cut") != "cut" else 0) for s in KN.get("shots", [])[1:]] if KN.get("native") else []
+atcut = lambda t: any(abs(t - c) <= 1.5 / TL["fps"] + (HW[i] if i < len(HW) else 0) for i, c in enumerate(CUTS))
 chg = (np.abs(fr[1:] - fr[:-1]) > 30).mean((1, 2)); big = [[round((i + 1) / TL["fps"], 3), round(float(chg[i]) * 100, 1)] for i in np.argsort(chg)[::-1] if chg[i] > 0.30 and not atcut((i + 1) / TL["fps"])][:5]
 R["1コマで画面の30%超が変わらない"] = {"ok": not big, "最大%": round(float(chg.max()) * 100, 1), "越えたコマ": big, "数えないカットの頭": [round(c, 3) for c in CUTS]}
 
