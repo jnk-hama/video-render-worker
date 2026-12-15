@@ -250,9 +250,11 @@ if (NV) TL.scenes.forEach((sc) => { const b = COPY[sc.id], rv = b && b.review; i
   for (const k of ["name", "date", "text", "src"]) if (!rv[k]) throw new Error(`レビュー：場面 ${sc.id} の review.${k} が無い`);
   const n = Math.max(1, Math.min(5, Math.round(rv.stars || 5))), P5 = "M12 2.2l2.95 6.02 6.63.96-4.8 4.67 1.13 6.6L12 17.33 6.09 20.45l1.13-6.6-4.8-4.67 6.63-.96z";
   const st = Array.from({ length: 5 }, (_, i) => `<path transform="translate(${i * 40},0) scale(1.55)" d="${P5}" fill="${i < n ? "#F2B01E" : "#DDD6CC"}"/>`).join("");
+  const mos = (s, rgb) => { const w = Math.min(320, Math.max(120, [...s].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 34 : 19), 0))), cols = Math.round(w / 12); // 名前はモザイク（オーナー 2026-12-15「レビューの名前は色んな観点から危ない」）：本人の名前の字は画面に描かない＝モザイクを解かれても出ない。幅だけ名前の長さに合わせ、濃淡は升の位置で決める
+    return `<span class="rvx" style="display:inline-grid;grid-template-columns:repeat(${cols},12px);grid-auto-rows:12px;border-radius:4px;overflow:hidden">${Array.from({ length: cols * 3 }, (_, i) => `<i style="background:rgba(${rgb},${(0.18 + 0.34 * (((i * 7919) % 13) / 12)).toFixed(2)})"></i>`).join("")}</span>`; };
   const av = `<svg viewBox="0 0 58 58"><circle cx="29" cy="22" r="10" fill="#B7AEA3"/><path d="M11 50c2-10 9-15 18-15s16 5 18 15z" fill="#B7AEA3"/></svg>`;
   const ch = [...rv.text].map((c) => `<span class="rc">${c}</span>`).join("");
-  const card = el("div", { class: "rvw", style: `top:${rv.y || 1000}px` }, `<div class="rvh"><span class="rva">${av}</span><span>${rv.name}</span>${rv.meta ? `<span class="rvm">${rv.meta}</span>` : ""}</div>`
+  const card = el("div", { class: "rvw", style: `top:${rv.y || 1000}px` }, `<div class="rvh"><span class="rva">${av}</span>${mos(rv.name, "30,26,22")}${rv.meta ? `<span class="rvm">${rv.meta}</span>` : ""}</div>`
     + `<div class="rvs"><svg width="196" height="37" viewBox="0 0 196 37">${st}</svg><span>${rv.date}</span></div><div class="rvt">${ch}</div><div class="rvf">${rv.src}</div>`, $("ui"));
   const cs = [...card.querySelectorAll(".rc")], a = sc.t0 - 0.05, z = sc.t1, v = TL.voice.find((x) => x.scene === sc.id), ta = (v ? v.start : sc.t0) + 0.35, td = Math.max(0.6, Math.min(1.6, cs.length * 0.07));
   U.push(() => { const t = T(), on = t >= a && t < z; card.style.visibility = on ? "visible" : "hidden"; if (!on) return;
