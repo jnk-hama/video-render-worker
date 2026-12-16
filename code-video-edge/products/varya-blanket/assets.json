@@ -1,0 +1,31 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と、その奥行き（Depth Anything V2 Small）だけ。冒頭の窓の雪は Pexels 35339556（無料・商用可）。実行時に取り、ここには置かない",
+ "asp_images": ["https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/1-1.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/2.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/3.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/4.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/5.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/6.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/7.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/8.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/9.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/10.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/11.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/12.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/13.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/14.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/16.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/17.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/19.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/20.jpg", "https://shop.r10s.jp/kukuya/cabinet/09989064/cozywave-r2/zt2.jpg"],
+ "videos": ["https://videos.pexels.com/video-files/35339556/14973419_1080_1920_60fps.mp4"],
+ "lines": [
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"寒い冬が、ふわとろになる。","speed":1.12,"pause":0.15},
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"触れると、とろける肌ざわり。","speed":1.12,"pause":0.15},
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"温度は、10段階。","speed":1.12,"pause":0.15},
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"ひざにも、肩にも、ベッドにも。","speed":1.12,"pause":0.15},
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"レビューには、布団用にも購入、の声。","speed":1.12,"pause":0.15},
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"評価は、4.61。レビュー、せんろっぴゃくさんけん。","speed":1.12,"pause":0.15},
+  {"engine":"voicevox","speaker":"WhiteCUL","style":"ノーマル","text":"ふわとろ電気毛布。リンクは、プロフィールから。","speed":1.12,"pause":0.15}
+ ],
+ "prep": [["all"]],
+ "depth": true,
+ "music": [{"file": "160ce988ba5d_0.m4a", "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32", "meta": {
+ "q": "soft cinematic piano",
+ "slug": "160ce988ba5d_0",
+ "license": "by",
+ "attribution_required": true,
+ "creator": "Ehma",
+ "title": "Les épaules légères",
+ "license_url": "https://creativecommons.org/licenses/by/3.0/",
+ "foreign_landing_url": "https://www.jamendo.com/track/1687399",
+ "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+ "source": "jamendo",
+ "attribution": "\"Les épaules légères\" by Ehma is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+ "duration": 142000,
+ "fetched_at": "2026-12-15T22:09:10Z"
+}}]
+}
