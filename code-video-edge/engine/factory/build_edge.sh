@@ -22,7 +22,8 @@ node render.mjs segment 60 ${SUB:-8} $((Q*3)) $FR "$OUT/seg3.mp4" &
 wait
 printf "file 'seg0.mp4'\nfile 'seg1.mp4'\nfile 'seg2.mp4'\nfile 'seg3.mp4'\n" > "$OUT/list.txt"
 # 配信向け：平均6Mbps以下・60fps・2秒ごとの鍵フレーム。尺は timing.json の end ちょうど
-$FFMPEG -loglevel error -y -f concat -safe 0 -i "$OUT/list.txt" -i "$OUT/audio.m4a" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -maxrate 6M -bufsize 12M -g 120 -profile:v high -pix_fmt yuv420p -r 60 -c:a copy -t "$END" -movflags +faststart "$OUT/final.mp4"
+# 色は BT.709・TV 範囲（16〜235）で印も付ける（改善係 12/17）：撮った JPEG のままだと BT.601・全域（pc）で、範囲の印を読まない再生機・変換では白い所が飛ぶ（シープボアソファで画素の 8%・1コマ最大 32%）
+$FFMPEG -loglevel error -y -f concat -safe 0 -i "$OUT/list.txt" -i "$OUT/audio.m4a" -map 0:v -map 1:a -vf "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709" -c:v libx264 -preset slow -crf 18 -maxrate 6M -bufsize 12M -g 120 -profile:v high -pix_fmt yuv420p -r 60 -c:a copy -t "$END" -movflags +faststart "$OUT/final.mp4"
 $FFMPEG -loglevel error -y -i "$OUT/final.mp4" -i "$OUT/music_only.m4a" -map 0:v -map 1:a -c copy -t "$END" -movflags +faststart "$OUT/final_music_only.mp4"   # 純音楽版（声も効果音もなし）
 # 帰属表示（#331）：credits.json は作品フォルダ（facts.json の隣）にある。写さないと投稿文に作者名が入らない（Espresso は毎回手で写していた）
 [ -f "$(dirname "$FACTS")/credits.json" ] && cp "$(dirname "$FACTS")/credits.json" "$OUT/credits.json"
