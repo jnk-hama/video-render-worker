@@ -1,0 +1,21 @@
+{
+ "product": "セサミ家具 KUFUL SOFA シープボア ウレタンソファー 2人掛け（sesame-kagu:10001421）",
+ "retrieved": "2026-12-17",
+ "sources": {
+  "page": "楽天 商品ページ https://item.rakuten.co.jp/sesame-kagu/z181100/（actions-fetch ref_pages・2026-12-17）",
+  "review": "https://review.rakuten.co.jp/item/1/314717_10001421/1.1/（2026-12-17）",
+  "api": "rakuten_probe（item_code sesame-kagu:10001421・caption・2026-12-17）・ランキング genre 566180 22位",
+  "asp": "販売ページの画像 z181100_*（image.rakuten.co.jp / shop.r10s.jp の sesame-kagu/cabinet/item/…）"
+ },
+ "claims": [
+  {"id": "F1", "text": "温かみのあるシープボア調生地", "source": "画像 asp18（FABRIC_1）「温かみのあるシープボア調生地」「ふんわりとした触り心地の良い、温かみのあるシープボア調の生地」"},
+  {"id": "F2", "text": "ハイバック仕様（頭部から背中までしっかり支える）", "source": "画像 asp15（HIGH BACK）「くつろぎを深めるハイバック仕様」「頭部から背中までしっかりと支え」"},
+  {"id": "F3", "text": "座る・寝ころぶ・本を読む（使い方の写真）", "source": "画像 asp27（ARMLESS「広々と自由にくつろげます」）・asp30（CURVE）・asp28（BACK VIEW・本を読む人）"},
+  {"id": "F4", "text": "オールウレタンの軽量設計・掃除の際も一人で移動できる軽さ", "source": "画像 asp29（LIGHT WEIGHT）「オールウレタンの軽量設計」「中材はウレタンなので、模様替えや掃除の際も、一人で無理なく移動できる軽さ」"},
+  {"id": "F5", "text": "購入者のレビュー：ゆーたん2200さん（40代・女性）評価4・2025/12/29投稿「ふわふわで気持ちがいい！」", "source": "レビューのページ p0.txt（2026-12-17）＝レビューの見出しをそのまま引用"},
+  {"id": "F6", "text": "評価 4.61・レビュー 346件（2026年12月17日時点）", "source": "商品ページ p0.txt「4.61」「（346件）」（2026-12-17）"},
+  {"id": "F7", "text": "商品名 KUFUL SOFA 2P（シープボア）", "source": "画像 asp6「高密度ウレタン シープボア調ソファ KUFUL SOFA SHEEP BOA 2P」"},
+  {"id": "F8", "text": "楽天ポイントは通常の1倍（倍率は言わない）", "source": "商品ページ p0.txt「227～599ポイント1倍」（2026-12-17）"}
+ ],
+ "not_said": ["疲れにくい・体をやさしく支える（体への効果の言い切り）", "ペット対応生地（P-SAND BEIGE・P-LIGHT GRAY のみ＝色で変わるので言わない）", "価格・クーポン（#390）"]
+}

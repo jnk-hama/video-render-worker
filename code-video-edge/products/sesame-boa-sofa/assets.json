@@ -1,0 +1,132 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。冒頭のキャンドルは Pexels 29931444（無料・商用可）。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_010a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_011a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_012a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_013a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_014a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_015a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_01b.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_02a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_03a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_04b.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_05a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_06a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_point_07a.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_5_item/z181100_point_08c.jpg",
+  "https://image.rakuten.co.jp/sesame-kagu/cabinet/item/ff_5_item/z181100_point_09d.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_11_b.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_4_c.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_5_b.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_6_1b.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_6_2c.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_cl_1_a.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_s_cl_2_a.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_1.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_10.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_12.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_13.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_17.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_2.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_3.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_8.jpg",
+  "https://shop.r10s.jp/sesame-kagu/cabinet/item/ff_2_item/z181100_set_slide_9.jpg"
+ ],
+ "videos": [
+  "https://videos.pexels.com/video-files/29931444/12845687_1080_1920_30fps.mp4"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "冬の夜は、もこもこのソファで。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "生地は、温かみのあるシープボア。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "頭まで預けられる、ハイバック。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "座っても、寝ころんでも、本を読んでも。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "軽いから、掃除の時も一人で動かせる。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、ふわふわで気持ちがいい、の声。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.61。レビュー、さんびゃくよんじゅうろっけん。",
+   "speed": 1.12,
+   "pause": 0.15
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "シープボアのソファ。リンクは、プロフィールから。",
+   "speed": 1.12,
+   "pause": 0.15
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ],
+ "depth": true,
+ "music": [
+  {
+   "file": "ef3db2e43ba4_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1348201&format=mp32",
+   "meta": {
+    "q": "soft jazz piano",
+    "slug": "ef3db2e43ba4_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Hardcore Scm",
+    "title": "Orange Tips [Jazz]",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1348201",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1348201&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Orange Tips [Jazz]\" by Hardcore Scm is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 226000,
+    "fetched_at": "2026-12-17T02:59:30Z"
+   }
+  }
+ ]
+}
