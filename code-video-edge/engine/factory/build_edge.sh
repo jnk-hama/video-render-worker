@@ -9,6 +9,7 @@ export FFMPEG=$(python3 -c "import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())
 export WEBGL=$(python3 -c "import json,sys;print('1' if json.load(open(sys.argv[1])).get('webgl') else '')" "$PJ")   # 3D の型だけ CPU の WebGL を使う（chrome.mjs）
 node factory/test_motionkit.mjs   # 動きの部品（ばね・洪水・ふるえ）の検査。落ちたら描かない（#334）
 python3 factory/lint_swallow.py "$PAGE" stage/motionkit.js stage/edge_tokens.js stage/stagekit.js factory/post.py factory/qc_edge.py   # 行の途中の // に飲まれたコード（3回起きた・#354）。落ちたら描かない
+python3 factory/card.py "$PJ" "$FACTS"   # 作る前のルールカード（誰が・何に困り・どの事実で答えるかを1文で）。書けない物は描かない（2026-12-18・資料「戦略ラボ」）
 grep -q "MK.phys" "$PAGE" && node factory/test_physbake.mjs   # 先に焼いた物理を使う型だけ：同じ spec で同じ表になるか（#354）
 python3 factory/score_edge.py "$OUT" "$VDIR" "$PJ"
 node factory/qc_seek.mjs   # 途中の時刻から描いても同じ絵か（#370：4つに分けて描くので、前のコマの状態に頼る型は区間の頭で絵が変わる）。落ちたら描かない
