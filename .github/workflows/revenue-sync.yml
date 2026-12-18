@@ -1,0 +1,25 @@
+name: revenue-sync
+# ASP の成果を毎日集めて Supabase の public.asp_revenue へ（jmas-ai-os DECISIONS #403）。0円（公開リポジトリの Actions）
+#   鍵はこのリポジトリの Actions のシークレット VC_CLIENT_KEY / VC_CLIENT_SECRET（バリューコマースの管理画面 ツール＞レポートAPI で発行）
+#   鍵が無い日は何もせずに終わる。★公開リポジトリなので、注文の中身はログに出さない（件数だけ）
+on:
+  schedule:
+    - cron: '43 21 * * *'   # 毎朝 6:43（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - name: バリューコマースの注文を集める
+        env:
+          VC_CLIENT_KEY: ${{ secrets.VC_CLIENT_KEY }}
+          VC_CLIENT_SECRET: ${{ secrets.VC_CLIENT_SECRET }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python3 code-video-edge/revenue_sync.py
