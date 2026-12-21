@@ -1,0 +1,105 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ（モデルの着用写真も販売ページの物）。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick3.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick10.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick11.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick12.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick13.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick14.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick15.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick16.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick17.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick18.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817024a02.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817025a02.jpg"
+ ],
+ "depth": true,
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "贈り物に、迷ったら。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "カシミヤ、ひゃくパーセントの、大判ストール。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "幅、ろくじゅっセンチ。長さ、にひゃくセンチ。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "色は、にじゅっしょくから、選べます。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "イニシャルを、ひともじ、ししゅうで入れられます。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、大きいので、巻き方色々楽しめます、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、よんてんろくに。レビュー、にせんにひゃくきゅうじゅうろっけん。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "イニシャル入りの、カシミヤ。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "3d4fe7a00bc6_2.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=693404&format=mp32",
+   "meta": {
+    "q": "christmas",
+    "slug": "3d4fe7a00bc6_2",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Stellar Art Wars Free License",
+    "title": "Best Christmas Yet",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/693404",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=693404&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Best Christmas Yet\" by Stellar Art Wars Free License is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 205000,
+    "fetched_at": "2026-12-11T10:03:30Z"
+   }
+  }
+ ]
+}
