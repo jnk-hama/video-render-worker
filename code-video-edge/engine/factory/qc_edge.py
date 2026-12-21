@@ -9,7 +9,10 @@ pj, outdir, factsp = sys.argv[1:4]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FF = os.environ["FFMPEG"]; V = os.path.join(outdir, "final.mp4"); env = dict(os.environ, QC_CONTRAST="4.5"); R = {}
 TL = json.load(open(os.path.join(ROOT, env["TL"]) if not os.path.isabs(env["TL"]) else env["TL"]))
-node = lambda js: json.loads(subprocess.run(["node", os.path.join(ROOT, js)], capture_output=True, text=True, env=env, cwd=ROOT).stdout.strip().splitlines()[-1])
+def node(js):   # 道具が何も出さずに落ちた時、IndexError ではなく「どれが・なぜ」を出す（12/21 qctext が落ちて原因が見えなかった・Anthropic「エラーは直せる形で返す」）
+    r = subprocess.run(["node", os.path.join(ROOT, js)], capture_output=True, text=True, env=env, cwd=ROOT); out = r.stdout.strip().splitlines()
+    if not out: sys.exit(f"{js} が結果を出さずに終わった（exit {r.returncode}）。最後のエラー：\n" + "\n".join(r.stderr.strip().splitlines()[-8:]))
+    return json.loads(out[-1])
 
 # 1) 長さ・大きさ・フレームレート（完全に一致）
 e = subprocess.run([FF, "-hide_banner", "-i", V, "-map", "0:v", "-f", "null", "-"], capture_output=True, text=True).stderr   # ffprobe は同梱されないので ffmpeg で数える
