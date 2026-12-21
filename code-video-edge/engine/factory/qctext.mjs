@@ -31,10 +31,11 @@ const allStr = []; const all = (v) => { if (typeof v === "string") allStr.push(v
 allStr.forEach((s) => { if (MOJI.test(s)) out.mojibake.push(s.slice(0, 40)); });
 
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
-const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-p.setDefaultTimeout(180000);   // 3D の型（CPU の WebGL・#356）は撮らずにめくった分の画面の合成が溜まり、次の撮影が 30秒を超えた
-await p.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [TL, PR]);
-await p.goto("file://" + path.join(root, process.env.PAGE)); await p.evaluate(() => window.READY);
+const open = async () => { const q = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  q.setDefaultTimeout(180000);   // 3D の型（CPU の WebGL・#356）は撮らずにめくった分の画面の合成が溜まり、次の撮影が 30秒を超えた
+  await q.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [TL, PR]);
+  await q.goto("file://" + path.join(root, process.env.PAGE)); await q.evaluate(() => window.READY); return q; };
+let p = await open();
 
 // 画面のその時刻に「欠けずに見えている」字を DOM の順に並べる（1字ずつ動く見出しも1行として読める）
 const sample = () => {
@@ -132,7 +133,9 @@ out.prRatio = Math.round((prN / n) * 100) / 100; out.expected = expected.length;
 // 5) 数え上がりの行き過ぎ（#381・ルタオで 4.64 が一瞬 4.9 台を出した）：字の層の .n（数え上げの数字）を 1/30秒ごとに読み、
 //    最後に落ち着いた値より大きい（減る数なら小さい）値を一瞬でも出したら落とす＝ページに無い数字を画面に出さない
 { const seen = new Map();
+  let k = 0;
   for (let t = 0; t < TL.end; t += 1 / 30) {
+    if (++k % 150 === 0) { await p.close(); p = await open(); }   // 写真12枚の lux（12/21）で 1/30秒ごとのめくりが溜まりブラウザが落ちた。seek は途中からでも同じ絵なので開き直してよい
     await p.evaluate((t) => window.seek(t), t);
     const vs = await p.evaluate(() => [...document.querySelectorAll("#ui .n")].map((e) => { let x = e, on = true; for (; x && x !== document.body; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < 0.05) { on = false; break; } }
       const v = parseFloat(e.textContent.replace(/,/g, "")); return on && isFinite(v) ? v : null; }));
