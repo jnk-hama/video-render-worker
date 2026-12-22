@@ -1,0 +1,62 @@
+{
+ "product": "EMU Australia Stinger Micro W10937（EMU Australia公式ショップ 楽天市場店・emuaustralia:10000036）",
+ "retrieved": "2026-12-22",
+ "sources": [
+  {
+   "id": "page",
+   "url": "https://item.rakuten.co.jp/emuaustralia/w10937/",
+   "note": "商品ページ（Actions で取得・2026-12-22）"
+  },
+  {
+   "id": "review",
+   "url": "https://review.rakuten.co.jp/item/1/387734_10000036/1.1/",
+   "note": "レビュー一覧（同日）"
+  }
+ ],
+ "claims": [
+  {
+   "id": "F1",
+   "text": "ショート丈のシープスキンブーツ。ショート丈で足元すっきり",
+   "source": "page：「ロングセラーのショート丈。」「ショート丈で足元すっきり暖かく」"
+  },
+  {
+   "id": "F2",
+   "text": "オーストラリア産シープスキン（アッパー：撥水オーストラリアンシープスキン・フットベット：オーストラリアンシープスキン）",
+   "source": "page：「厳選されたオーストラリア産シープスキン」・素材欄"
+  },
+  {
+   "id": "F3",
+   "text": "撥水加工。防水ではない",
+   "source": "page：「急な雨でも安心の撥水加工」／review：ショップの返信「本製品は撥水でございますが防水ではございません」（2026/10/28）"
+  },
+  {
+   "id": "F4",
+   "text": "カラー 11色（Chestnut・Charcoal・Chocolate・Black・Camel・Sand・Dark Olive・Mocha・Chocolate Fondant・Dark Navy・Mushroom）",
+   "source": "page：カラーの選択肢を数えた"
+  },
+  {
+   "id": "F5",
+   "text": "購入者のレビュー「丈が短いので脱ぎ履きがとても楽です！」★5",
+   "source": "review：2026/11/10・女性・50代・W7/24cm・Chocolate"
+  },
+  {
+   "id": "F6",
+   "text": "評価 4.69・レビュー 39件（2026年12月22日時点）",
+   "source": "page・review の表示"
+  },
+  {
+   "id": "F7",
+   "text": "EMU Australia Stinger Micro（EMU＝エミュ）ショートブーツ",
+   "source": "page：商品名「【公式】EMU Australia Stinger Micro ブーツ ショート」・「エミュ 靴」"
+  }
+ ],
+ "not_said": [
+  "価格・10%OFF・クーポン",
+  "防水",
+  "温活・冷え性・抗菌・消臭（効果）",
+  "雪でも滑らない",
+  "クリスマスに間に合う",
+  "他社の名前（レビューに出る UGG）",
+  "ランキング1位"
+ ]
+}

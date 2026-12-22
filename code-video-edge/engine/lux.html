@@ -128,7 +128,7 @@ void main(){
 // つなぎ＋ピントの合成（全画面）：A（出る）と B（入る）を、それぞれ鮮明とぼけを混ぜてから、つなぎの種類で合わせる
 const P_COMP = prog(`
 uniform sampler2D A, Ab, B, Bb; uniform float q, fx, hasB, fA, fB; uniform vec2 dir;
-vec3 shot(sampler2D S, sampler2D Sb, vec2 u){ u = clamp(u, vec2(0.001), vec2(0.999)); vec4 b = texture(Sb, u); return mix(texture(S, u).rgb, b.rgb, smoothstep(0.12, 0.4, b.a)); }   // ぼけが 1.2px（半分の大きさ）までは鮮明な絵のまま
+vec3 shot(sampler2D S, sampler2D Sb, vec2 u){ u = clamp(u, vec2(0.001), vec2(0.999)); vec4 b = texture(Sb, vec2(u.x, 1.0 - u.y)); return mix(texture(S, u).rgb, b.rgb, smoothstep(0.12, 0.4, b.a)); }   // ぼけが 1.2px（半分の大きさ）までは鮮明な絵のまま。1.0 - u.y＝板は1回描くごとに上下が入れ替わる（VS の v.y）。S は1回・Sb は2回描いた物なので向きをそろえる（2026-12-22：ぼけだけ上下逆に重なり、靴の縁が欠けて見えた）
 float sdep(sampler2D S, vec2 u){ return texture(S, clamp(u, vec2(0.001), vec2(0.999))).a; }
 float eio(float x){ return x < 0.5 ? 16.0*x*x*x*x*x : 1.0 - pow(-2.0*x + 2.0, 5.0) / 2.0; }
 void main(){
@@ -172,7 +172,7 @@ void main(){
   float bm = smoothstep(band0 - 0.06, band0 + 0.02, v.y) * (1.0 - smoothstep(band1 - 0.02, band1 + 0.06, v.y));   // 字幕の帯
   vec3 bs = texture(Bs, v).rgb; float bl = dot(bs, vec3(0.299, 0.587, 0.114));
   c = mix(c, bs, bm * bandAmt * 0.85); c *= 1.0 - bm * bandAmt * (0.18 + 0.42 * smoothstep(0.35, 0.85, bl));   // 字幕の帯：明るい背景の所だけ深く落とす（暗い所はほぼそのまま＝全体は暗くしない #366）・4.5:1 を守る
-  vec3 b = texture(Bl, v).rgb; c += b * bloom; c += b * vec3(0.55, 0.16, 0.06) * bloom * 0.9;   // にじみ＋ハレーション（赤）
+  vec3 b = texture(Bl, vec2(v.x, 1.0 - v.y)).rgb; c += b * bloom; c += b * vec3(0.55, 0.16, 0.06) * bloom * 0.9;   // にじみ＋ハレーション（赤）。Bl は奇数回描いた物＝上下をそろえる（2026-12-22）
   c = tone(c);
   c *= 1.0 - vig * smoothstep(0.10, 0.42, r2);
   float g = hash(v * res + fract(t * 23.17) * 931.0) - 0.5; c += g * grain * (0.6 + 0.4 * (1.0 - dot(c, vec3(0.33))));

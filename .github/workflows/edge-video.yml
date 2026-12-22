@@ -15,6 +15,10 @@ on:
         description: 'LINE へ届ける（外すと描いて点検するだけ・Actions の成果物に残す）'
         type: boolean
         default: true
+      quiet:
+        description: 'もう届けた動画の中身だけ差し替える（LINE へ送らない）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write        # Release を作るため
@@ -87,6 +91,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          QUIET: ${{ inputs.quiet }}
         run: |
           set -euo pipefail
           O="$W/stage/p/$KEY/out"; job="marie-code-$KEY-a"

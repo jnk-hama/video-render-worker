@@ -1,0 +1,107 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/s-image-3/20260925102616_9_1.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image-3/20260925102607_12.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image/20200825114450_20.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image-3/20260925102607_7.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image-2/20260908105406_6.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image-4/20261125141145_5.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/s-image-2/20260925102616_7_1.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image-2/20260908105406_15.jpg",
+  "https://image.rakuten.co.jp/emuaustralia/cabinet/biiino/item/main-image-2/20211023081920_11.jpg"
+ ],
+ "depth": true,
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "冬のブーツ、脱ぎ履きが、面倒。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ショート丈なら、足元すっきり。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "中は、オーストラリア産の、シープスキン。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "急な雨でも、撥水加工。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "色は、じゅういっしょく。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、丈が短いので、脱ぎ履きがとても楽です、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、よんてんろくきゅう。レビュー、さんじゅうきゅうけん。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "エミュの、ショートブーツ。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "160ce988ba5d_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+   "meta": {
+    "q": "soft cinematic piano",
+    "slug": "160ce988ba5d_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Ehma",
+    "title": "Les épaules légères",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1687399",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Les épaules légères\" by Ehma is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 142000,
+    "fetched_at": "2026-12-15T22:09:10Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
