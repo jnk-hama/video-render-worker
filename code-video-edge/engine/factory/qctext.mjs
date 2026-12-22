@@ -85,6 +85,7 @@ out.tofu = glyphs;
 // 3) 出るべき文字：0.1秒ごとに見えている文字列を取り、各期待文字列が連続 0.5秒以上ふくまれるか
 const run = new Map(expected.map((s) => [s, { cur: 0, best: 0 }])); let prN = 0, n = 0;
 for (let t = 0.05; t < TL.end; t += 0.1) {
+  if (n && n % 100 === 0) { await p.close(); p = await open(); }   // 下の数え上がりと同じ：めくりを溜めない（2026-12-22）
   await p.evaluate((t) => window.seek(t), t); const r = await p.evaluate(sample); n++; if (r.pr) prN++;
   const L = norm(r.line), mm = r.line.match(MOJI); if (mm && !out.mojibake.some((x) => x.startsWith(`画面: ${mm[0]}`))) out.mojibake.push(`画面: ${mm[0]}（${t.toFixed(1)}秒〜）`);
   for (const [s, v] of run) { if (L.includes(norm(s))) { v.cur += 0.1; v.best = Math.max(v.best, v.cur); } else v.cur = 0; }
@@ -92,6 +93,7 @@ for (let t = 0.05; t < TL.end; t += 0.1) {
 for (const [s, v] of run) if (v.best < 0.5 - 1e-6) out.missing.push(`${s}（最長 ${v.best.toFixed(1)}秒）`);
 // 4) 文字と背景の明るさの差（#277）：0.5秒ごとに、見えている文字の色と、その文字の下の背景（文字を消して撮った画面）の明るさを比べる。3:1 未満は読めない
 const lowc = [];
+await p.close(); p = await open();   // 3) で溜まっためくりを捨ててから撮る（2026-12-22：最初の撮影が 180秒を超えて落ちた・run 50952254497）
 for (let t = 0.25; t < TL.end; t += 0.5) {
   await p.evaluate((t) => window.seek(t), t);
   const boxes = (await p.evaluate(sample)).vb;   // 欠けずに見えている文字だけ（動いて消える途中の字は見ない）
