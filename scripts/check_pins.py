@@ -35,6 +35,7 @@ for path in sorted(glob.glob('.github/workflows/*.yml')):
             if a == '-c':
                 skip = True
                 continue
+            a = a.strip('"\'')   # "rembg[cpu]" のように引用符で囲む書き方もある
             if a.startswith('-'):
                 continue
             name = re.sub(r'[-_.]+', '-', re.split(r'[<>=\[]', a)[0].lower())
