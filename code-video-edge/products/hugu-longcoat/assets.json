@@ -1,0 +1,111 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-26.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-17.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-2.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-22.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-7.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-14.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-21.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-13.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-1.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-16.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-15.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-20.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40908/d272v-5.jpg"
+ ],
+ "depth": true,
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "コート着てるのに、脚が、寒い。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "それなら、脚まで包む、総丈、ひゃくにじゅうさんセンチ。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "立てた襟で、首もとまで、すっぽり。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "裾にはスリット。脚さばきも、らく。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ベージュ、ホワイト、グリーン、グレー、ネイビー、ブラック。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、足元まで暖かいです、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、よんてんよんよん。ろっぴゃくよんじゅういっけん。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ハグユーの、超ロングコート。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "06b52da50a01_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+   "meta": {
+    "q": "acoustic guitar upbeat",
+    "slug": "06b52da50a01_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Jesse Keller",
+    "title": "Lucky Acoustic",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1540859",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Lucky Acoustic\" by Jesse Keller is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 202000,
+    "fetched_at": "2026-12-04T12:05:38Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
