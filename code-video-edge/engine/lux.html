@@ -19,7 +19,7 @@
   #world, #ui { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; }
   #world .m { position:absolute; left:0; top:0; width:1080px; height:1920px; }
   #gl { display:block; width:1080px; height:1920px; }
-  /* 字幕：白・太め・黒いふちは細く＋やわらかい影（高級の字幕＝太い縁取りをしない）。帯は WebGL 側で少しぼかして少し落とす */
+  /* 字幕：白・太め・黒いふちは細く＋やわらかい影（高級の字幕＝太い縁取りをしない）。字の周りだけ WebGL 側で少しぼかして少し落とす（画面の端までの帯にしない・#409） */
   .t { position:absolute; white-space:nowrap; visibility:hidden; }
   .t.subt { left:64px; width:836px; text-align:center; font:700 62px/1.34 "Noto Sans JP"; letter-spacing:.04em; color:#fff;
             -webkit-text-stroke:8px rgba(16,12,8,.9); paint-order:stroke fill; text-shadow:0 4px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.6); transform-origin:50% 60%; }
@@ -162,14 +162,15 @@ const P_BLUR = prog(`uniform sampler2D S; uniform vec2 d; void main(){ vec3 a = 
   a += texture(S, v).rgb * w[0]; for (int i = 1; i < 5; i++) { a += texture(S, v + d * float(i)).rgb * w[i]; a += texture(S, v - d * float(i)).rgb * w[i]; } o = vec4(a, 1.0); }`);
 // 仕上げ：にじみ・赤いハレーション・字幕の帯だけ少しぼかして少し落とす・ごく弱い周辺の陰り・フィルムの粒・色ずれ（端だけ）・やわらかい肩のトーン
 const P_FINAL = prog(`
-uniform sampler2D S, Bl, Bs; uniform float t, bloom, band0, band1, bandAmt, grain, vig; uniform vec2 res;
+uniform sampler2D S, Bl, Bs; uniform float t, bloom, bandAmt, grain, vig; uniform vec2 res; uniform vec4 box;
 float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
 vec3 tone(vec3 c){ return c * (1.0 + c / 9.0) / (1.0 + c / 1.9) * 1.32; }   // 肩だけ丸める（暗部と中間はほぼそのまま＝暗くしない）
 void main(){
   vec2 cc = v - 0.5; float r2 = dot(cc * vec2(0.5625, 1.0), cc * vec2(0.5625, 1.0));
   vec2 ca = cc * r2 * 0.006;   // 色ずれ：端だけ・最大 2px ほど
   vec3 c = vec3(texture(S, v + ca).r, texture(S, v).g, texture(S, v - ca).b);
-  float bm = smoothstep(band0 - 0.06, band0 + 0.02, v.y) * (1.0 - smoothstep(band1 - 0.02, band1 + 0.06, v.y));   // 字幕の帯
+  vec2 bq = abs(v * res - box.xy) - max(box.zw - 40.0, 0.0); float bd = length(max(bq, 0.0));   // 字幕の字の四角からの距離（px）
+  float bm = exp(-bd * bd / 11000.0);   // 字の周りだけ。画面の端から端までの帯は、白い写真で灰色の汚れに見えた（EMU・2026-12-22）
   vec3 bs = texture(Bs, v).rgb; float bl = dot(bs, vec3(0.299, 0.587, 0.114));
   c = mix(c, bs, bm * bandAmt * 0.85); c *= 1.0 - bm * bandAmt * (0.18 + 0.42 * smoothstep(0.35, 0.85, bl));   // 字幕の帯：明るい背景の所だけ深く落とす（暗い所はほぼそのまま＝全体は暗くしない #366）・4.5:1 を守る
   vec3 b = texture(Bl, vec2(v.x, 1.0 - v.y)).rgb; c += b * bloom; c += b * vec3(0.55, 0.16, 0.06) * bloom * 0.9;   // にじみ＋ハレーション（赤）。Bl は奇数回描いた物＝上下をそろえる（2026-12-22）
@@ -239,10 +240,10 @@ const frame = (t) => {
   // 字幕の帯のぼかし用（全体を 1/4 でぼかした物）
   draw(Q3, P_BLUR, (u) => { bindT(0, FC.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 1.6 / (W / 4), 0); });
   draw(Q4, P_BLUR, (u) => { bindT(0, Q3.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 0, 1.6 / (H / 4)); });
-  const G = K.grade || {}, sy = (K.suby || 1180) / H;
+  const G = K.grade || {};
   draw(null, P_FINAL, (u) => { bindT(0, FC.t); bindT(1, Q1.t); bindT(2, Q4.t); gl.uniform1i(u.S, 0); gl.uniform1i(u.Bl, 1); gl.uniform1i(u.Bs, 2);
     gl.uniform1f(u.t, t); gl.uniform1f(u.bloom, G.bloom == null ? 0.22 : G.bloom); gl.uniform1f(u.grain, G.grain == null ? 0.045 : G.grain); gl.uniform1f(u.vig, G.vig == null ? 0.16 : G.vig);
-    gl.uniform1f(u.band0, sy - 0.02); gl.uniform1f(u.band1, sy + (G.bandH || 0.15)); gl.uniform1f(u.bandAmt, subOn(t) ? 1 : 0); gl.uniform2f(u.res, W, H); });
+    const bx = boxAt(t); gl.uniform4f(u.box, ...(bx || [0, 0, 0, 0])); gl.uniform1f(u.bandAmt, bx ? 1 : 0); gl.uniform2f(u.res, W, H); });
 };
 let READYGL = false;   // 写真を板にする前（SK.boot の最初の seek）は描かない
 U.push(() => { if (READYGL) frame(T()); });
@@ -252,10 +253,17 @@ const SUBS = [];
 TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return; if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
   const sc = TL.scenes.find((x) => x.id === v.scene), zn = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
   const a = Math.max(0, v.start - 0.05), z = sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;
-  const e = el("div", { class: "t subt", style: `top:${K.suby || 1180}px` }, b.sub, $("ui")); SUBS.push([a, z]);
+  const e = el("div", { class: "t subt", style: `top:${K.suby || 1180}px` }, b.sub, $("ui")); SUBS.push({ a: i === 0 ? -1 : a, z, els: [e], beat: v.scene });
   U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     const k = i === 0 ? 1 : SP(t - a, 0.35, 0); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.12)).toFixed(3); e.style.transform = `translateY(${((1 - k) * 18).toFixed(2)}px)`; }); });
-const subOn = (t) => SUBS.some(([a, z]) => t >= a - 0.1 && t < z + 0.1) || TL.scenes.some((sc) => (COPY[sc.id] || {}).review && t >= sc.t0 - 0.1 && t < sc.t1);
+// 字幕の後ろを落とす四角：見えている字（星・レビューの札があればそれも）を囲む大きさを起動時に1回だけ測る。続く字幕へは 0.15秒で形を移す
+const boxOf = (els) => { const o = $("ui").getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  els.forEach((e) => { const tr = e.style.transform; e.style.transform = "none"; let rs = [e.getBoundingClientRect()];
+    if (e.classList.contains("subt")) { const g = document.createRange(); g.selectNodeContents(e); rs = [...g.getClientRects()].filter((q) => q.width > 1 && q.width < 835); }
+    e.style.transform = tr; rs.forEach((q) => { x0 = Math.min(x0, q.left - o.left); y0 = Math.min(y0, q.top - o.top); x1 = Math.max(x1, q.right - o.left); y1 = Math.max(y1, q.bottom - o.top); }); });
+  return [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2]; };
+const boxAt = (t) => { const i = SUBS.findIndex((q) => t >= q.a && t < q.z); if (i < 0) return null; const c = SUBS[i], p = SUBS[i - 1], k = p && c.a - p.z < 0.1 ? E.outQuart(clamp((t - c.a) / 0.15)) : 1;
+  return k < 1 ? c.box.map((x, j) => lerp(p.box[j], x, k)) : c.box; };
 
 // ---------- 見出し（カットの title：明朝・1字ずつ下からマスク・字間が少し詰まって止まる） ----------
 for (const s of SH) if (s.title) { const x = s.title, a = R(x.at, s.a), zz = x.to ? R(x.to) : s.z, chars = [...x.s];
@@ -276,6 +284,7 @@ TL.scenes.forEach((sc) => { const b = COPY[sc.id], rv = b && b.review; if (!rv) 
   const av = `<svg viewBox="0 0 56 56"><circle cx="28" cy="21" r="10" fill="rgba(255,255,255,.55)"/><path d="M10 49c2-10 9-15 18-15s16 5 18 15z" fill="rgba(255,255,255,.55)"/></svg>`;
   const card = el("div", { class: "rvw", style: `top:${rv.y || 1000}px` }, `<div class="rvh"><span class="rva">${av}</span>${mos(rv.name, "255,255,255")}${rv.meta ? `<span class="rvm">${rv.meta}</span>` : ""}</div>`
     + `<div class="rvs"><svg width="196" height="37" viewBox="0 0 196 37">${st}</svg><span>${rv.date}</span></div><div class="rvt">${[...rv.text].map((c) => `<span class="rc">${c}</span>`).join("")}</div><div class="rvf">${rv.src}</div>`, $("ui"));
+  SUBS.push({ a: sc.t0 - 0.05, z: sc.t1, els: [card], card: 1 });
   const cs = [...card.querySelectorAll(".rc")], a = sc.t0 - 0.05, z = sc.t1, v = TL.voice.find((x) => x.scene === sc.id), ta = (v ? v.start : sc.t0) + 0.3, td = Math.max(0.6, Math.min(1.6, cs.length * 0.07));
   U.push(() => { const t = T(), on = t >= a && t < z; card.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     const k = E.outExpo((t - a) / 0.6); card.style.transform = `translateY(${((1 - k) * 60).toFixed(2)}px)`; card.style.opacity = clamp((t - a) / 0.2).toFixed(3);
@@ -286,7 +295,7 @@ if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.
   if (!(v > 0 && v <= 5) || !sc) throw new Error(`星：beats ${st.beat} の rating（0〜5）か場面が無い`);
   const S = st.size || 86, G = Math.round(S * 0.24), Wd = 5 * S + 4 * G, X0 = Math.round(482 - Wd / 2), Y0 = st.y || 1040, a = R(st.at, sc.t0) + 0.05, z = sc.t1;
   const P5 = "M12 2.2l2.95 6.02 6.63.96-4.8 4.67 1.13 6.6L12 17.33 6.09 20.45l1.13-6.6-4.8-4.67 6.63-.96z", NS = SK.NS;
-  const svg = document.createElementNS(NS, "svg"); Object.entries({ width: Wd, height: S, viewBox: `0 0 ${Wd} ${S}`, style: `position:absolute;left:${X0}px;top:${Y0}px;visibility:hidden;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))` }).forEach(([k, x]) => svg.setAttribute(k, x)); $("ui").appendChild(svg);
+  const svg = document.createElementNS(NS, "svg"); Object.entries({ width: Wd, height: S, viewBox: `0 0 ${Wd} ${S}`, style: `position:absolute;left:${X0}px;top:${Y0}px;visibility:hidden;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))` }).forEach(([k, x]) => svg.setAttribute(k, x)); $("ui").appendChild(svg); SUBS.forEach((q) => { if (q.beat === st.beat) q.els.push(svg); });
   const mk = (tag, at, par) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, x]) => e.setAttribute(k, x)); par.appendChild(e); return e; };
   const defs = mk("defs", {}, svg);
   const stars = Array.from({ length: 5 }, (_, i) => { const g = mk("g", { transform: `translate(${i * (S + G)},0) scale(${S / 24})` }, svg);
@@ -299,6 +308,7 @@ if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.
 SK.boot([400, 500, 700]);
 window.READY = window.READY.then(async () => { await prepare(); READYGL = true; for (const w of [500, 700]) await document.fonts.load(`${w} 60px "Shippori Mincho"`, $("ui").textContent);
   for (const w of [500, 700]) await document.fonts.load(`${w} 40px "Noto Sans JP"`, $("ui").textContent + "0123456789.");
+  SUBS.sort((p, q) => p.a - q.a); SUBS.forEach((q) => { q.box = boxOf(q.els); if (q.card) q.box = [q.box[0], q.box[1], q.box[2] - 60, q.box[3] - 60]; });   // 札は中だけ（外へは出さない）
   window.seek(0); return true; });
 { const seek0 = window.seek; window.seek = async (t) => { if (READYGL) await seqLoad(t); seek0(t); gl.finish(); }; }   // 映像のコマを読み終えてから描く（render.mjs は seek の Promise を待つ）
 </script>
