@@ -169,10 +169,10 @@ void main(){
   vec2 cc = v - 0.5; float r2 = dot(cc * vec2(0.5625, 1.0), cc * vec2(0.5625, 1.0));
   vec2 ca = cc * r2 * 0.006;   // 色ずれ：端だけ・最大 2px ほど
   vec3 c = vec3(texture(S, v + ca).r, texture(S, v).g, texture(S, v - ca).b);
-  vec2 bq = abs(v * res - box.xy) - max(box.zw - 40.0, 0.0); float bd = length(max(bq, 0.0));   // 字幕の字の四角からの距離（px）
+  vec2 bq = abs(v * res - box.xy) - max(box.zw - 20.0, 0.0); float bd = length(max(bq, 0.0));   // 字幕の字の四角からの距離（px）
   float bm = exp(-bd * bd / 11000.0);   // 字の周りだけ。画面の端から端までの帯は、白い写真で灰色の汚れに見えた（EMU・2026-12-22）
   vec3 bs = texture(Bs, v).rgb; float bl = dot(bs, vec3(0.299, 0.587, 0.114));
-  c = mix(c, bs, bm * bandAmt * 0.85); c *= 1.0 - bm * bandAmt * (0.18 + 0.42 * smoothstep(0.35, 0.85, bl));   // 字幕の帯：明るい背景の所だけ深く落とす（暗い所はほぼそのまま＝全体は暗くしない #366）・4.5:1 を守る
+  c = mix(c, bs, bm * bandAmt * 0.85); c *= 1.0 - bm * bandAmt * (0.18 + 0.52 * smoothstep(0.35, 0.80, bl));   // 字幕の帯：明るい背景の所だけ深く落とす（暗い所はほぼそのまま＝全体は暗くしない #366）・4.5:1 を守る
   vec3 b = texture(Bl, vec2(v.x, 1.0 - v.y)).rgb; c += b * bloom; c += b * vec3(0.55, 0.16, 0.06) * bloom * 0.9;   // にじみ＋ハレーション（赤）。Bl は奇数回描いた物＝上下をそろえる（2026-12-22）
   c = tone(c);
   c *= 1.0 - vig * smoothstep(0.10, 0.42, r2);
@@ -308,6 +308,12 @@ if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.
 SK.boot([400, 500, 700]);
 window.READY = window.READY.then(async () => { await prepare(); READYGL = true; for (const w of [500, 700]) await document.fonts.load(`${w} 60px "Shippori Mincho"`, $("ui").textContent);
   for (const w of [500, 700]) await document.fonts.load(`${w} 40px "Noto Sans JP"`, $("ui").textContent + "0123456789.");
+  // つかみ（1行目）だけ大きく：伸びた商品動画は 0〜3秒に大きな字がある（vidIQ 12/18・5本中5本）。一番長い行が幅いっぱいになる大きさ・上限 118px（2026-12-23・#411）
+  { const e = SUBS.find((q) => q.a < 0).els[0], g = document.createRange(), rows = {};   // 1行が「<b>もこもこ</b>のソファで」のように分かれていても、同じ高さの物をまとめて1行の幅にする
+    [...e.childNodes].filter((n) => n.nodeName !== "SMALL").forEach((n) => { g.selectNodeContents(n); [...g.getClientRects()].forEach((q) => { if (q.width < 1) return;
+      const r = rows[Math.round(q.bottom / 20)] = rows[Math.round(q.bottom / 20)] || [1e9, -1e9]; r[0] = Math.min(r[0], q.left); r[1] = Math.max(r[1], q.right); }); });
+    const w = Math.max(1, ...Object.values(rows).map((r) => r[1] - r[0]));
+    e.style.fontSize = `${Math.min(118, Math.floor(62 * 820 / w))}px`; e.style.lineHeight = "1.2"; e.querySelectorAll("b").forEach((x) => { x.style.color = "#FFEBC2"; }); }   // 大きい字の金は少し明るく（白い毛布・ボアの上で 4.5:1）
   SUBS.sort((p, q) => p.a - q.a); SUBS.forEach((q) => { q.box = boxOf(q.els); if (q.card) q.box = [q.box[0], q.box[1], q.box[2] - 60, q.box[3] - 60]; });   // 札は中だけ（外へは出さない）
   window.seek(0); return true; });
 { const seek0 = window.seek; window.seek = async (t) => { if (READYGL) await seqLoad(t); seek0(t); gl.finish(); }; }   // 映像のコマを読み終えてから描く（render.mjs は seek の Promise を待つ）
