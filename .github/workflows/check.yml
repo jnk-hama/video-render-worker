@@ -55,7 +55,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # constraints.txt は Python 3.12 用。latest は 3.14 になり部品が入らない（edge-video と同じ版に固定・2026-12-23）
     timeout-minutes: 10
     defaults:
       run:
