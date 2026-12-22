@@ -35,7 +35,7 @@ if text:
     for n in nums(joined):   # 画面と語りに無い数字を書かない（画面の数字は qc_edge が facts と照らす）
         if n not in nums(shown): sys.exit(f"説明文の数字 {''.join(n)} が画面と語りに無い")
     if re.search(r"[¥￥]|\d円", joined): sys.exit("説明文に価格がある")
-    if "評価" in joined and "時点" not in joined: sys.exit("説明文の評価に取得日が無い")
+    if "評価" in joined: sys.exit("説明文に評価は書かない（オーナー 2026-12-22）")
 url = post.get("affiliate_url") or P.get("affiliate_url")   # 設計書の上の段に置いた物も読む（UGREEN は rakuten の取り込みで上の段に入っていた）
 body = ["#PR " + text[0]] + text[1:] if text else ["#PR " + hook, ""] + ["✔ " + p for p in points] + [""]
 tiktok = "\n".join(body + notes + ["", "商品リンクはプロフィールから", " ".join(tags + ["#楽天"])] + ([""] + credit_lines if credit_lines else []))
