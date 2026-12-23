@@ -1,0 +1,112 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-5.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-30.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-10.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-6.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-20.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-28.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-29.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-17.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-21.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-12.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-25.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-13.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-18.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-26.jpg"
+ ],
+ "depth": true,
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ニットが、チクチクする人へ。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "これは、チクチクしない、かのこニット。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "襟も、袖も、裾も、くるん。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "でこぼこの編み目で、重ね着も、しやすい。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "無地だけで、きゅうしょく。配色も、ごしょく。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、かゆくなくとても暖かいです、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、よんてんさんなな。せんにひゃくきゅうけん。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ハグユーの、かのこニット。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "ef3db2e43ba4_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1348201&format=mp32",
+   "meta": {
+    "q": "soft jazz piano",
+    "slug": "ef3db2e43ba4_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Hardcore Scm",
+    "title": "Orange Tips [Jazz]",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1348201",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1348201&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Orange Tips [Jazz]\" by Hardcore Scm is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 226000,
+    "fetched_at": "2026-12-17T02:59:30Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
