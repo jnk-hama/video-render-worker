@@ -63,6 +63,34 @@ const sample = () => {
       if (ok) texts.push(s); } });
   return { line: texts.join(""), pr, vb };
 };
+// 4) 文字と背景の明るさの差（#277）：0.5秒ごとに、見えている文字の色と、その文字の下の背景（文字を消して撮った画面）の明るさを比べる。3:1 未満は読めない
+const contrast = async (times) => {
+const lowc = [];
+await p.close(); p = await open();   // 3) で溜まっためくりを捨ててから撮る（2026-12-22：最初の撮影が 180秒を超えて落ちた・run 50952254497）
+for (const t of times) {
+  await p.evaluate((t) => window.seek(t), t);
+  const boxes = (await p.evaluate(sample)).vb;   // 欠けずに見えている文字だけ（動いて消える途中の字は見ない）
+  if (!boxes.length) continue;
+  // 文字だけ消す（札・ボタン・暗幕の地の色は残す＝文字のすぐ下の本当の背景）
+  await p.evaluate(() => { const st = document.createElement("style"); st.id = "__noText"; st.textContent = "#ui *, #behind * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; }"; document.head.appendChild(st); });
+  const png = (await p.screenshot({ type: "png" })).toString("base64");
+  await p.evaluate(() => document.getElementById("__noText").remove());
+  const bad = await p.evaluate(async ([b64, boxes, th]) => {
+    const im = new Image(); im.src = "data:image/png;base64," + b64; await im.decode();
+    const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; const g = cv.getContext("2d"); g.drawImage(im, 0, 0);
+    const L = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    return boxes.flatMap((b) => { const w = Math.max(1, Math.round(b.x1 - b.x0)), h = Math.max(1, Math.round(b.y1 - b.y0)); const d = g.getImageData(Math.round(b.x0), Math.round(b.y0), w, h).data, ls = [];
+      for (let i = 0; i < d.length; i += 16) ls.push(L([d[i], d[i + 1], d[i + 2]])); ls.sort((a, c) => a - c); const bg = ls[Math.floor(ls.length / 2)], fg = L(b.c);
+      const cr = (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05); return cr < th ? [`${b.text}（${cr.toFixed(1)}:1）`] : []; });
+  }, [png, boxes, +(process.env.QC_CONTRAST || 4.5)]);   // 既定は本番と同じ 4.5:1（単独で回しても本番と同じ線・#381）。古い qc.py は 3 を明示して渡す   // 既定 3:1（#277）。UGREEN v2 は 4.5:1（#333・QC_CONTRAST=4.5）
+  bad.forEach((x) => { if (!lowc.some((y) => y.startsWith(x.split("（")[0]))) lowc.push(`${x} ${t.toFixed(1)}秒`); });
+}
+return lowc; };
+const half = []; for (let t = 0.25; t < TL.end; t += 0.5) half.push(t);
+if (process.env.QC_PART) {   // 描く前の precheck.sh：明るさの差だけを「何番目/何分割」で（全部を通すと lux で約30分かかる・#413）
+  const [i, m] = process.env.QC_PART.split("/").map(Number), ts = half.filter((_, k) => k % m === i);
+  console.log(JSON.stringify({ lowContrast: await contrast(ts), read: ts.length, all: half.length })); await b.close(); process.exit(0);
+}
 // 2) 豆腐：画面に出る全ての字（全時刻）× その字のフォント指定で、同梱フォントが受け持つか＋インクが出るか
 const glyphs = await p.evaluate(async (end) => {
   const used = new Map();   // "family|weight|style" → 字の集合
@@ -91,28 +119,7 @@ for (let t = 0.05; t < TL.end; t += 0.1) {
   for (const [s, v] of run) { if (L.includes(norm(s))) { v.cur += 0.1; v.best = Math.max(v.best, v.cur); } else v.cur = 0; }
 }
 for (const [s, v] of run) if (v.best < 0.5 - 1e-6) out.missing.push(`${s}（最長 ${v.best.toFixed(1)}秒）`);
-// 4) 文字と背景の明るさの差（#277）：0.5秒ごとに、見えている文字の色と、その文字の下の背景（文字を消して撮った画面）の明るさを比べる。3:1 未満は読めない
-const lowc = [];
-await p.close(); p = await open();   // 3) で溜まっためくりを捨ててから撮る（2026-12-22：最初の撮影が 180秒を超えて落ちた・run 50952254497）
-for (let t = 0.25; t < TL.end; t += 0.5) {
-  await p.evaluate((t) => window.seek(t), t);
-  const boxes = (await p.evaluate(sample)).vb;   // 欠けずに見えている文字だけ（動いて消える途中の字は見ない）
-  if (!boxes.length) continue;
-  // 文字だけ消す（札・ボタン・暗幕の地の色は残す＝文字のすぐ下の本当の背景）
-  await p.evaluate(() => { const st = document.createElement("style"); st.id = "__noText"; st.textContent = "#ui *, #behind * { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; }"; document.head.appendChild(st); });
-  const png = (await p.screenshot({ type: "png" })).toString("base64");
-  await p.evaluate(() => document.getElementById("__noText").remove());
-  const bad = await p.evaluate(async ([b64, boxes, th]) => {
-    const im = new Image(); im.src = "data:image/png;base64," + b64; await im.decode();
-    const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; const g = cv.getContext("2d"); g.drawImage(im, 0, 0);
-    const L = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-    return boxes.flatMap((b) => { const w = Math.max(1, Math.round(b.x1 - b.x0)), h = Math.max(1, Math.round(b.y1 - b.y0)); const d = g.getImageData(Math.round(b.x0), Math.round(b.y0), w, h).data, ls = [];
-      for (let i = 0; i < d.length; i += 16) ls.push(L([d[i], d[i + 1], d[i + 2]])); ls.sort((a, c) => a - c); const bg = ls[Math.floor(ls.length / 2)], fg = L(b.c);
-      const cr = (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05); return cr < th ? [`${b.text}（${cr.toFixed(1)}:1）`] : []; });
-  }, [png, boxes, +(process.env.QC_CONTRAST || 4.5)]);   // 既定は本番と同じ 4.5:1（単独で回しても本番と同じ線・#381）。古い qc.py は 3 を明示して渡す   // 既定 3:1（#277）。UGREEN v2 は 4.5:1（#333・QC_CONTRAST=4.5）
-  bad.forEach((x) => { if (!lowc.some((y) => y.startsWith(x.split("（")[0]))) lowc.push(`${x} ${t.toFixed(1)}秒`); });
-}
-out.lowContrast = lowc;
+out.lowContrast = await contrast(half);   // 4)
 out.prRatio = Math.round((prN / n) * 100) / 100; out.expected = expected.length;
 // 5) VOICEVOX クレジットの常設（#308・規約条件）：voicevox の声なら「VOICEVOX:話者名」が全編出ていること。
 //    クレジットは意図的に半透明（opacity .45〜.5）・#ui の外にあるので、上の「出るべき文字（不透明0.9）」には載せず専用に見る。

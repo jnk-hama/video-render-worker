@@ -5,6 +5,7 @@
 import json, os, re, subprocess, sys, glob, shutil
 import numpy as np
 from PIL import Image
+import prechecks
 pj, outdir, factsp = sys.argv[1:4]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FF = os.environ["FFMPEG"]; V = os.path.join(outdir, "final.mp4"); env = dict(os.environ, QC_CONTRAST="4.5"); R = {}
@@ -71,23 +72,8 @@ pops = (np.nonzero((da > 4) & (db > 4) & (dc < 0.35 * np.minimum(da, db)))[0] + 
 R["1コマだけ飛び出すコマ"] = {"ok": not pops, "コマ": pops[:10]}
 # 1コマで画面の 30% 超が変わらない（洪水・アイリスを速く緩めると1コマで画面の半分が変わる・#334。v3 の最大 13.6%／直す前の v4 55.5%）
 #   native（#384・切るだけの切り替え）：設計書が決めたカットの頭の ±1.5コマだけは数えない（普通のカットは1コマで全部が替わる）。それ以外のコマは同じ線で見る
-PJ = json.load(open(pj)); KN = PJ.get("kinetic") or {}; CUTS = []
-if KN.get("native"):
-    SC_ = {s["id"]: s for s in TL["scenes"]}; EV_ = {e["id"]: e["t"] for e in TL.get("events", [])}
-    for s in KN["shots"][1:]:
-        a = s.get("at"); CUTS.append(a if isinstance(a, (int, float)) else SC_[a[1]]["t0"] + (a[2] if len(a) > 2 else 0) if a[0] == "t0" else SC_[a[1]]["t1"] + (a[2] if len(a) > 2 else 0) if a[0] == "t1" else EV_[a[1]] + (a[2] if len(a) > 2 else 0))
-    if len(CUTS) != len(KN["shots"]) - 1: sys.exit("カットの時刻が読めない（読まずに合格にしない）")
-    # 語りと絵を合わせる（#385・オーナー「ナレーションとシーンが合ってない」）：切り替えは「語りの行の頭（場面の切れ目）」か「言葉の頭（score.events の cue）」だけ。
-    #   決めた秒数で切ると、言っている物と違う絵に替わる（v1 は 1.5秒・1.6秒の所で切っていた）
-    HEADS = [s["t0"] for s in TL["scenes"]] + list(EV_.values())
-    off = [[round(c, 3), round(min(abs(c - h) for h in HEADS), 3)] for c in CUTS if min(abs(c - h) for h in HEADS) > 0.12]
-    R["カットは語りか言葉の頭"] = {"ok": not off, "ずれたカット": off, "調べたカット": len(CUTS)}
-    #   絵が先（#385）：カットごとに「この絵の間に言う言葉」says を書き、その時に流れている語りの文に入っていること（絵と言葉の組を、書く時に必ず決める）
-    SAY_ = {b["kind"]: b["say"] for b in PJ["beats"]}; starts = [0.0] + CUTS; nos = []
-    for s, t in zip(KN["shots"], starts):
-        sc = max((x for x in TL["scenes"] if x["t0"] <= t + 0.13), key=lambda x: x["t0"])
-        if not s.get("says") or s["says"] not in SAY_.get(sc["id"], ""): nos.append([s["id"], s.get("says"), sc["id"]])
-    R["絵と語りの組"] = {"ok": not nos, "合わないカット": nos}
+PJ = json.load(open(pj)); KN = PJ.get("kinetic") or {}
+CUTS, cr = prechecks.cuts(PJ, TL); R.update(cr)   # カットは語りか言葉の頭（#385）・絵と語りの組。描く前の precheck.sh も同じ関数を使う（#413）
 #   映画のカメラの型（lux・2026-12-14）：設計書の tin（つなぎ：ホイップ・寄りの抜け・奥行き・光の焼け）は、カットの頭を真ん中に dur 秒かけて替える＝その間も「切り替え」として数えない
 HW = [((s.get("tin") or {}).get("dur", 0) / 2 if (s.get("tin") or {}).get("fx", "cut") != "cut" else 0) for s in KN.get("shots", [])[1:]] if KN.get("native") else []
 atcut = lambda t: any(abs(t - c) <= 1.5 / TL["fps"] + (HW[i] if i < len(HW) else 0) for i, c in enumerate(CUTS))
@@ -122,23 +108,7 @@ R["描画されたブランド色"] = {"ok": bool(ground_ok and acc.sum() > 2000
                      "地（実測）": "#%02X%02X%02X" % tuple(int(round(v)) for v in ground), "地（設計）": BR["ground"], "要の色の画素数": int(acc.sum())}
 
 # 9) 事実：画面の各文字の出典 id が facts.json にある／画面の数字がすべて facts.json の原文にある
-P = json.load(open(pj)); FA = json.load(open(factsp)); ids = {c["id"] for c in FA["claims"]}
-corpus = json.dumps(FA, ensure_ascii=False)
-def strings(v):
-    if isinstance(v, str): yield v
-    elif isinstance(v, list):
-        for x in v: yield from strings(x)
-    elif isinstance(v, dict):
-        for k, x in v.items():
-            if k not in ("kind", "source"): yield from strings(x)
-miss_id, miss_num = [], []
-for b in P["beats"]:
-    for i in [x.strip() for x in b.get("source", "").split(",") if x.strip()]:
-        if i not in ids: miss_id.append(f'{b["kind"]}:{i}')
-    for s in strings(b):
-        for n in re.findall(r"\d+(?:\.\d+)?", s):
-            if n == "4" and "F7" in b.get("source", ""): continue    # 「4色」＝F7 の色の数（グレー 水色 ホワイト ピンク）
-            if n not in corpus: miss_num.append(f'{b["kind"]}「{s[:16]}」の {n}')
+miss_id, miss_num = prechecks.facts(PJ, json.load(open(factsp)))
 R["事実（出典）"] = {"ok": not miss_id and not miss_num and not tx.get("countOver"), "出典の無い id": miss_id, "原文に無い数字": miss_num,
                    "数え上がりの行き過ぎ": tx.get("countOver", []), "数え上げを読んだ数": tx.get("countRead", 0)}   # #381
 

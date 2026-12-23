@@ -1,0 +1,40 @@
+#!/bin/bash
+# 描画（Actions・約65〜110分）に出す前の点検：bash factory/precheck.sh <商品の key>   最後の行が「precheck ok」でなければ出さない（DECISIONS #413）
+#   なぜ：12/15 以降、最後まで走った描画14回のうち5回が点検で落ち、約6時間をむだにした。落ちた理由の多くは描かなくても手元で分かる物だった。
+#   見る物：作業場所・jmas・worker の product.json が同じか／ルールカード／投稿文／カットの時刻・絵と語りの組・事実／最小の字・1コマ目／はみ出し／字の読みやすさ
+set -u
+cd "$(dirname "$0")/.."
+K=$1; P=stage/p/$K; O=$P/pre; mkdir -p "$O"; NG=0
+J=$P/v/product.json; W=${WORKS:-/home/user/jmas-ai-os/samples/motion/works}/$K; R=${WORKER:-/home/user/video-render-worker}/code-video-edge/products/$K
+ng() { echo "NG $1"; NG=1; }
+for f in "$W/product.json" "$R/product.json"; do cmp -s "$J" "$f" || ng "設計書が違う：$f（描かれるのは worker の物）"; done
+cmp -s "$W/facts.json" "$R/facts.json" || ng "facts.json が jmas と worker で違う"
+# 声の長さは ffmpeg の版で変わる（12/23：手元の 9.0.2 は 24.0秒・本番は 24.5秒）。本番が固定している版を worker の constraints.txt から読んで使う
+V=$(sed -n 's/^imageio-ffmpeg==//p' "${WORKER:-/home/user/video-render-worker}/constraints.txt"); [ -n "$V" ] || { echo "precheck NG：本番の ffmpeg の版が読めない"; exit 1; }
+[ -d ".ff/$V" ] || python3 -m pip install -q --disable-pip-version-check --no-deps --target ".ff/$V" "imageio-ffmpeg==$V" || { rm -rf ".ff/$V"; echo "precheck NG：ffmpeg $V を入れられない"; exit 1; }
+export FFMPEG=$(ls "$PWD/.ff/$V"/imageio_ffmpeg/binaries/ffmpeg-*)
+python3 factory/score_edge.py "$O" "$P/voice" "$J" > "$O/score.log" 2>&1 || { tail -5 "$O/score.log"; echo "precheck NG：時刻表が作れない"; exit 1; }
+export CHROME=${CHROME:-$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | tail -1)} TL=$O/timing.json PRODUCT=$J
+export PAGE=stage/$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['template'])" "$J").html WEBGL=$(python3 -c "import json,sys;print('1' if json.load(open(sys.argv[1])).get('webgl') else '')" "$J")
+python3 factory/card.py "$J" "$W/facts.json" > "$O/card.txt" 2>&1 || { cat "$O/card.txt"; ng "ルールカード"; }
+python3 factory/post.py "$J" "$O" > "$O/post.json" 2> "$O/post.err" || { cat "$O/post.err"; ng "投稿文"; }
+python3 factory/prechecks.py "$J" "$O/timing.json" "$W/facts.json" || ng "カット・語り・事実"
+[ $NG = 0 ] || { echo "precheck NG（画面の点検は、上を直してから）"; exit 1; }
+node factory/qcpage.mjs > "$O/page.json" 2> "$O/page.err" & node factory/qcsafe.mjs > "$O/safe.json" 2> "$O/safe.err" &
+for i in 0 1 2 3; do QC_PART=$i/4 node factory/qctext.mjs > "$O/con$i.json" 2> "$O/con$i.err" & done; wait
+python3 - "$O" <<'PY' || NG=1
+import json, sys
+O = sys.argv[1]; bad = []
+def rd(n):
+    try: return json.loads(open(f"{O}/{n}.json").read().strip().splitlines()[-1])
+    except Exception: sys.exit(f"NG {n} が結果を出さずに終わった：{open(f'{O}/{n}.err').read()[-400:]}")   # 空振りを合格にしない（E-021）
+p, s, c = rd("page"), rd("safe"), [rd(f"con{i}") for i in range(4)]
+if not p["frame0"]["product"] or not p["frame0"]["texts"]: bad.append(f"1コマ目に商品か見出しが無い {p['frame0']}")
+if p["minFont"] < 23: bad.append(f"文字が小さい {p['minFont']}px")
+if s["outside"]: bad.append(f"はみ出し {s['outside'][:5]}")
+low = [x for q in c for x in q["lowContrast"]]; read = sum(q["read"] for q in c)
+if low: bad.append(f"読みにくい文字 {low}")
+if read == 0 or read != c[0]["all"]: bad.append(f"読みやすさを見た時刻が足りない {read}/{c[0]['all']}")
+print(*(["NG " + b for b in bad] or [f"ok 最小の字 {p['minFont']}px・はみ出し0・読みやすさ {read}か所"]), sep="\n"); sys.exit(1 if bad else 0)
+PY
+[ $NG = 0 ] && echo "precheck ok" || { echo "precheck NG"; exit 1; }
