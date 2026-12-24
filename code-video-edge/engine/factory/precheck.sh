@@ -1,7 +1,7 @@
 #!/bin/bash
 # 描画（Actions・約65〜110分）に出す前の点検：bash factory/precheck.sh <商品の key>   最後の行が「precheck ok」でなければ出さない（DECISIONS #413）
 #   なぜ：12/15 以降、最後まで走った描画14回のうち5回が点検で落ち、約6時間をむだにした。落ちた理由の多くは描かなくても手元で分かる物だった。
-#   見る物：作業場所・jmas・worker の product.json が同じか／ルールカード／投稿文／カットの時刻・絵と語りの組・事実／最小の字・1コマ目／はみ出し／字の読みやすさ
+#   見る物：作業場所・jmas・worker の product.json が同じか／ルールカード／投稿文／カットの時刻・絵と語りの組・事実／最小の字・1コマ目／はみ出し／字の読みやすさ／1コマの変化
 set -u
 cd "$(dirname "$0")/.."
 K=$1; P=stage/p/$K; O=$P/pre; mkdir -p "$O"; NG=0
@@ -22,6 +22,8 @@ python3 factory/prechecks.py "$J" "$O/timing.json" "$W/facts.json" || ng "カッ
 [ $NG = 0 ] || { echo "precheck NG（画面の点検は、上を直してから）"; exit 1; }
 node factory/qcpage.mjs > "$O/page.json" 2> "$O/page.err" & node factory/qcsafe.mjs > "$O/safe.json" 2> "$O/safe.err" &
 for i in 0 1 2 3; do QC_PART=$i/4 node factory/qctext.mjs > "$O/con$i.json" 2> "$O/con$i.err" & done; wait
+export CUTS=$(python3 -c "import json,sys;sys.path.insert(0,'factory');import prechecks;print(json.dumps(prechecks.cuts(json.load(open(sys.argv[1])),json.load(open(sys.argv[2])))[0]))" "$J" "$O/timing.json")
+for i in 0 1 2 3; do QC_PART=$i/4 node factory/qcmotion.mjs > "$O/mot$i.json" 2> "$O/mot$i.err" & done; wait
 python3 - "$O" <<'PY' || NG=1
 import json, sys
 O = sys.argv[1]; bad = []
@@ -34,7 +36,11 @@ if p["minFont"] < 23: bad.append(f"文字が小さい {p['minFont']}px")
 if s["outside"]: bad.append(f"はみ出し {s['outside'][:5]}")
 low = [x for q in c for x in q["lowContrast"]]; read = sum(q["read"] for q in c)
 if low: bad.append(f"読みにくい文字 {low}")
+mot = [rd(f"mot{i}") for i in range(4)]; mv = [x for q in mot for x in q["motion"]]
+fast = [x for x in mv if x[2] > 27]   # 本番の線は 30%。手元の値は本番より少し低い（12/24：手元 35.1・本番 35.9）
+if fast: bad.append(f"1コマの変化が大きすぎる（横滑りの幅 cam.x を狭める）{fast}")
+if len(mv) != 2 * mot[0]["all"]: bad.append(f"動きを見たカットが足りない {len(mv)}/{2 * mot[0]['all']}")
 if read == 0 or read != c[0]["all"]: bad.append(f"読みやすさを見た時刻が足りない {read}/{c[0]['all']}")
-print(*(["NG " + b for b in bad] or [f"ok 最小の字 {p['minFont']}px・はみ出し0・読みやすさ {read}か所"]), sep="\n"); sys.exit(1 if bad else 0)
+print(*(["NG " + b for b in bad] or [f"ok 最小の字 {p['minFont']}px・はみ出し0・読みやすさ {read}か所・1コマの変化 最大{max(x[2] for x in mv)}%"]), sep="\n"); sys.exit(1 if bad else 0)
 PY
 [ $NG = 0 ] && echo "precheck ok" || { echo "precheck NG"; exit 1; }
