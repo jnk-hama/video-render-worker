@@ -40,7 +40,7 @@
   .rvw .rva { width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.14); flex:none; } .rvw .rva svg { display:block; width:100%; height:100%; }
   .rvw .rvm { font:500 28px/1.2 "Noto Sans JP"; color:#F1E9DD; }   /* 明るい写真の上でも 4.5:1（電気毛布 2026-12-16 の点検で 4.3:1） */
   .rvw .rvs { display:flex; align-items:center; gap:14px; margin:16px 0 12px; font:500 28px/1 "Noto Sans JP"; color:#F1E9DD; } .rvw .rvs svg { display:block; }
-  .rvw .rvt { font:500 44px/1.45 "Shippori Mincho"; white-space:normal; letter-spacing:.04em; word-break:auto-phrase; text-wrap:balance; }   /* 文節の切れ目で、行の長さをそろえて折る。前は「…暖かいで／す。」と最後の1字だけ落ちた（6本中3本・2026-12-23） */
+  .rvw .rvt { font:500 44px/1.45 "Shippori Mincho"; white-space:normal; letter-spacing:.04em; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }   /* 折ってよい所は brk() の <wbr> だけ。auto-phrase は本番の Chromium（playwright-core 1.56.1）で効かず「か／ゆくなく」と折れた（2026-12-24） */
   .rvw .rvf { margin-top:16px; padding-top:12px; border-top:1.5px solid rgba(255,240,215,.22); font:500 26px/1.3 "Noto Sans JP"; color:#F1E9DD; }
   #pr { position:absolute; left:64px; top:176px; width:76px; height:40px; box-sizing:border-box; font:700 24px/40px "Noto Sans JP"; text-align:center; color:#fff; border-radius:6px; letter-spacing:.08em; background:var(--acc,#8A6A3A); z-index:3; }
   #credit { position:absolute; left:156px; top:182px; font:500 20px/1 "Noto Sans JP"; letter-spacing:.04em; color:#fff; background:rgba(28,26,23,.6); padding:6px 10px; border-radius:6px; z-index:3; }
@@ -300,8 +300,10 @@ TL.scenes.forEach((sc) => { const b = COPY[sc.id], rv = b && b.review; if (!rv) 
   const mos = (s, rgb) => { const w = Math.min(320, Math.max(120, [...s].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 34 : 19), 0))), cols = Math.round(w / 12); // 名前はモザイク（オーナー 2026-12-15「レビューの名前は色んな観点から危ない」）：本人の名前の字は画面に描かない＝モザイクを解かれても出ない。幅だけ名前の長さに合わせ、濃淡は升の位置で決める
     return `<span class="rvx" style="display:inline-grid;grid-template-columns:repeat(${cols},12px);grid-auto-rows:12px;border-radius:4px;overflow:hidden">${Array.from({ length: cols * 3 }, (_, i) => `<i style="background:rgba(${rgb},${(0.18 + 0.34 * (((i * 7919) % 13) / 12)).toFixed(2)})"></i>`).join("")}</span>`; };
   const av = `<svg viewBox="0 0 56 56"><circle cx="28" cy="21" r="10" fill="rgba(255,255,255,.55)"/><path d="M10 49c2-10 9-15 18-15s16 5 18 15z" fill="rgba(255,255,255,.55)"/></svg>`;
+  // 文節の代わり：句読点の後と、ひらがな → 漢字・カタカナの変わり目で折る。「脱ぎ履き」「巻き方」のような送り仮名1字の複合語は切らない
+  const KJ = /[一-龠々ァ-ヶー]/, HI = /[ぁ-ん]/, brk = (a, i) => i < a.length - 1 && (/[、。！？!?]/.test(a[i]) ? !/[、。！？!?」』）]/.test(a[i + 1]) : HI.test(a[i]) && KJ.test(a[i + 1]) && !(/[いきぎしちにびみり]/.test(a[i]) && KJ.test(a[i - 1] || "")));
   const card = el("div", { class: "rvw", style: `top:${rv.y || 1000}px` }, `<div class="rvh"><span class="rva">${av}</span>${mos(rv.name, "255,255,255")}${rv.meta ? `<span class="rvm">${rv.meta}</span>` : ""}</div>`
-    + `<div class="rvs"><svg width="196" height="37" viewBox="0 0 196 37">${st}</svg><span>${rv.date}</span></div><div class="rvt">${[...rv.text].map((c) => `<span class="rc">${c}</span>`).join("")}</div><div class="rvf">${rv.src}</div>`, $("ui"));
+    + `<div class="rvs"><svg width="196" height="37" viewBox="0 0 196 37">${st}</svg><span>${rv.date}</span></div><div class="rvt">${[...rv.text].map((c, i, a) => `<span class="rc">${c}</span>${brk(a, i) ? "<wbr>" : ""}`).join("")}</div><div class="rvf">${rv.src}</div>`, $("ui"));
   SUBS.push({ a: sc.t0 - 0.05, z: sc.t1, els: [card], card: 1 });
   const cs = [...card.querySelectorAll(".rc")], a = sc.t0 - 0.05, z = sc.t1, v = TL.voice.find((x) => x.scene === sc.id), ta = (v ? v.start : sc.t0) + 0.3, td = Math.max(0.6, Math.min(1.6, cs.length * 0.07));
   U.push(() => { const t = T(), on = t >= a && t < z; card.style.visibility = on ? "visible" : "hidden"; if (!on) return;
