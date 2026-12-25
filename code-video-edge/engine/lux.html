@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <!-- 映画のカメラの型（lux・2026-12-14）：オーナー「型をぶっ壊して、もっと没入感のあるリアルなスタイルでクオリティもモーションも派手な型に」「汎用動画すぎて人が手を止めない」
-     ・1枚の WebGL2 の画面で全部を合成する。販売ページの実物の写真（#370）と、その奥行き（単眼の深さ）だけで「本物のカメラ」を作る：
-       奥行きで動く視差（近い物ほど動く 2.5D のドリー）／奥行きでのピント送り（被写界深度）／釉薬の上を走る光（深さから出した面の向き）
-     ・つなぎはシェーダー：方向のぶれのホイップ・寄りの抜け（ズームスルー）・奥行きで現れる・光の焼け。全部 0.2〜0.4秒で、語りの頭（カットの時刻）が真ん中
+     ・1枚の WebGL2 の画面で全部を合成する。販売ページの実物の写真（#370）と、その奥行き（単眼の深さ）を使う：
+       写真は1枚の板のまま1方向に動かす（奥行きでずらさない・#418）／奥行きで背景だけぼかす（被写界深度）／釉薬の上を走る光（深さから出した面の向き）
+     ・つなぎはシェーダー：方向のぶれのホイップ・寄りの抜け（ズームスルー）・重ねる・光の焼け。全部 0.2〜0.4秒で、語りの頭（カットの時刻）が真ん中
      ・仕上げ：やわらかい光のにじみ（ブルーム）・赤いハレーション・フィルムの粒・ごく弱い周辺の陰り（22% まで・#366）・字幕の帯だけ少しぼかす（オーナー「下段テロップ周辺をすこしぼかす」#394）
      ・全部の値は時刻 t だけの関数（seek(t)・qc_seek）。字は DOM（#ui）＝点検の字の読みがそのまま使える
-     設計書：template "lux"・kinetic.native true・kinetic.shots[{id, says, at, plate{img, depth, crop, focal}, cam{z, x, y, r, par, ramp}, focus{d:[a,b], ap}, sweep{at, dur, dir}, tin{fx, dur, dir}, title}]
+     設計書：template "lux"・kinetic.native true・kinetic.shots[{id, says, at, plate{img, depth, crop, focal}, cam{z, x, y, r, snap, ramp}, focus{d:[a,b], ap}, sweep{at, dur, dir}, tin{fx, dur, dir}, title}]
 -->
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="fonts2/fonts.css">
