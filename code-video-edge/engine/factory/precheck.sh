@@ -20,7 +20,7 @@ python3 factory/card.py "$J" "$W/facts.json" > "$O/card.txt" 2>&1 || { cat "$O/c
 python3 factory/post.py "$J" "$O" > "$O/post.json" 2> "$O/post.err" || { cat "$O/post.err"; ng "投稿文"; }
 python3 factory/prechecks.py "$J" "$O/timing.json" "$W/facts.json" || ng "カット・語り・事実"
 [ $NG = 0 ] || { echo "precheck NG（画面の点検は、上を直してから）"; exit 1; }
-node factory/qcpage.mjs > "$O/page.json" 2> "$O/page.err" & node factory/qcsafe.mjs > "$O/safe.json" 2> "$O/safe.err" &
+node factory/qcpage.mjs > "$O/page.json" 2> "$O/page.err" & node factory/qcsafe.mjs > "$O/safe.json" 2> "$O/safe.err" & QC_MISSING=1 node factory/qctext.mjs > "$O/miss.json" 2> "$O/miss.err" &
 for i in 0 1 2 3; do QC_PART=$i/4 node factory/qctext.mjs > "$O/con$i.json" 2> "$O/con$i.err" & done; wait
 export CUTS=$(python3 -c "import json,sys;sys.path.insert(0,'factory');import prechecks;print(json.dumps(prechecks.cuts(json.load(open(sys.argv[1])),json.load(open(sys.argv[2])))[0]))" "$J" "$O/timing.json")
 for i in 0 1 2 3; do QC_PART=$i/4 node factory/qcmotion.mjs > "$O/mot$i.json" 2> "$O/mot$i.err" & done; wait
@@ -34,6 +34,8 @@ p, s, c = rd("page"), rd("safe"), [rd(f"con{i}") for i in range(4)]
 if not p["frame0"]["product"] or not p["frame0"]["texts"]: bad.append(f"1コマ目に商品か見出しが無い {p['frame0']}")
 if p["minFont"] < 23: bad.append(f"文字が小さい {p['minFont']}px")
 if s["outside"]: bad.append(f"はみ出し {s['outside'][:5]}")
+m = rd("miss")
+if m["missing"] or m["pr"] < 0.95 or not m["expected"]: bad.append(f"出るべき文字が出ていない {m}")
 low = [x for q in c for x in q["lowContrast"]]; read = sum(q["read"] for q in c)
 if low: bad.append(f"読みにくい文字 {low}")
 mot = [rd(f"mot{i}") for i in range(4)]; mv = [x for q in mot for x in q["motion"]]

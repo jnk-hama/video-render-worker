@@ -271,7 +271,7 @@ const frame = (t) => {
     const bx = boxAt(t); gl.uniform4f(u.box, ...(bx || [0, 0, 0, 0])); gl.uniform1f(u.bandAmt, bx && !SERIF ? 1 : 0); gl.uniform2f(u.res, W, H); });
 };
 let READYGL = false;   // 写真を板にする前（SK.boot の最初の seek）は描かない
-U.push(() => { if (READYGL) frame(T()); });
+U.push(() => { if (READYGL && !window.__nogl) frame(T()); });
 
 // ---------- 字幕（語りの1行ごと・その場面の sub）：言葉の頭で下から少し浮いて現れる（0.35秒・行き過ぎなし） ----------
 const SUBS = [];
@@ -295,7 +295,8 @@ const boxAt = (t) => { const i = SUBS.findIndex((q) => t >= q.a && t < q.z); if 
 for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px` }, `${x.n ? `<i${x.fs ? ` style="font-size:${x.fs}px"` : ""}>${x.n}</i>` : ""}${x.s || ""}`, $("ui"));
     U.push(() => { const t = T(); e.style.visibility = t >= s.a && t < s.z ? "visible" : "hidden"; }); }
   if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.a + i * (s.lay.stagger || 0.1) + 0.22;
-    U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (on) e.style.opacity = clamp((t - a) / 0.15).toFixed(3); }); }); }
+    U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; e.style.opacity = clamp((t - a) / 0.15).toFixed(3);
+      const z = affine(s, t).z; e.style.transform = `translate(${((it.x - W / 2) * (z - 1)).toFixed(2)}px,${((it.y + h * (it.ny || 0.34) - H / 2) * (z - 1)).toFixed(2)}px)`; }); }); }   // 寄りと一緒に、番号も写真の上で動かす
 
 // ---------- 見出し（カットの title：明朝・1字ずつ下からマスク・字間が少し詰まって止まる） ----------
 for (const s of SH) if (s.title) { const x = s.title, a = R(x.at, s.a), zz = x.to ? R(x.to) : s.z, chars = [...x.s];

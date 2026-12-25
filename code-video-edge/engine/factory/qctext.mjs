@@ -11,7 +11,7 @@ const TL = JSON.parse(fs.readFileSync(path.resolve(root, process.env.TL), "utf8"
 const PR = JSON.parse(fs.readFileSync(process.env.PRODUCT, "utf8"));
 const MOJI = /�|[ÃÂ][\u0080-¿]|[縺繧繝譁蜿]|ã[\u0080-¿]/;
 // 画面に出ない項目（読み上げ・出典・素材の指定など）
-const SKIP = new Set(["kind", "voice", "say", "source", "broll", "frames", "alt_bg", "cam", "open", "mv", "why", "image", "icons", "glint", "slide_hero", "leader", "widths", "gold", "accent", "count", "value", "rating", "reviews", "cells", "tail", "step", "cut", "size", "part_rect", "pair", "anchor", "angle", "box", "at", "motif", "native", "flow", "vents", "image_fit", "brief", "card", "nums", "kinds", "stream", "cue"]);
+const SKIP = new Set(["kind", "voice", "say", "source", "broll", "frames", "alt_bg", "cam", "open", "mv", "why", "image", "icons", "glint", "slide_hero", "leader", "widths", "gold", "accent", "count", "value", "rating", "reviews", "cells", "tail", "step", "cut", "size", "part_rect", "pair", "anchor", "angle", "box", "at", "motif", "native", "flow", "vents", "image_fit", "brief", "card", "nums", "kinds", "stream", "cue", "to"]);   // to＝字を消す時刻（#419。["ev","rev"] を画面の字だと思って落とした・12/25）
 const expected = [];
 const walk = (v, key) => {
   if (SKIP.has(key)) return;
@@ -110,15 +110,17 @@ const glyphs = await p.evaluate(async (end) => {
   return bad;
 }, TL.end);
 out.tofu = glyphs;
+if (process.env.QC_MISSING) await p.evaluate(() => { window.__nogl = true; });   // 描く前の precheck.sh：字だけを見る（写真は描かない＝数秒）
 // 3) 出るべき文字：0.1秒ごとに見えている文字列を取り、各期待文字列が連続 0.5秒以上ふくまれるか
 const run = new Map(expected.map((s) => [s, { cur: 0, best: 0 }])); let prN = 0, n = 0;
 for (let t = 0.05; t < TL.end; t += 0.1) {
-  if (n && n % 100 === 0) { await p.close(); p = await open(); }   // 下の数え上がりと同じ：めくりを溜めない（2026-12-22）
+  if (n && n % 100 === 0 && !process.env.QC_MISSING) { await p.close(); p = await open(); }   // 下の数え上がりと同じ：めくりを溜めない（2026-12-22）
   await p.evaluate((t) => window.seek(t), t); const r = await p.evaluate(sample); n++; if (r.pr) prN++;
   const L = norm(r.line), mm = r.line.match(MOJI); if (mm && !out.mojibake.some((x) => x.startsWith(`画面: ${mm[0]}`))) out.mojibake.push(`画面: ${mm[0]}（${t.toFixed(1)}秒〜）`);
   for (const [s, v] of run) { if (L.includes(norm(s))) { v.cur += 0.1; v.best = Math.max(v.best, v.cur); } else v.cur = 0; }
 }
 for (const [s, v] of run) if (v.best < 0.5 - 1e-6) out.missing.push(`${s}（最長 ${v.best.toFixed(1)}秒）`);
+if (process.env.QC_MISSING) { console.log(JSON.stringify({ missing: out.missing, pr: prN / n, expected: expected.length })); await b.close(); process.exit(0); }
 out.lowContrast = await contrast(half);   // 4)
 out.prRatio = Math.round((prN / n) * 100) / 100; out.expected = expected.length;
 // 5) VOICEVOX クレジットの常設（#308・規約条件）：voicevox の声なら「VOICEVOX:話者名」が全編出ていること。
