@@ -1,0 +1,110 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-p7.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvcha.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-p5.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-d1.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvdb.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-p3.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvor.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvye.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-db.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvivo.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvmca.jpg",
+  "https://image.rakuten.co.jp/clairmode/cabinet/bettyu/26nen/90960016001-cvdp.jpg"
+ ],
+ "depth": true,
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "お気に入りのコートが、寒い日は。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "中に着る、約、ひゃくさんじゅうグラムのダウン。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "首もとは、ボタンで、ブイネックに。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "内ポケットに丸めて、バッグに、ポン。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "色は、きゅうしょく。家で、手洗いも、できます。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューには、寒い日も、お気に入りのコートが着れて嬉しい、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、よんてん、よん、ろく。せんひゃくななじゅうごけん。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "クレアモードの、ダウンベスト。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "160ce988ba5d_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+   "meta": {
+    "q": "soft cinematic piano",
+    "slug": "160ce988ba5d_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Ehma",
+    "title": "Les épaules légères",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1687399",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Les épaules légères\" by Ehma is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 142000,
+    "fetched_at": "2026-12-15T22:09:10Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
