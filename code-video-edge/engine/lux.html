@@ -32,6 +32,7 @@
   body.serif .t.subt b { font-weight:400; color:inherit; }
   body.serif .t.subt big { font:400 118px/1.2 "Noto Serif JP"; letter-spacing:.02em; -webkit-text-stroke:0; margin:0 0 14px; }
   body.serif .t.subt small { font:500 26px/1.6 "Noto Serif JP"; letter-spacing:.06em; -webkit-text-stroke:0; margin-top:14px; }
+  body.serif .t.subt em { display:block; font:500 44px/1.5 "Noto Serif JP"; letter-spacing:.04em; margin-top:6px; }   /* 「リンクはプロフィールから」＝買いに行く道。注記の小さな字に混ぜない */
   .t.tag { left:180px; width:720px; text-align:center; font:400 60px/1.2 "Noto Serif JP"; letter-spacing:.08em; text-shadow:0 2px 26px rgba(16,10,6,.5), 0 1px 4px rgba(16,10,6,.35); }
   .t.tag i { display:block; font:400 210px/1 "Noto Serif JP"; letter-spacing:0; margin-bottom:10px; }
   .t.num { font:400 66px/1 "Noto Serif JP"; width:120px; margin-left:-60px; text-align:center; text-shadow:0 1px 14px rgba(16,10,6,.45); }
@@ -206,11 +207,12 @@ const seqLoad = async (t) => { const need = SH.filter((s) => s.plate && s.plate.
     gl.bindTexture(gl.TEXTURE_2D, q.c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); q.c.w = im.naturalWidth; q.c.h = im.naturalHeight; q.src = src; } };
 // 並べる場面（lay・look:"serif"）：無地の上に、商品の写真が1点ずつ滑り込んで揃う（伸びた平置きコーデの動画：0.08〜0.12秒ずつ・少し行き過ぎて止まる）。
 //   切り抜かない：白い背景で撮られた販売ページの写真を、明るい地に掛け合わせ（multiply）で置く＝写真の影も形もそのまま
-//   lay{ground, stagger, items[{img, box:[x,y,w,h]（写真の中の範囲）, x, y（置く中心）, w（置く幅）, from:[dx,dy], n（番号）}]}
+//   lay{ground, stagger, still（最初から置いてある・1コマ目に使う）, items[{img, box:[x,y,w,h]（写真の中の範囲）, x, y（置く中心）, w（置く幅）, from:[dx,dy], n（番号）, skip:[[x,y,w,h]]}]}
 const layDraw = (s, t) => { const q = PL[s.id].lay, g = q.g, L = s.lay; g.globalCompositeOperation = "source-over"; g.fillStyle = L.ground || "#F7F5F1"; g.fillRect(0, 0, W, H);
   const sh2 = g.createLinearGradient(0, 0, W, H); sh2.addColorStop(0, "rgba(255,255,255,.55)"); sh2.addColorStop(1, "rgba(120,104,88,.10)"); g.fillStyle = sh2; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply";
-  L.items.forEach((it, i) => { const k = SP(t - s.a - i * (L.stagger || 0.1), 0.42, 0.22); if (t < s.a + i * (L.stagger || 0.1)) return; const b = it.box, h = it.w * b[3] / b[2], f = it.from || [0, 900];
-    g.drawImage(q.im[i], b[0], b[1], b[2], b[3], it.x - it.w / 2 + f[0] * (1 - k), it.y - h / 2 + f[1] * (1 - k), it.w, h); });
+  L.items.forEach((it, i) => { const u = t - s.a - i * (L.stagger || 0.1), k = L.still ? 1 : SP(u, 0.42, 0.22); if (u < 0 && !L.still) return; const b = it.box, h = it.w * b[3] / b[2], f = it.from || [0, 900];
+    g.save(); if (it.skip) { const x0 = it.x - it.w / 2 + f[0] * (1 - k), y0 = it.y - h / 2 + f[1] * (1 - k), c = it.w / b[2]; g.beginPath(); g.rect(0, 0, W, H); it.skip.forEach((r) => g.rect(x0 + (r[0] - b[0]) * c, y0 + (r[1] - b[1]) * c, r[2] * c, r[3] * c)); g.clip("evenodd"); }   // skip＝写真の中の、隣の色の名前などが入った余白の四角は描かない
+    g.drawImage(q.im[i], b[0], b[1], b[2], b[3], it.x - it.w / 2 + f[0] * (1 - k), it.y - h / 2 + f[1] * (1 - k), it.w, h); g.restore(); });
   gl.bindTexture(gl.TEXTURE_2D, PL[s.id].c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, g.canvas); };
 const prepare = async () => { for (const s of SH) { if (s.lay) { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.imageSmoothingQuality = "high";
     PL[s.id] = { c: { t: tex(), w: W, h: H }, d: null, fd: 0.5, lay: { g, im: await Promise.all(s.lay.items.map((it) => loadImg(`${DIR}img/${it.img}`))) } }; s.plate = {}; s.cam = Object.assign({ over: 1 }, s.cam); continue; }
@@ -290,7 +292,7 @@ const boxAt = (t) => { const i = SUBS.findIndex((q) => t >= q.a && t < q.z); if 
   return k < 1 ? c.box.map((x, j) => lerp(p.box[j], x, k)) : c.box; };
 
 // ---------- 番号と名前（カットの tag{n, s, ink, y}）：カットの間だけ、動かさずに出す（0.3〜0.4秒で替わる・動かすと読めない）／並べる場面の番号（lay.items[].n） ----------
-for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px` }, `<i>${x.n}</i>${x.s}`, $("ui"));
+for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px` }, `${x.n ? `<i${x.fs ? ` style="font-size:${x.fs}px"` : ""}>${x.n}</i>` : ""}${x.s || ""}`, $("ui"));
     U.push(() => { const t = T(); e.style.visibility = t >= s.a && t < s.z ? "visible" : "hidden"; }); }
   if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.a + i * (s.lay.stagger || 0.1) + 0.22;
     U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (on) e.style.opacity = clamp((t - a) / 0.15).toFixed(3); }); }); }

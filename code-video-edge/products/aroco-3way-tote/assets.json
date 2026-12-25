@@ -32,7 +32,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。",
+   "text": "いち、に、さん、よん、ご、ろく、なな、ハチ、きゅう、じゅう。",
    "speed": 1.15,
    "pause": 0.26
   },
@@ -40,7 +40,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "エーよんも、おおきめのざっしも、はいる。",
+   "text": "エーよんも、大きめの雑誌も、入る。",
    "speed": 1.2,
    "pause": 0.1
   },

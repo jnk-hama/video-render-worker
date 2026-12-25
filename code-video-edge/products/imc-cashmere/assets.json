@@ -1,5 +1,5 @@
 {
- "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ（モデルの着用写真も販売ページの物）。実行時に取り、ここには置かない",
+ "_comment": "素材の取り方（edge-video.yml）。見せ方 look:serif：商品は販売ページの実物の写真だけ（奥行きは使わない）。実行時に取り、ここには置かない",
  "asp_images": [
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick3.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick10.jpg",
@@ -12,9 +12,11 @@
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick17.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick18.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817024a02.jpg",
-  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817025a02.jpg"
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817025a02.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817021a02.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817022a02.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817023a02.jpg"
  ],
- "depth": true,
  "lines": [
   {
    "engine": "voicevox",
@@ -36,17 +38,9 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "幅、ろくじゅっセンチ。長さ、にひゃくセンチ。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "色は、にじゅっしょくから、選べます。",
-   "speed": 1.2,
-   "pause": 0.1
+   "text": "巻く。垂らす。羽織る。",
+   "speed": 1.15,
+   "pause": 0.5
   },
   {
    "engine": "voicevox",
@@ -60,7 +54,15 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "レビューには、大きいので、巻き方色々楽しめます、の声。",
+   "text": "ピンク、モカ、イエロー、エメラルド、ボルドー。全部で、にじゅっしょく。",
+   "speed": 1.15,
+   "pause": 0.2
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ひょうかは、よんてん、ろく、に。レビューには、大きいので、巻き方いろいろ楽しめます、の声。",
    "speed": 1.2,
    "pause": 0.1
   },
@@ -68,15 +70,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "評価は、よんてんろくに。レビュー、にせんにひゃくきゅうじゅうろっけん。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "イニシャル入りの、カシミヤ。リンクは、プロフィールから。",
+   "text": "贈るなら、何色か、コメントで、教えてね。リンクは、プロフィールから。",
    "speed": 1.2,
    "pause": 0.1
   }

@@ -1,22 +1,23 @@
 {
- "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。実行時に取り、ここには置かない",
+ "_comment": "素材の取り方（edge-video.yml）。見せ方 look:serif：商品は販売ページの実物の写真だけ（奥行きは使わない）。実行時に取り、ここには置かない",
  "asp_images": [
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-5.jpg",
   "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-30.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-19.jpg",
   "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-10.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-6.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-20.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-28.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-26.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-8.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-11.jpg",
   "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-29.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-17.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-38.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-39.jpg",
   "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-21.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-12.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-25.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-13.jpg",
   "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-18.jpg",
-  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-26.jpg"
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-17.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-13.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-32.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-6.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/40904/d032v-28.jpg"
  ],
- "depth": true,
  "lines": [
   {
    "engine": "voicevox",
@@ -46,14 +47,6 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "でこぼこの編み目で、重ね着も、しやすい。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
    "text": "無地だけで、きゅうしょく。配色も、ごしょく。",
    "speed": 1.2,
    "pause": 0.1
@@ -62,7 +55,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "レビューには、かゆくなくとても暖かいです、の声。",
+   "text": "でこぼこの編み目で、重ね着も、しやすい。",
    "speed": 1.2,
    "pause": 0.1
   },
@@ -70,7 +63,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "評価は、よんてんさんなな。せんにひゃくきゅうけん。",
+   "text": "ひょうかは、よんてん、さん、なな。レビューには、かゆくなく、とても暖かいです、の声。",
    "speed": 1.2,
    "pause": 0.1
   },
@@ -78,7 +71,7 @@
    "engine": "voicevox",
    "speaker": "WhiteCUL",
    "style": "ノーマル",
-   "text": "ハグユーの、かのこニット。リンクは、プロフィールから。",
+   "text": "何色にするか、コメントで、教えてね。リンクは、プロフィールから。",
    "speed": 1.2,
    "pause": 0.1
   }
