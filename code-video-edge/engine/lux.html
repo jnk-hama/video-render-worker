@@ -67,13 +67,12 @@ SH.forEach((s, i) => { const nx = SH[i + 1]; s.nx = nx; s.z = nx ? nx.a : TL.end
 // ---------- 時間の曲げ（スピードランプ）：始めと終わりは速く、真ん中はゆっくり＝ f(u) = u + k sin(2πu)/2π ----------
 const ramp = (u, k) => { u = clamp(u); return k ? u + k * Math.sin(2 * Math.PI * u) / (2 * Math.PI) : u; };
 
-// ---------- カメラを止めない（2026-12-23・#415）：前は全カットが「止まる→動く→止まる」で、切り替えのたびに速さが 0 だった＝写真めくりに見えた ----------
-//   入りは速く（平均の 1.5倍）、だんだんゆっくり、終わりも 0.75倍で流れたまま次のカットへ。つなぎ（tin）の間も同じ速さで動き続ける
-//   考え方：Theatre.js（項目ごとに時間の線を持つ・Apache-2.0）・Motion（前の速さを次へ渡す・MIT）・Manim の rush_from（MIT）
-const glide = (u) => clamp(u < 0 ? 1.5 * u : u > 1 ? 1 + 0.75 * (u - 1) : 0.75 * u + 0.25 * (1 - (1 - u) ** 3), -0.25, 1.2);
-//   立体の回り込み：左右と上下を4分の1周ずらした楕円（Manim の 3dillusion camera rotation・MIT）。時刻だけで決まり、カットをまたいで途切れない
-//   大きさは画面の幅の割合＝奥行きの一番手前と一番奥が、それぞれこれだけ逆へ動く。既定 1.5%（合わせて約 32px）。1%・6秒で1周では、並べて見ても数で見ても効いていなかった。設計書に par のある写真だけ（白い背景の写真は par を書かない＝動かさない）
-const ORBIT = K.orbit == null ? 0.015 : K.orbit, orbit = (t) => { const a = 2 * Math.PI * t / 4; return [Math.sin(a), 0.5 * Math.cos(a)]; };
+// ---------- カメラ（2026-12-25・#418）：写真は1枚のまま、1カットに1方向だけ動かす ----------
+//   前（#415）は、奥行きで画素ごとにずらす動きと、4秒で1周する楕円の揺れを足していた。オーナー「波打ってるように見えて変」＝服の縁と縫い目が伸び縮みしていた。奥行きは背景のぼけにだけ使い、写真の形は曲げない
+//   入りでスッと動いて（約0.5秒で半分強）、残りをゆっくり進み続ける。戻らない・止まらない。つなぎの前後（u<0・u>1）も同じ向きに流れ続ける
+const settle = (u, D, h = 0.55) => { const q0 = 1 - Math.exp(-D / 0.2), t = u * D, v0 = h / 0.2 / q0 + (1 - h) / D;
+  return clamp(u < 0 ? 0.1 * v0 * (Math.exp(t / 0.1) - 1) : h * (1 - Math.exp(-t / 0.2)) / q0 + (1 - h) * u, -0.35, 1.2); };
+//   h＝最初にスッと動く割合（設計書 cam.snap）。色違いのラックを長く横に滑るカットは 0.15（0.55 だと1コマで画面の 41% が変わった）
 
 // ---------- WebGL2 ----------
 const cv = $("gl"), gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false, premultipliedAlpha: false, alpha: false });
@@ -93,9 +92,9 @@ const fbo = (w, h, mip) => { const t = tex(w, h); if (mip) gl.texParameteri(gl.T
 const bindT = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
 const draw = (target, pr, set) => { gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.f : null); gl.viewport(0, 0, target ? target.w : W, target ? target.h : H); gl.useProgram(pr.p); set(pr.u); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 
-// 写真の板：画面の uv → 写真の uv（M：2×3）→ 奥行きで視差（近い物ほど動く）。面の向き（深さの傾き）で釉薬の上を走る光。a＝深さ（近い=1）
+// 写真の板：画面の uv → 写真の uv（M：2×3）。面の向き（深さの傾き）で上を走る光。a＝深さ（近い=1・ピントのぼけに使う）
 const P_PLATE = prog(`
-uniform sampler2D C, D, D0; uniform vec3 M0, M1; uniform vec2 par; uniform float dz, df, hasD, sweepPos, sweepAmt, iw, ih; uniform vec2 sweepDir, fc, lo, hi;
+uniform sampler2D C, D; uniform vec3 M0, M1; uniform float hasD, sweepPos, sweepAmt, iw, ih; uniform vec2 sweepDir, lo, hi;
 float dep(vec2 q){ return hasD > 0.5 ? texture(D, q).r : 0.5; }
 vec3 cat(vec2 uv){   // 写真の拡大を Catmull-Rom（9回の読み）で：線形の読みは 2.5〜3.5倍の拡大で柔らかくなった（電気毛布 2026-12-16・改善係 #397）
   vec2 sz = vec2(iw, ih), sp = uv * sz, t1 = floor(sp - 0.5) + 0.5, f = sp - t1;
@@ -106,14 +105,7 @@ vec3 cat(vec2 uv){   // 写真の拡大を Catmull-Rom（9回の読み）で：�
          + (texture(C, vec2(p0.x, p3.y)).rgb * w0.x + texture(C, vec2(p12.x, p3.y)).rgb * w12.x + texture(C, vec2(p3.x, p3.y)).rgb * w3.x) * w3.y;
   return clamp(r, 0.0, 1.0); }   // 輪郭の行き過ぎ（明るい縁）を 0〜1 で止める
 void main(){
-  vec2 q0 = vec2(dot(M0, vec3(v, 1.0)), dot(M1, vec3(v, 1.0)));
-  vec2 q = q0;
-  vec2 g = par + (q0 - fc) * dz;   // 深さの差 1 あたりのずれ
-  if (hasD > 0.5 && dot(g, g) > 1e-9) {   // 手前（+0.3）から奥（-0.3）へ順に進み、最初に当たった面を写す（three.js の視差の考え方・MIT）。前の「6回の繰り返し」は輪郭で答えが2つになり、二重の線が出た（2026-12-23）
-    float hi_ = 0.3, lo_ = -0.3;   // 差を ±0.3 で止める＝形の曲がりを防ぐ（商品の形を変えない #068）
-    for (int i = 1; i <= 14; i++) { float D_ = 0.3 - 0.6 * float(i) / 14.0; if (clamp(dep(q0 - g * D_) - df, -0.3, 0.3) >= D_) { lo_ = D_; break; } hi_ = D_; }
-    for (int i = 0; i < 4; i++) { float m = 0.5 * (hi_ + lo_); if (clamp(dep(q0 - g * m) - df, -0.3, 0.3) >= m) lo_ = m; else hi_ = m; }
-    q = q0 - g * lo_; }
+  vec2 q = vec2(dot(M0, vec3(v, 1.0)), dot(M1, vec3(v, 1.0)));   // 写真の形は曲げない（奥行きでずらさない・#418）
   q = clamp(q, lo, hi);   // 写真の切り取りの外（販売ページの字など）を拾わない
   vec3 c = cat(q); float d = dep(q);
   if (sweepAmt > 0.0 && hasD > 0.5) {   // 光の帯（画面の対角を走る）× 面の向きの鏡面（深さの傾きから）。明るい所に少しだけ（#366：暗くしない・#068：描き変えない＝足すのは光だけ・弱く）
@@ -124,10 +116,8 @@ void main(){
     float spec = pow(max(dot(n, h), 0.0), 28.0), lum = dot(c, vec3(0.299, 0.587, 0.114));
     c += sweepAmt * band * (0.10 + 0.55 * spec) * smoothstep(0.15, 0.75, lum) * vec3(1.0, 0.97, 0.92);
   }
-  o = vec4(c, hasD > 0.5 ? texture(D0, q).r : d);   // 深さは元の輪郭で渡す：広げた輪郭のままだと、奥行きの切り替え（tin depth）で商品の周りに壁が白い縁として付いた（2026-12-24）
+  o = vec4(c, d);
 }`);
-// 奥行きの輪郭を外へ少し広げる（周り 7×7 の最大）：手前の物が背景を数px 連れて動く＝伸びるのは無地の背景だけで、商品の縁は割れない
-const P_DIL = prog(`uniform sampler2D S; uniform vec2 d; void main(){ float m = 0.0; for (int y = -3; y <= 3; y++) for (int x = -3; x <= 3; x++) m = max(m, texture(S, vec2(v.x, 1.0 - v.y) + vec2(float(x), float(y)) * d).r); o = vec4(vec3(m), 1.0); }`);
 // ピントのぼかし（半分の大きさ・黄金角の 24 点）：ぼけの大きさ coc＝|深さ−ピント|×絞り。手前の物が奥ににじまないよう、点ごとに自分の coc で重みをつける
 const P_DOF = prog(`
 uniform sampler2D S; uniform float focus, ap, maxR; uniform vec2 px;
@@ -144,7 +134,6 @@ void main(){
 const P_COMP = prog(`
 uniform sampler2D A, Ab, B, Bb; uniform float q, fx, hasB, fA, fB; uniform vec2 dir;
 vec3 shot(sampler2D S, sampler2D Sb, vec2 u){ u = clamp(u, vec2(0.001), vec2(0.999)); vec4 b = texture(Sb, vec2(u.x, 1.0 - u.y)); return mix(texture(S, u).rgb, b.rgb, smoothstep(0.12, 0.4, b.a)); }   // ぼけが 1.2px（半分の大きさ）までは鮮明な絵のまま。1.0 - u.y＝板は1回描くごとに上下が入れ替わる（VS の v.y）。S は1回・Sb は2回描いた物なので向きをそろえる（2026-12-22：ぼけだけ上下逆に重なり、靴の縁が欠けて見えた）
-float sdep(sampler2D S, vec2 u){ return texture(S, clamp(u, vec2(0.001), vec2(0.999))).a; }
 float eio(float x){ return x < 0.5 ? 16.0*x*x*x*x*x : 1.0 - pow(-2.0*x + 2.0, 5.0) / 2.0; }
 void main(){
   if (hasB < 0.5) { o = vec4(shot(A, Ab, v), 1.0); return; }
@@ -159,10 +148,8 @@ void main(){
     for (int i = 0; i < 10; i++) { float k = 1.0 - bl * float(i) / 9.0;
       ca += shot(A, Ab, c + (v - c) / (sa / k)); cb += shot(B, Bb, c + (v - c) * sb * k); }
     ca /= 10.0; cb /= 10.0; m = smoothstep(0.35, 0.65, q);
-  } else if (fx < 3.5) {   // 3 奥行きで現れる：B の近い物から先に（境目に細い光）
-    ca = shot(A, Ab, v); cb = shot(B, Bb, v); float d = sdep(B, v), th = 1.15 - 1.3 * q;
-    m = smoothstep(th - 0.06, th + 0.06, d); float edge = exp(-pow((d - th) / 0.035, 2.0)) * sin(3.14159 * q);
-    cb += edge * vec3(1.0, 0.86, 0.62) * 0.55;
+  } else if (fx < 3.5) {   // 3 重ねる（前は奥行きの順に溶けて現れ、服が崩れて見えた・#418）
+    ca = shot(A, Ab, v); cb = shot(B, Bb, v); m = smoothstep(0.3, 0.7, q);
   } else {   // 4 光の焼け：暖かい光が横切りながら溶ける（白く飛ばさない＝最大 +0.35）
     ca = shot(A, Ab, v); cb = shot(B, Bb, v); m = smoothstep(0.3, 0.7, q);
     float g = sin(3.14159 * q), x = dot(v, normalize(dir)) - (q * 1.6 - 0.3);
@@ -211,12 +198,11 @@ const prepare = async () => { for (const s of SH) { const p = s.plate; if (!p ||
   const c = await texOf(`${DIR}img/${p.img}`), d = p.depth ? await texOf(`${DIR}img/${p.depth}`) : null; PL[s.id] = { c, d, fd: 0.5 };
   if (d) { const im = await loadImg(`${DIR}img/${p.depth}`), g = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); g.canvas.width = im.naturalWidth; g.canvas.height = im.naturalHeight; g.drawImage(im, 0, 0);
     const cr = p.crop || [0, 0, c.w, c.h], f = p.focal || [0.5, 0.5], x = Math.round(cr[0] + cr[2] * f[0]), y = Math.round(cr[1] + cr[3] * f[1]), r = Math.round(Math.min(cr[2], cr[3]) * 0.04);
-    const px = g.getImageData(x - r, y - r, 2 * r + 1, 2 * r + 1).data; let sum = 0; for (let i = 0; i < px.length; i += 4) sum += px[i]; PL[s.id].fd = sum / (px.length / 4) / 255;
-    if (!d.dil) { const F = fbo(d.w, d.h), e = 0.011 * d.w / 3; draw(F, P_DIL, (u) => { bindT(0, d.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, e / d.w, e / d.h); }); d.dil = F.t; } } } };   // ピントの自動：見せたい所の周り（短辺の 4%）の奥行きの平均
+    const px = g.getImageData(x - r, y - r, 2 * r + 1, 2 * r + 1).data; let sum = 0; for (let i = 0; i < px.length; i += 4) sum += px[i]; PL[s.id].fd = sum / (px.length / 4) / 255; } } };   // ピントの自動：見せたい所の周り（短辺の 4%）の奥行きの平均
 
 // 画面の uv → 写真の uv（cover・crop・焦点の周りの寄り z・横 x/y（画面の高さの割合）・回転 r）
 const affine = (s, t) => { const p = s.plate, pl = PL[s.id], cr = p.crop || [0, 0, pl.c.w, pl.c.h], cam = s.cam || {}, D = Math.max(0.3, s.z - s.a);
-  const u0 = (t - s.a) / D, u = cam.ramp == null ? u0 : ramp(u0, cam.ramp), k = cam.ramp == null ? glide(u0) : E.inOutCubic(u), L = (v, d) => (v ? lerp(v[0], v[1], k) : d);
+  const u0 = (t - s.a) / D, u = cam.ramp == null ? u0 : ramp(u0, cam.ramp), k = cam.ramp == null ? settle(u0, D, cam.snap) : E.inOutCubic(u), L = (v, d) => (v ? lerp(v[0], v[1], k) : d);
   const z = L(cam.z, 1.06), x = L(cam.x, 0), y = L(cam.y, 0), r = L(cam.r, 0) * Math.PI / 180;
   const ia = cr[2] / cr[3], sa = W / H, cov = Math.max(1, sa / ia) * (cam.over || 1.07);   // 板の高さ（画面の高さ=1）
   const fx = (p.focal || [0.5, 0.5]), cs = Math.cos(r), sn = Math.sin(r);
@@ -228,16 +214,13 @@ const affine = (s, t) => { const p = s.plate, pl = PL[s.id], cr = p.crop || [0, 
   const cx = cr[0] / pl.c.w, cy = cr[1] / pl.c.h, wx = cr[2] / pl.c.w, wy = cr[3] / pl.c.h;
   // q = c + w * ( o + K * R * (v - 0.5) )
   const A0 = wx * kx * m00, A1 = wx * kx * m01, B0 = wy * ky * m10, B1 = wy * ky * m11;
-  return { z, zm: cam.z ? (cam.z[0] + cam.z[1]) / 2 : z, A0, B1, M0: [A0, A1, cx + wx * ox - 0.5 * (A0 + A1)], M1: [B0, B1, cy + wy * oy - 0.5 * (B0 + B1)], u, k, fc: [cx + wx * fx[0], cy + wy * fx[1]], lo: [cx + 0.5 / pl.c.w, cy + 0.5 / pl.c.h], hi: [cx + wx - 0.5 / pl.c.w, cy + wy - 0.5 / pl.c.h] }; };
+  return { z, M0: [A0, A1, cx + wx * ox - 0.5 * (A0 + A1)], M1: [B0, B1, cy + wy * oy - 0.5 * (B0 + B1)], u, k, lo: [cx + 0.5 / pl.c.w, cy + 0.5 / pl.c.h], hi: [cx + wx - 0.5 / pl.c.w, cy + wy - 0.5 / pl.c.h] }; };
 
 const FA = fbo(W, H, true), FB = fbo(W, H, true), DA = fbo(W / 2, H / 2), DB = fbo(W / 2, H / 2), FC = fbo(W, H), Q1 = fbo(W / 4, H / 4), Q2 = fbo(W / 4, H / 4), Q3 = fbo(W / 4, H / 4), Q4 = fbo(W / 4, H / 4);
 const renderShot = (s, t, F, Dq) => { const pl = PL[s.id], af = affine(s, t), cam = s.cam || {}, fo = s.focus || {}, sw = s.sweep;
-  const ob = orbit(t), oa = cam.par && pl.d ? (cam.orbit == null ? ORBIT : cam.orbit) / 0.3 : 0;   // 0.3＝板の深さの差の上限（P_PLATE）
-  const par = cam.par ? [lerp(cam.par[0][0], cam.par[1][0], af.k) + ob[0] * oa * af.A0, lerp(cam.par[0][1], cam.par[1][1], af.k) + ob[1] * oa * af.B1 * W / H] : [0, 0];
-  const dz = (cam.dz ? lerp(cam.dz[0], cam.dz[1], af.k) : 0) + (oa ? 3 * (af.z - af.zm) : 0);   // 寄りをズームではなくドリーに：近い物ほど大きくなる
   let sp = 0, sa = 0; if (sw) { const a0 = R(sw.at, s.a), u = (t - a0) / (sw.dur || 1.1); if (u > 0 && u < 1) { sp = lerp(-0.75, 0.75, E.inOutCubic(u)); sa = (sw.amt || 1) * Math.sin(Math.PI * u); } }
-  draw(F, P_PLATE, (u) => { bindT(0, pl.c.t); bindT(1, pl.d ? pl.d.dil : pl.c.t); bindT(2, pl.d ? pl.d.t : pl.c.t); gl.uniform1i(u.D0, 2); gl.uniform1i(u.C, 0); gl.uniform1i(u.D, 1); gl.uniform3fv(u.M0, af.M0); gl.uniform3fv(u.M1, af.M1);
-    gl.uniform2fv(u.par, par); gl.uniform1f(u.dz, dz); gl.uniform1f(u.df, pl.fd); gl.uniform1f(u.hasD, pl.d ? 1 : 0); gl.uniform2fv(u.fc, af.fc); gl.uniform2fv(u.lo, af.lo); gl.uniform2fv(u.hi, af.hi);   // df＝視差の軸＝見せたい所の奥行き（そこは動かず、手前と奥が逆に動く）
+  draw(F, P_PLATE, (u) => { bindT(0, pl.c.t); bindT(1, pl.d ? pl.d.t : pl.c.t); gl.uniform1i(u.C, 0); gl.uniform1i(u.D, 1); gl.uniform3fv(u.M0, af.M0); gl.uniform3fv(u.M1, af.M1);
+    gl.uniform1f(u.hasD, pl.d ? 1 : 0); gl.uniform2fv(u.lo, af.lo); gl.uniform2fv(u.hi, af.hi);
     gl.uniform1f(u.sweepPos, sp); gl.uniform1f(u.sweepAmt, sa); const dv = sw && sw.dir ? sw.dir : [0.8, 0.6], n = Math.hypot(...dv); gl.uniform2f(u.sweepDir, dv[0] / n, dv[1] / n);
     gl.uniform1f(u.iw, pl.c.w); gl.uniform1f(u.ih, pl.c.h); });
   gl.bindTexture(gl.TEXTURE_2D, F.t); gl.generateMipmap(gl.TEXTURE_2D);
