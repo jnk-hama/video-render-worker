@@ -30,7 +30,7 @@ if any(re.search(r"\s", t) for t in tags): sys.exit("タグの中に空白があ
 text = [l.strip() for l in post.get("text", "").split("\n") if l.strip()]
 if text:
     if len(tags) > 3: sys.exit("タグが多い：#PR と #楽天 を除いて3個まで")
-    shown = "".join(plain(str(v)) for b in B for v in (b.get("say"), b.get("sub"), b.get("note"))); joined = "".join(text)
+    shown = "".join(plain(str(v)) for b in B for v in (b.get("say"), b.get("sub"), b.get("note"), (b.get("review") or {}).get("src"))); joined = "".join(text)
     nums = lambda s: re.findall(r"(\d[\d,.]*\d|\d)([色件年月日%％cセ文営枚個種段]?)", s)   # 単位の1文字も一緒に（「12色」が日付の 12月 と一致して通った）
     for n in nums(joined):   # 画面と語りに無い数字を書かない（画面の数字は qc_edge が facts と照らす）
         if n not in nums(shown): sys.exit(f"説明文の数字 {''.join(n)} が画面と語りに無い")

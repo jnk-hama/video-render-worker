@@ -21,7 +21,7 @@ mkdir -p stage/vendor && cp node_modules/three/build/three.module.min.js stage/v
 # 字：fonts（Dela Gothic One・Noto Sans JP 500/700/900）と fonts2（型が読む残り）。fonts2 は fetch-fonts.sh と同じ取り方で family だけ変える
 bash fetch-fonts.sh >/dev/null
 mkdir -p stage/fonts2 && (cd stage/fonts2 && UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" &&
-  curl -fsS -A "$UA" "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Noto+Sans+JP:wght@300;400&family=Shippori+Mincho:wght@500;700&display=block" -o fonts.css &&
+  curl -fsS -A "$UA" "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Noto+Sans+JP:wght@300;400&family=Shippori+Mincho:wght@500;700&family=Noto+Serif+JP:wght@400;500&display=block" -o fonts.css &&
   for u in $(grep -oE 'https://fonts.gstatic.com[^)]+' fonts.css | sort -u); do f=$(echo "$u" | md5sum | cut -c1-12).woff2; curl -fsS -o "$f" "$u"; sed -i "s#$u#$f#g" fonts.css; done)
 P=stage/p/$KEY; mkdir -p "$P/v" "$P/voice" "$P/out" "$P/b3d" "dl-$KEY"
 cp "$PK/product.json" "$P/v/product.json"

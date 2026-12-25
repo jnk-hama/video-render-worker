@@ -1,0 +1,106 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。見せ方 look:serif：商品は販売ページの実物の写真だけ（奥行きは使わない）。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_ivory.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_mocha.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_camel.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_choco.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_bgdy.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_mossblue.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_lgy.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_gray.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_black.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_gbe.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_31.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_30.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_32.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_07.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_13.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_12.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag09/vsib-x1581p_34.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "荷物が多い人の、つうきんバッグ。ぜんぶで、じゅっしょく。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。",
+   "speed": 1.15,
+   "pause": 0.26
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "エーよんも、おおきめのざっしも、はいる。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "なかのポーチは、はずして、ショルダーに。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "コートのうえからも、肩に、かけやすい。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ひょうかは、よんてん、よん、いち。レビューには、エーよん、ピーシーいり、しゅうようりょうあるのに、軽い、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "なんばんが好きか、コメントで、おしえてね。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "1f78770eb618_1.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+   "meta": {
+    "q": "happy ukulele",
+    "slug": "1f78770eb618_1",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Léo Lago",
+    "title": "Le Surfuku",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1215453",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Le Surfuku\" by Léo Lago is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 185000,
+    "fetched_at": "2026-12-13T15:45:53Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}

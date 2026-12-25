@@ -27,6 +27,17 @@
   .t.subt small { display:block; font:500 28px/1.5 "Noto Sans JP"; letter-spacing:.06em; -webkit-text-stroke:4px rgba(16,12,8,.9); }
   .t.subt big { display:block; font:700 104px/1.12 "Shippori Mincho"; letter-spacing:.08em; -webkit-text-stroke:6px rgba(16,12,8,.85); margin:0 0 10px; }
   .t.subt .c { display:inline-block; }
+  /* 見せ方 look:"serif"（2026-12-25・オーナーの手本＝伸びたワークマンのブルゾンの動画）：真ん中に細い明朝の大きな字。縁取りも、字の後ろを落とす灰色の帯も無し＝薄い影だけ。明るい商品の上は ink（墨色の字） */
+  body.serif .t.subt { left:180px; width:720px; font:400 74px/1.42 "Noto Serif JP"; letter-spacing:.05em; -webkit-text-stroke:0; text-shadow:0 2px 26px rgba(16,10,6,.5), 0 1px 4px rgba(16,10,6,.35); }
+  body.serif .t.subt b { font-weight:400; color:inherit; }
+  body.serif .t.subt big { font:400 118px/1.2 "Noto Serif JP"; letter-spacing:.02em; -webkit-text-stroke:0; margin:0 0 14px; }
+  body.serif .t.subt small { font:500 26px/1.6 "Noto Serif JP"; letter-spacing:.06em; -webkit-text-stroke:0; margin-top:14px; }
+  .t.tag { left:180px; width:720px; text-align:center; font:400 60px/1.2 "Noto Serif JP"; letter-spacing:.08em; text-shadow:0 2px 26px rgba(16,10,6,.5), 0 1px 4px rgba(16,10,6,.35); }
+  .t.tag i { display:block; font:400 210px/1 "Noto Serif JP"; letter-spacing:0; margin-bottom:10px; }
+  .t.num { font:400 66px/1 "Noto Serif JP"; width:120px; margin-left:-60px; text-align:center; text-shadow:0 1px 14px rgba(16,10,6,.45); }
+  body.serif .t.ink { color:#1E1A17; text-shadow:0 0 22px rgba(255,255,255,.55); }
+  body.serif .rvw { background:rgba(26,21,18,.78); }
+  body.serif .rvw .rvt { font:500 54px/1.45 "Noto Serif JP"; letter-spacing:.02em; }   /* 引用が一番効く字＝大きく・rv.full で最初から全文 */
   /* 見出し（明朝・字間を広く・1字ずつ下からマスクで）：場面の頭に1つだけ */
   .t.ttl { left:64px; width:836px; text-align:center; font:700 92px/1.2 "Shippori Mincho"; letter-spacing:.14em; color:#fff;
            text-shadow:0 6px 30px rgba(0,0,0,.5); -webkit-text-stroke:4px rgba(16,12,8,.6); paint-order:stroke fill; }
@@ -56,13 +67,14 @@ const evT = (id) => { const e = TL.events.find((x) => x.id === id); if (!e) thro
 const scOf = (id) => { const s = TL.scenes.find((x) => x.id === id); if (!s) throw new Error(`timing.json に場面 ${id} が無い`); return s; };
 const R = (a, d) => a == null ? d : typeof a === "number" ? a : a[0] === "ev" ? evT(a[1]) + (a[2] || 0) : a[0] === "t0" ? scOf(a[1]).t0 + (a[2] || 0) : a[0] === "t1" ? scOf(a[1]).t1 + (a[2] || 0) : (() => { throw new Error(`時刻の形が違う: ${JSON.stringify(a)}`); })();
 const COPY = Object.fromEntries(P.beats.map((b) => [b.kind, b]));
+const SERIF = K.look === "serif"; if (K.look && !SERIF) throw new Error(`kinetic.look は "serif" だけ: ${K.look}`); if (SERIF) document.body.classList.add("serif");
 if (P.brand && P.brand.accent) document.documentElement.style.setProperty("--acc", P.brand.accent);
 { const vv = /^voicevox:([^/]+)/.exec((P.prep && P.prep.voice) || ""); if (vv) { const c = document.createElement("div"); c.id = "credit"; c.textContent = `VOICEVOX:${vv[1]}`; document.body.appendChild(c); } }
 
 // ---------- カット：始まり a。つなぎ（tin）は a を真ん中に dur 秒。前のカットは a + dur/2 まで描く ----------
 const SH = K.shots.map((s, i) => Object.assign({}, s, { i, a: i === 0 ? 0 : R(s.at) }));
 SH.forEach((s, i) => { const nx = SH[i + 1]; s.nx = nx; s.z = nx ? nx.a : TL.end + 1; const d = s.tin && s.tin.fx !== "cut" ? (s.tin.dur || 0.3) : 0; s.h = i ? d / 2 : 0;
-  if (s.z - s.a < 0.3) throw new Error(`カット ${s.id} が短すぎる ${(s.z - s.a).toFixed(2)}秒`); });
+  if (s.z - s.a < (s.tag ? 0.2 : 0.3)) throw new Error(`カット ${s.id} が短すぎる ${(s.z - s.a).toFixed(2)}秒`); });
 
 // ---------- 時間の曲げ（スピードランプ）：始めと終わりは速く、真ん中はゆっくり＝ f(u) = u + k sin(2πu)/2π ----------
 const ramp = (u, k) => { u = clamp(u); return k ? u + k * Math.sin(2 * Math.PI * u) / (2 * Math.PI) : u; };
@@ -189,10 +201,20 @@ const TEX = {}; const texOf = async (src) => TEX[src] || (TEX[src] = (async () =
 const PL = {};   // ショットの板（color, depth, w, h）
 // 実写の映像（plate.seq＝fv/<名前>_0000.jpg … の連番・n コマ・30コマ/秒・rate＜1 でゆっくり）：コマは seek のたびに読んで、そのショットの板に上げる（全部を先に読むと重い）
 const SEQ = {}, seqSrc = (s, t) => { const p = s.plate, n = p.n, i = Math.floor(Math.max(0, t - s.a + (p.lead || 0)) * 30 * (p.rate || 1) + 1e-6) + (p.from || 0), m = 2 * (n - 1), k = ((i % m) + m) % m; return `${DIR}fv/${p.seq}_${pad(k >= n ? m - k : k)}.jpg`; };
-const seqLoad = async (t) => { const need = SH.filter((s) => s.plate.seq && t >= s.a - s.h - 0.01 && t < s.z + (s.nx ? s.nx.h : 0) + 0.01);
+const seqLoad = async (t) => { const need = SH.filter((s) => s.plate && s.plate.seq && t >= s.a - s.h - 0.01 && t < s.z + (s.nx ? s.nx.h : 0) + 0.01);
   for (const s of need) { const src = seqSrc(s, t), q = SEQ[s.id]; if (q.src === src) continue; const im = await loadImg(src); delete IMGS[src];
     gl.bindTexture(gl.TEXTURE_2D, q.c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); q.c.w = im.naturalWidth; q.c.h = im.naturalHeight; q.src = src; } };
-const prepare = async () => { for (const s of SH) { const p = s.plate; if (!p || !(p.img || p.seq)) throw new Error(`${s.id}: plate.img か plate.seq が無い`);
+// 並べる場面（lay・look:"serif"）：無地の上に、商品の写真が1点ずつ滑り込んで揃う（伸びた平置きコーデの動画：0.08〜0.12秒ずつ・少し行き過ぎて止まる）。
+//   切り抜かない：白い背景で撮られた販売ページの写真を、明るい地に掛け合わせ（multiply）で置く＝写真の影も形もそのまま
+//   lay{ground, stagger, items[{img, box:[x,y,w,h]（写真の中の範囲）, x, y（置く中心）, w（置く幅）, from:[dx,dy], n（番号）}]}
+const layDraw = (s, t) => { const q = PL[s.id].lay, g = q.g, L = s.lay; g.globalCompositeOperation = "source-over"; g.fillStyle = L.ground || "#F7F5F1"; g.fillRect(0, 0, W, H);
+  const sh2 = g.createLinearGradient(0, 0, W, H); sh2.addColorStop(0, "rgba(255,255,255,.55)"); sh2.addColorStop(1, "rgba(120,104,88,.10)"); g.fillStyle = sh2; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply";
+  L.items.forEach((it, i) => { const k = SP(t - s.a - i * (L.stagger || 0.1), 0.42, 0.22); if (t < s.a + i * (L.stagger || 0.1)) return; const b = it.box, h = it.w * b[3] / b[2], f = it.from || [0, 900];
+    g.drawImage(q.im[i], b[0], b[1], b[2], b[3], it.x - it.w / 2 + f[0] * (1 - k), it.y - h / 2 + f[1] * (1 - k), it.w, h); });
+  gl.bindTexture(gl.TEXTURE_2D, PL[s.id].c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, g.canvas); };
+const prepare = async () => { for (const s of SH) { if (s.lay) { const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); g.imageSmoothingQuality = "high";
+    PL[s.id] = { c: { t: tex(), w: W, h: H }, d: null, fd: 0.5, lay: { g, im: await Promise.all(s.lay.items.map((it) => loadImg(`${DIR}img/${it.img}`))) } }; s.plate = {}; s.cam = Object.assign({ over: 1 }, s.cam); continue; }
+  const p = s.plate; if (!p || !(p.img || p.seq)) throw new Error(`${s.id}: plate.img か plate.seq が無い`);
   if (p.seq) { if (!p.n) throw new Error(`${s.id}: plate.n（コマ数）が無い`); const im = await loadImg(`${DIR}fv/${p.seq}_0000.jpg`), t0 = tex(); gl.bindTexture(gl.TEXTURE_2D, t0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im);
     PL[s.id] = SEQ[s.id] = { c: { t: t0, w: im.naturalWidth, h: im.naturalHeight }, d: null, fd: 0.5, src: "" }; continue; }
   const c = await texOf(`${DIR}img/${p.img}`), d = p.depth ? await texOf(`${DIR}img/${p.depth}`) : null; PL[s.id] = { c, d, fd: 0.5 };
@@ -217,7 +239,7 @@ const affine = (s, t) => { const p = s.plate, pl = PL[s.id], cr = p.crop || [0, 
   return { z, M0: [A0, A1, cx + wx * ox - 0.5 * (A0 + A1)], M1: [B0, B1, cy + wy * oy - 0.5 * (B0 + B1)], u, k, lo: [cx + 0.5 / pl.c.w, cy + 0.5 / pl.c.h], hi: [cx + wx - 0.5 / pl.c.w, cy + wy - 0.5 / pl.c.h] }; };
 
 const FA = fbo(W, H, true), FB = fbo(W, H, true), DA = fbo(W / 2, H / 2), DB = fbo(W / 2, H / 2), FC = fbo(W, H), Q1 = fbo(W / 4, H / 4), Q2 = fbo(W / 4, H / 4), Q3 = fbo(W / 4, H / 4), Q4 = fbo(W / 4, H / 4);
-const renderShot = (s, t, F, Dq) => { const pl = PL[s.id], af = affine(s, t), cam = s.cam || {}, fo = s.focus || {}, sw = s.sweep;
+const renderShot = (s, t, F, Dq) => { if (s.lay) layDraw(s, t); const pl = PL[s.id], af = affine(s, t), cam = s.cam || {}, fo = s.focus || {}, sw = s.sweep;
   let sp = 0, sa = 0; if (sw) { const a0 = R(sw.at, s.a), u = (t - a0) / (sw.dur || 1.1); if (u > 0 && u < 1) { sp = lerp(-0.75, 0.75, E.inOutCubic(u)); sa = (sw.amt || 1) * Math.sin(Math.PI * u); } }
   draw(F, P_PLATE, (u) => { bindT(0, pl.c.t); bindT(1, pl.d ? pl.d.t : pl.c.t); gl.uniform1i(u.C, 0); gl.uniform1i(u.D, 1); gl.uniform3fv(u.M0, af.M0); gl.uniform3fv(u.M1, af.M1);
     gl.uniform1f(u.hasD, pl.d ? 1 : 0); gl.uniform2fv(u.lo, af.lo); gl.uniform2fv(u.hi, af.hi);
@@ -244,17 +266,18 @@ const frame = (t) => {
   const G = K.grade || {};
   draw(null, P_FINAL, (u) => { bindT(0, FC.t); bindT(1, Q1.t); bindT(2, Q4.t); gl.uniform1i(u.S, 0); gl.uniform1i(u.Bl, 1); gl.uniform1i(u.Bs, 2);
     gl.uniform1f(u.t, t); gl.uniform1f(u.bloom, G.bloom == null ? 0.22 : G.bloom); gl.uniform1f(u.grain, G.grain == null ? 0.045 : G.grain); gl.uniform1f(u.vig, G.vig == null ? 0.16 : G.vig);
-    const bx = boxAt(t); gl.uniform4f(u.box, ...(bx || [0, 0, 0, 0])); gl.uniform1f(u.bandAmt, bx ? 1 : 0); gl.uniform2f(u.res, W, H); });
+    const bx = boxAt(t); gl.uniform4f(u.box, ...(bx || [0, 0, 0, 0])); gl.uniform1f(u.bandAmt, bx && !SERIF ? 1 : 0); gl.uniform2f(u.res, W, H); });
 };
 let READYGL = false;   // 写真を板にする前（SK.boot の最初の seek）は描かない
 U.push(() => { if (READYGL) frame(T()); });
 
 // ---------- 字幕（語りの1行ごと・その場面の sub）：言葉の頭で下から少し浮いて現れる（0.35秒・行き過ぎなし） ----------
 const SUBS = [];
-TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return; if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
+TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return; if (b && !b.sub && SH.some((s) => s.tag && COPY[v.scene] && (s.at || ["t0", TL.voice[0].scene])[1] === v.scene)) return;   // 番号（tag）を出す場面は字幕の代わりに番号
+  if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
   const sc = TL.scenes.find((x) => x.id === v.scene), zn = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
-  const a = Math.max(0, v.start - 0.05), z = sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;
-  const e = el("div", { class: "t subt", style: `top:${K.suby || 1180}px` }, b.sub, $("ui")); SUBS.push({ a: i === 0 ? -1 : a, z, els: [e], beat: v.scene });
+  const a = b.at ? R(b.at) : Math.max(0, v.start - 0.05), z = b.to ? R(b.to) : sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;   // b.to＝字を途中で消す時刻（次の絵が明るくて白い字が読めない時）
+  const e = el("div", { class: `t subt${b.ink ? " ink" : ""}`, style: `top:${b.y || K.suby || 1180}px` }, b.sub, $("ui")); SUBS.push({ a: i === 0 ? -1 : a, z, els: [e], beat: v.scene });
   U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     const k = i === 0 ? 1 : SP(t - a, 0.35, 0); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.12)).toFixed(3); e.style.transform = `translateY(${((1 - k) * 18).toFixed(2)}px)`; }); });
 // 字幕の後ろを落とす四角：見えている字（星・レビューの札があればそれも）を囲む大きさを起動時に1回だけ測る。続く字幕へは 0.15秒で形を移す
@@ -265,6 +288,12 @@ const boxOf = (els) => { const o = $("ui").getBoundingClientRect(); let x0 = 1e9
   return [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2]; };
 const boxAt = (t) => { const i = SUBS.findIndex((q) => t >= q.a && t < q.z); if (i < 0) return null; const c = SUBS[i], p = SUBS[i - 1], k = p && c.a - p.z < 0.1 ? E.outQuart(clamp((t - c.a) / 0.15)) : 1;
   return k < 1 ? c.box.map((x, j) => lerp(p.box[j], x, k)) : c.box; };
+
+// ---------- 番号と名前（カットの tag{n, s, ink, y}）：カットの間だけ、動かさずに出す（0.3〜0.4秒で替わる・動かすと読めない）／並べる場面の番号（lay.items[].n） ----------
+for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px` }, `<i>${x.n}</i>${x.s}`, $("ui"));
+    U.push(() => { const t = T(); e.style.visibility = t >= s.a && t < s.z ? "visible" : "hidden"; }); }
+  if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.a + i * (s.lay.stagger || 0.1) + 0.22;
+    U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (on) e.style.opacity = clamp((t - a) / 0.15).toFixed(3); }); }); }
 
 // ---------- 見出し（カットの title：明朝・1字ずつ下からマスク・字間が少し詰まって止まる） ----------
 for (const s of SH) if (s.title) { const x = s.title, a = R(x.at, s.a), zz = x.to ? R(x.to) : s.z, chars = [...x.s];
@@ -287,16 +316,16 @@ TL.scenes.forEach((sc) => { const b = COPY[sc.id], rv = b && b.review; if (!rv) 
   const KJ = /[一-龠々ァ-ヶー]/, HI = /[ぁ-ん]/, brk = (a, i) => i < a.length - 1 && (/[、。！？!?]/.test(a[i]) ? !/[、。！？!?」』）]/.test(a[i + 1]) : HI.test(a[i]) && KJ.test(a[i + 1]) && !(/[いきぎしちにびみり]/.test(a[i]) && KJ.test(a[i - 1] || "")));
   const card = el("div", { class: "rvw", style: `top:${rv.y || 1000}px` }, `<div class="rvh"><span class="rva">${av}</span>${mos(rv.name, "255,255,255")}${rv.meta ? `<span class="rvm">${rv.meta}</span>` : ""}</div>`
     + `<div class="rvs"><svg width="196" height="37" viewBox="0 0 196 37">${st}</svg><span>${rv.date}</span></div><div class="rvt">${[...rv.text].map((c, i, a) => `<span class="rc">${c}</span>${brk(a, i) ? "<wbr>" : ""}`).join("")}</div><div class="rvf">${rv.src}</div>`, $("ui"));
-  SUBS.push({ a: sc.t0 - 0.05, z: sc.t1, els: [card], card: 1 });
-  const cs = [...card.querySelectorAll(".rc")], a = sc.t0 - 0.05, z = sc.t1, v = TL.voice.find((x) => x.scene === sc.id), ta = (v ? v.start : sc.t0) + 0.3, td = Math.max(0.6, Math.min(1.6, cs.length * 0.07));
+  const ra = rv.at ? R(rv.at) : sc.t0 - 0.05; SUBS.push({ a: ra, z: sc.t1, els: [card], card: 1 });   // rv.at＝札を途中から出す時刻（評価 → レビューを1つの場面で続ける時）
+  const cs = [...card.querySelectorAll(".rc")], a = ra, z = sc.t1, v = TL.voice.find((x) => x.scene === sc.id), ta = (rv.at ? ra : v ? v.start : sc.t0) + 0.3, td = Math.max(0.6, Math.min(1.6, cs.length * 0.07));
   U.push(() => { const t = T(), on = t >= a && t < z; card.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     const k = E.outExpo((t - a) / 0.6); card.style.transform = `translateY(${((1 - k) * 60).toFixed(2)}px)`; card.style.opacity = clamp((t - a) / 0.2).toFixed(3);
-    const m = cs.length * clamp((t - ta) / td); cs.forEach((c, i) => { c.style.opacity = clamp(m - i).toFixed(3); }); }); });
+    const m = rv.full ? cs.length : cs.length * clamp((t - ta) / td); cs.forEach((c, i) => { c.style.opacity = clamp(m - i).toFixed(3); }); }); });
 
 // ---------- 評価の星（K.stars）：金が左から満ちて値で止まる（字ではなく絵） ----------
 if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.scenes.find((x) => x.id === st.beat);
   if (!(v > 0 && v <= 5) || !sc) throw new Error(`星：beats ${st.beat} の rating（0〜5）か場面が無い`);
-  const S = st.size || 86, G = Math.round(S * 0.24), Wd = 5 * S + 4 * G, X0 = Math.round(482 - Wd / 2), Y0 = st.y || 1040, a = R(st.at, sc.t0) + 0.05, z = sc.t1;
+  const S = st.size || 86, G = Math.round(S * 0.24), Wd = 5 * S + 4 * G, X0 = Math.round((SERIF ? 540 : 482) - Wd / 2), Y0 = st.y || 1040, a = R(st.at, sc.t0) + 0.05, z = st.to ? R(st.to) : sc.t1;
   const P5 = "M12 2.2l2.95 6.02 6.63.96-4.8 4.67 1.13 6.6L12 17.33 6.09 20.45l1.13-6.6-4.8-4.67 6.63-.96z", NS = SK.NS;
   const svg = document.createElementNS(NS, "svg"); Object.entries({ width: Wd, height: S, viewBox: `0 0 ${Wd} ${S}`, style: `position:absolute;left:${X0}px;top:${Y0}px;visibility:hidden;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))` }).forEach(([k, x]) => svg.setAttribute(k, x)); $("ui").appendChild(svg); SUBS.forEach((q) => { if (q.beat === st.beat) q.els.push(svg); });
   const mk = (tag, at, par) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, x]) => e.setAttribute(k, x)); par.appendChild(e); return e; };
@@ -311,8 +340,9 @@ if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.
 SK.boot([400, 500, 700]);
 window.READY = window.READY.then(async () => { await prepare(); READYGL = true; for (const w of [500, 700]) await document.fonts.load(`${w} 60px "Shippori Mincho"`, $("ui").textContent);
   for (const w of [500, 700]) await document.fonts.load(`${w} 40px "Noto Sans JP"`, $("ui").textContent + "0123456789.");
+  if (SERIF) for (const w of [400, 500]) await document.fonts.load(`${w} 60px "Noto Serif JP"`, $("ui").textContent + "0123456789.");
   // つかみ（1行目）だけ大きく：伸びた商品動画は 0〜3秒に大きな字がある（vidIQ 12/18・5本中5本）。一番長い行が幅いっぱいになる大きさ・上限 118px（2026-12-23・#411）
-  { const e = SUBS.find((q) => q.a < 0).els[0], g = document.createRange(), rows = {};   // 1行が「<b>もこもこ</b>のソファで」のように分かれていても、同じ高さの物をまとめて1行の幅にする
+  if (!SERIF) { const e = SUBS.find((q) => q.a < 0).els[0], g = document.createRange(), rows = {};   // 1行が「<b>もこもこ</b>のソファで」のように分かれていても、同じ高さの物をまとめて1行の幅にする
     [...e.childNodes].filter((n) => n.nodeName !== "SMALL").forEach((n) => { g.selectNodeContents(n); [...g.getClientRects()].forEach((q) => { if (q.width < 1) return;
       const r = rows[Math.round(q.bottom / 20)] = rows[Math.round(q.bottom / 20)] || [1e9, -1e9]; r[0] = Math.min(r[0], q.left); r[1] = Math.max(r[1], q.right); }); });
     const w = Math.max(1, ...Object.values(rows).map((r) => r[1] - r[0]));
