@@ -152,10 +152,11 @@ void main(){
   if (hasB < 0.5) { o = vec4(shot(A, Ab, v), 1.0); return; }
   vec3 ca, cb; float m;
   if (fx < 1.5) {   // 1 ホイップ：横に振る。真ん中で一番ぶれる（方向のぶれ 12点）
-    float e = eio(q), bl = pow(sin(3.14159 * q), 2.0) * 0.16; ca = vec3(0.); cb = vec3(0.);
-    for (int i = 0; i < 12; i++) { float k = (float(i) / 11.0 - 0.5) * bl;
-      ca += shot(A, Ab, v + dir * (e * 1.0 + k)); cb += shot(B, Bb, v + dir * ((e - 1.0) * 1.0 + k)); }
-    ca /= 12.0; cb /= 12.0; m = smoothstep(0.42, 0.58, q);
+    // A の隣に B が続く1枚の長い絵として振る：前は A の外へ出た所が端の画素で伸びて筋になった（トートの2周目の点検・#422）
+    float e = eio(q), bl = pow(sin(3.14159 * q), 2.0) * 0.16; ca = vec3(0.);
+    for (int i = 0; i < 12; i++) { vec2 u = v + dir * (e + (float(i) / 11.0 - 0.5) * bl);
+      ca += (u.x < 0.0 || u.x > 1.0 || u.y < 0.0 || u.y > 1.0) && dot(u - 0.5, dir) > 0.0 ? shot(B, Bb, u - dir) : shot(A, Ab, u); }
+    ca /= 12.0; cb = ca; m = 0.0;
   } else if (fx < 2.5) {   // 2 寄りの抜け：A に飛び込み、B が奥から止まる（放射のぶれ 10点）
     vec2 c = vec2(0.5, 0.45); float sa = 1.0 + 1.6 * q * q, sb = 0.55 + 0.45 * (1.0 - pow(1.0 - q, 3.0)), bl = sin(3.14159 * q) * 0.10; ca = vec3(0.); cb = vec3(0.);
     for (int i = 0; i < 10; i++) { float k = 1.0 - bl * float(i) / 9.0;
@@ -279,7 +280,7 @@ TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.su
   if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
   const sc = TL.scenes.find((x) => x.id === v.scene), zn = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
   const a = b.at ? R(b.at) : Math.max(0, v.start - 0.05), z = b.to ? R(b.to) : sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;   // b.to＝字を途中で消す時刻（次の絵が明るくて白い字が読めない時）
-  const e = el("div", { class: `t subt${b.ink ? " ink" : ""}`, style: `top:${b.y || K.suby || 1180}px` }, b.sub, $("ui")); SUBS.push({ a: i === 0 ? -1 : a, z, els: [e], beat: v.scene });
+  const e = el("div", { class: `t subt${b.ink ? " ink" : ""}`, style: `top:${b.y || K.suby || 1180}px${b.x ? `;margin-left:${b.x}px` : ""}` }, b.sub, $("ui")); SUBS.push({ a: i === 0 ? -1 : a, z, els: [e], beat: v.scene });
   U.push(() => { const t = T(), on = (i === 0 || t >= a) && t < z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return;
     const k = i === 0 ? 1 : SP(t - a, 0.35, 0); e.style.opacity = (i === 0 ? 1 : clamp((t - a) / 0.12)).toFixed(3); e.style.transform = `translateY(${((1 - k) * 18).toFixed(2)}px)`; }); });
 // 字幕の後ろを落とす四角：見えている字（星・レビューの札があればそれも）を囲む大きさを起動時に1回だけ測る。続く字幕へは 0.15秒で形を移す
@@ -292,7 +293,7 @@ const boxAt = (t) => { const i = SUBS.findIndex((q) => t >= q.a && t < q.z); if 
   return k < 1 ? c.box.map((x, j) => lerp(p.box[j], x, k)) : c.box; };
 
 // ---------- 番号と名前（カットの tag{n, s, ink, y}）：カットの間だけ、動かさずに出す（0.3〜0.4秒で替わる・動かすと読めない）／並べる場面の番号（lay.items[].n） ----------
-for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px` }, `${x.n ? `<i${x.fs ? ` style="font-size:${x.fs}px"` : ""}>${x.n}</i>` : ""}${x.s || ""}`, $("ui"));
+for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px${x.x ? `;margin-left:${x.x}px` : ""}` }, `${x.n ? `<i${x.fs ? ` style="font-size:${x.fs}px"` : ""}>${x.n}</i>` : ""}${x.s || ""}`, $("ui"));
     U.push(() => { const t = T(); e.style.visibility = t >= s.a && t < s.z ? "visible" : "hidden"; }); }
   if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.a + i * (s.lay.stagger || 0.1) + 0.22;
     U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; e.style.opacity = clamp((t - a) / 0.15).toFixed(3);
