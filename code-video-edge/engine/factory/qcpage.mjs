@@ -22,4 +22,5 @@ const probe = () => {
 const out = { frame0: null, minFont: 999 };
 await p.evaluate(() => window.seek(0.04)); out.frame0 = await p.evaluate(probe);
 for (let t = 0.3; t < TL.end; t += 0.5) { await p.evaluate((t) => window.seek(t), t); const r = await p.evaluate(probe); if (r.minFont !== null) out.minFont = Math.min(out.minFont, r.minFont); }
+out.edges = await p.evaluate(() => (window.__edges ? window.__edges() : []));   // 写真の外へ出たカット（端が伸びて筋になる）
 console.log(JSON.stringify(out)); await b.close();

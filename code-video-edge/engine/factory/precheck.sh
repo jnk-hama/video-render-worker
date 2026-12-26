@@ -32,6 +32,8 @@ def rd(n):
     except Exception: sys.exit(f"NG {n} が結果を出さずに終わった：{open(f'{O}/{n}.err').read()[-400:]}")   # 空振りを合格にしない（E-021）
 p, s, c = rd("page"), rd("safe"), [rd(f"con{i}") for i in range(4)]
 if not p["frame0"]["product"] or not p["frame0"]["texts"]: bad.append(f"1コマ目に商品か見出しが無い {p['frame0']}")
+ed = [e for e in p.get("edges", []) if e[1] > 6]
+if ed: bad.append(f"写真の外が写る（端が伸びて筋になる・px）。cam.x/y を狭めるか crop を広げる {ed}")
 if p["minFont"] < 23: bad.append(f"文字が小さい {p['minFont']}px")
 if s["outside"]: bad.append(f"はみ出し {s['outside'][:5]}")
 m = rd("miss")

@@ -298,6 +298,18 @@ for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t ta
     U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; e.style.opacity = clamp((t - a) / 0.15).toFixed(3);
       const z = affine(s, t).z; e.style.transform = `translate(${((it.x - W / 2) * (z - 1)).toFixed(2)}px,${((it.y + h * (it.ny || 0.34) - H / 2) * (z - 1)).toFixed(2)}px)`; }); }); }   // 寄りと一緒に、番号も写真の上で動かす
 
+// ---------- 細い線（カットの mark[{pts（元の写真の画素）, open, ink, at, dur}]）：写真の中の物を1本の線で囲む・指す（証拠の場面・#421）。寄り・回転と一緒に動く。言葉より先に描かない＝カットが見えてから引く ----------
+const toScreen = (s, t) => { const f = affine(s, t), c = PL[s.id].c, [a, b, e] = f.M0, [d, g, h] = f.M1, D = a * g - b * d; return ([x, y]) => { const X = x / c.w - e, Y = y / c.h - h; return [(g * X - b * Y) / D * W, (a * Y - d * X) / D * H]; }; };
+for (const s of SH) for (const m of s.mark || []) { if (s.lay || !(m.pts && m.pts.length > 1)) throw new Error(`${s.id}: mark.pts が無い（並べる場面では使えない）`);
+  const v = document.createElementNS(SK.NS, "svg"), q = document.createElementNS(SK.NS, "path"); Object.entries({ width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: `position:absolute;left:0;top:0;visibility:hidden;${m.ink ? "" : "filter:drop-shadow(0 0 5px rgba(16,10,6,.55))"}` }).forEach(([k, x]) => v.setAttribute(k, x));
+  Object.entries({ fill: "none", stroke: m.ink ? "#2A2622" : "#fff", "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "1 1" }).forEach(([k, x]) => q.setAttribute(k, x)); v.appendChild(q); $("ui").appendChild(v);
+  const a = m.at ? R(m.at) : s.a + s.h + 0.05, z = s.z - (s.nx ? s.nx.h : 0);
+  U.push(() => { const t = T(), on = READYGL && t >= a && t < z; v.style.visibility = on ? "visible" : "hidden"; if (!on) return; const f = toScreen(s, t);
+    q.setAttribute("d", "M" + m.pts.map((o) => f(o).map((x) => x.toFixed(2)).join(" ")).join("L") + (m.open ? "" : "Z")); q.setAttribute("stroke-dashoffset", (1 - E.inOutCubic(clamp((t - a) / (m.dur || 0.45)))).toFixed(4)); }); }
+// 写真の切り取りの外へ何px 出るか（出た分は端の画素が横に伸びて筋になる・トート 2026-12-26）。描く前の precheck が読む
+window.__edges = () => SH.filter((s) => !s.lay).map((s) => { const c = PL[s.id].c; let m = 0; for (let i = 0; i <= 8; i++) { const f = affine(s, s.a + (s.z - s.a) * i / 8), k = Math.hypot(f.M0[0] * c.w, f.M1[0] * c.h) / W;
+  for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const q = [f.M0, f.M1].map((M) => M[0] * x + M[1] * y + M[2]); q.forEach((v, j) => { m = Math.max(m, (f.lo[j] - v) * (j ? c.h : c.w) / k, (v - f.hi[j]) * (j ? c.h : c.w) / k); }); } } return [s.id, Math.round(m)]; });
+
 // ---------- 見出し（カットの title：明朝・1字ずつ下からマスク・字間が少し詰まって止まる） ----------
 for (const s of SH) if (s.title) { const x = s.title, a = R(x.at, s.a), zz = x.to ? R(x.to) : s.z, chars = [...x.s];
   const e = el("div", { class: "t ttl", style: `top:${x.y || 360}px` }, chars.map((c) => `<span class="c"><span class="ci">${c}</span></span>`).join("") + (x.sm ? `<small>${x.sm}</small>` : ""), $("ui"));
