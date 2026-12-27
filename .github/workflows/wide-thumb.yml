@@ -1,10 +1,10 @@
 name: wide-thumb
-# YouTube の横長動画のサムネイルを Storage へ置く（jmas 決定#429）。0円。★公開リポジトリ：商品写真はコミットしない
+# YouTube の表紙を Storage へ置く：横長のサムネイル（jmas 決定#429）と、投稿済みの縦動画の1コマ目（#433・key に job_id を空白区切りで）。0円。★公開リポジトリ：商品写真はコミットしない
 on:
   workflow_dispatch:
     inputs:
       key:
-        description: 'code-video-edge/thumbs/<key>.json と .png'
+        description: 'thumbs/<key> の名前。marie-code-… なら縦動画の1コマ目（空白区切りで複数）'
         required: true
         type: string
 permissions:
@@ -22,5 +22,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet --disable-pip-version-check -c constraints.txt pillow
-          python3 code-video-edge/thumb.py "$KEY"
+          python3 -m pip install --quiet --disable-pip-version-check -c constraints.txt pillow imageio-ffmpeg
+          case "$KEY" in
+            marie-code-*) for j in $KEY; do python3 code-video-edge/cover.py "$j"; done;;
+            *) python3 code-video-edge/thumb.py "$KEY";;
+          esac

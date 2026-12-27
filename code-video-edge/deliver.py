@@ -2,7 +2,7 @@
 #   deliver.py <product.json> <outdir> <job_id>     環境変数 SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY
 #   code-video/factory/deliver.py と同じ送り方。違うのは点検の項目名（qc_edge.py の名前）だけ
 # ★公開リポジトリの Actions で動く。URL・鍵・返りの本文はログへ出さない（状態と件数だけ）
-import json, os, re, sys, urllib.error, urllib.request
+import json, os, re, subprocess, sys, urllib.error, urllib.request
 pj, outdir, job = sys.argv[1:4]
 P = json.load(open(pj)); qc = json.load(open(os.path.join(outdir, "qc.json"))); post = json.load(open(os.path.join(outdir, "post.json")))
 if not re.fullmatch(r"marie-code-[a-z0-9-]{3,70}", job): sys.exit("job_id の形が違います")
@@ -20,6 +20,8 @@ req = urllib.request.Request(f"https://{host}/storage/v1/object/videos/{path}", 
 try:
     with urllib.request.urlopen(req, timeout=120) as r: print("Storage へ上げました（HTTP %d）" % r.status)
 except urllib.error.HTTPError as e: sys.exit("Storage へ上げられません（HTTP %d）" % e.code)
+# 表紙（1コマ目）も置く。失敗しても動画は届ける（投稿係は表紙が無ければ付けずに出す）
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "cover.py"), job, os.path.join(outdir, "final.mp4")])
 # QUIET=1：もう LINE へ届けた動画の中身だけを差し替える（同じ job_id・LINE は1日1通 jmas #398 を守る）。表も LINE も触らない
 if os.environ.get("QUIET") == "true": print("差し替えだけ（LINE へは送りません）"); sys.exit(0)
 # 商品の写真の住所（販売ページの1枚目）。products/<key>/assets.json の asp_images の先頭。無ければ空（写真なしで並ぶ）
