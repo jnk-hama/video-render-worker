@@ -17,7 +17,7 @@ if os.environ.get("OUT"): open(os.environ["OUT"], "wb").write(b.getvalue())
 raw = re.sub(r"[^A-Za-z0-9:/._-]", "", os.environ.get("SUPABASE_URL") or ""); host = re.sub(r"^https?://", "", raw).split("/")[0]
 host = host if "." in host else host + ".supabase.co"; k = re.sub(r"[^A-Za-z0-9._-]", "", os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or "")
 if not k: sys.exit("鍵がありません")
-req = urllib.request.Request(f"https://{host}/storage/v1/object/videos/code/thumb-{key}.jpg", data=b.getvalue(), method="POST",
+req = urllib.request.Request(f"https://{host}/storage/v1/object/images/code/thumb-{key}.jpg", data=b.getvalue(), method="POST",
                              headers={"Authorization": "Bearer " + k, "apikey": k, "Content-Type": "image/jpeg", "x-upsert": "true"})
 try:
     with urllib.request.urlopen(req, timeout=60) as r: print("Storage へ上げました（HTTP %d・%d バイト）" % (r.status, len(b.getvalue())))
