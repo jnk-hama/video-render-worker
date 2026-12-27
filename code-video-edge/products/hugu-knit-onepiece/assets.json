@@ -1,0 +1,103 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。見せ方 look:serif：商品は販売ページの実物の写真だけ（奥行きは使わない）。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-2.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-7.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-34.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-11.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-9.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-38.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-14.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-15.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-16.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-18.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-19.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-26.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-25.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60520/d402-22.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ワンピースの、丈が、合わない人へ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "着丈が、ふたつ。レギュラーと、トール。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "身長、ひゃくごじゅうごセンチのスタッフは、レギュラー。ひゃくろくじゅうろくセンチは、トール。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "目の詰まった編み地で、ウエストから、広がる形。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "アイボリー、ブルー、ベージュ、ブラック、グリーン。袖と裾の、配色も。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.35。レビューには、丈を選べた、の声。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "あなたは、どっち派？コメントで、教えてね。",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "06b52da50a01_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+   "meta": {
+    "q": "acoustic guitar upbeat",
+    "slug": "06b52da50a01_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Jesse Keller",
+    "title": "Lucky Acoustic",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1540859",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Lucky Acoustic\" by Jesse Keller is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 202000,
+    "fetched_at": "2026-12-04T12:05:38Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}

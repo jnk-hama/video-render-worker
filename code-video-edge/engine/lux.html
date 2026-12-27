@@ -350,7 +350,7 @@ if (K.stars) { const st = K.stars, v = +((COPY[st.beat] || {}).rating), sc = TL.
     mk("path", { d: P5, fill: "none", stroke: "#E9C27A", "stroke-width": 0.9, "stroke-linejoin": "round" }, g);
     const cp = mk("clipPath", { id: `lc${i}` }, defs), cr = mk("rect", { x: 2, y: 0, width: 0, height: 24 }, cp); mk("path", { d: P5, fill: "#E9C27A", "clip-path": `url(#lc${i})` }, g); return cr; });
   U.push(() => { const t = T(), on = t >= a && t < z; svg.style.visibility = on ? "visible" : "hidden"; if (!on) return; svg.style.opacity = clamp((t - a) / 0.3).toFixed(3);
-    const fill = v * E.outQuart(clamp((t - a - 0.25) / 1.0)); stars.forEach((cr, i) => cr.setAttribute("width", (20 * clamp(fill - i) + (fill - i > 0 ? 2 : 0)).toFixed(3))); }); }
+    const fill = v * E.outQuart(clamp((t - a - 0.25) / 1.0)); stars.forEach((cr, i) => cr.setAttribute("width", (fill - i > 0 ? 0.4 + 19.2 * clamp(fill - i) : 0).toFixed(3))); }); }
 
 // ---------- 起動：写真を板にしてから READY ----------
 SK.boot([400, 500, 700]);

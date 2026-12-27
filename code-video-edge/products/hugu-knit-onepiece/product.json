@@ -1,0 +1,1183 @@
+{
+ "product_key": "hugu-knit-onepiece",
+ "template": "lux",
+ "name": "HUG.U ニットワンピース",
+ "item_no": "hhh-style:10028411",
+ "genre": "fashion",
+ "card": {
+  "who": "ワンピースの丈が合わない人",
+  "pain": "背が低い・高いで、ワンピースの丈がちょうどよくならない",
+  "fact": "F1",
+  "sentence": "ワンピースの丈が合わない人へ、2つの丈から選べるニットワンピース"
+ },
+ "target": {
+  "who": "丈が合わない",
+  "source": "レビュー「身長153cmでのワンピース探しは大変なもの。」（F6）と販売ページ「身長や好みに合わせて 選べる2丈。」（F1）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.2
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1",
+   "voice": "line0.mp3",
+   "say": "ワンピースの、丈が、合わない人へ。",
+   "y": 800,
+   "sub": "ワンピースの<br>丈が合わない<br>人へ<small>※写真は販売ページより。</small>"
+  },
+  {
+   "kind": "S2",
+   "source": "F1",
+   "voice": "line1.mp3",
+   "say": "着丈が、ふたつ。レギュラーと、トール。"
+  },
+  {
+   "kind": "S3",
+   "source": "F2",
+   "voice": "line2.mp3",
+   "say": "身長、155センチのスタッフは、レギュラー。166センチは、トール。",
+   "y": 1336,
+   "at": [
+    "ev",
+    "roku"
+   ],
+   "ink": true,
+   "sub": "<small>155cmと166cmのスタッフが、選んだ丈<br>※4cmのヒールブーツを着用。</small>"
+  },
+  {
+   "kind": "S4",
+   "source": "F3,F4",
+   "voice": "line3.mp3",
+   "say": "目の詰まった編み地で、ウエストから、広がる形。",
+   "y": 900,
+   "at": [
+    "ev",
+    "uesto"
+   ],
+   "ink": true,
+   "sub": "ウエストから<br>広がる形<small>※レギュラー丈の重さは約650g<br>（販売ページ）</small>"
+  },
+  {
+   "kind": "S5",
+   "source": "F5",
+   "voice": "line4.mp3",
+   "say": "アイボリー、ブルー、ベージュ、ブラック、グリーン。袖と裾の、配色も。"
+  },
+  {
+   "kind": "S6",
+   "source": "F6,F7",
+   "voice": "line5.mp3",
+   "say": "評価は、4.35。レビューには、丈を選べた、の声。",
+   "y": 830,
+   "to": [
+    "ev",
+    "rev"
+   ],
+   "sub": "<big>4.35</big>購入者の評価<small>レビュー864件・楽天市場 2026年12月27日時点<br>※評価・件数は販売ページの表示です。</small>",
+   "rating": "4.35",
+   "review": {
+    "name": "購入者さん",
+    "meta": "50代・女性・身長153cm",
+    "date": "2026/01/17",
+    "stars": 5,
+    "text": "こちらは丈を選べたので、レギュラー丈のオリーブグレー×ネイビーを注文しました。",
+    "src": "購入者のレビューより（楽天市場）",
+    "y": 800,
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "full": true
+   }
+  },
+  {
+   "kind": "S7",
+   "source": "F1,F8",
+   "voice": "line6.mp3",
+   "say": "あなたは、どっち派？コメントで、教えてね。",
+   "y": 212,
+   "ink": true,
+   "sub": "どっち派？<em>商品は @jmasselect から</em><small>HUG.U ニットワンピース（総丈113cm・130cm）<br>※価格・在庫・色はリンク先でご確認ください。</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#A8452F",
+  "accent_box": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00s53cn.sdgff850.g00s53cn.sdgfg8c2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhhh-style%2Fd402%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhhh-style%2Fi%2F10028411%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "hhh-style:10028411",
+ "post": {
+  "text": "ワンピースの丈が合わない人へ。\nHUG.Uのニットワンピースは、総丈113cmと130cmから選べます。\n155cmのスタッフはレギュラー丈、166cmのスタッフはトール丈を選んでいます。\n約650gのしっかりめの編み地です。軽やかに着たい人は、重さも見てください。\nあなたはレギュラー派？トール派？",
+  "tags": [
+   "ニットワンピース",
+   "ワンピースコーデ",
+   "冬コーデ"
+  ]
+ },
+ "kinetic": {
+  "native": true,
+  "look": "serif",
+  "suby": 860,
+  "grade": {
+   "bloom": 0.0,
+   "grain": 0.02,
+   "vig": 0.0,
+   "bandH": 0.15
+  },
+  "stars": {
+   "beat": "S6",
+   "at": [
+    "t0",
+    "S6"
+   ],
+   "y": 1230,
+   "size": 74,
+   "to": [
+    "ev",
+    "rev"
+   ]
+  },
+  "shots": [
+   {
+    "id": "c0",
+    "says": "ワンピースの",
+    "why": "掴み：無地の壁の前に、服を1つ大きく（濃い紺＝白い字が読める）",
+    "plate": {
+     "img": "a0.jpg",
+     "crop": [
+      92,
+      238,
+      480,
+      854
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "c1",
+    "says": "丈が、合わない人へ",
+    "why": "丈そのもの＝裾と足首に寄る",
+    "at": [
+     "ev",
+     "take"
+    ],
+    "plate": {
+     "img": "a1.jpg",
+     "crop": [
+      172,
+      0,
+      472,
+      840
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.12,
+      1.0
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "r0",
+    "says": "着丈が",
+    "why": "山場：同じ人・同じ場所。切り替わると裾だけが動く（次に試す1つ＝同じ位置でつなぐ）",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        0,
+        770,
+        325,
+        438
+       ],
+       "x": 540,
+       "y": 980,
+       "w": 860
+      }
+     ]
+    },
+    "tag": {
+     "s": "着丈が",
+     "y": 306,
+     "ink": true
+    }
+   },
+   {
+    "id": "r1",
+    "says": "ふたつ",
+    "at": [
+     "ev",
+     "futa"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        349,
+        770,
+        325,
+        438
+       ],
+       "x": 540,
+       "y": 980,
+       "w": 860
+      }
+     ]
+    },
+    "tag": {
+     "s": "2つ",
+     "y": 306,
+     "ink": true
+    }
+   },
+   {
+    "id": "r2",
+    "says": "レギュラーと",
+    "at": [
+     "ev",
+     "regu"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        0,
+        770,
+        325,
+        438
+       ],
+       "x": 540,
+       "y": 980,
+       "w": 860
+      }
+     ]
+    },
+    "tag": {
+     "s": "レギュラー丈 113cm",
+     "y": 306,
+     "ink": true
+    }
+   },
+   {
+    "id": "r3",
+    "says": "トール",
+    "at": [
+     "ev",
+     "tall"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        349,
+        770,
+        325,
+        438
+       ],
+       "x": 540,
+       "y": 980,
+       "w": 860
+      }
+     ]
+    },
+    "tag": {
+     "s": "トール丈 130cm",
+     "y": 306,
+     "ink": true
+    }
+   },
+   {
+    "id": "m0",
+    "says": "155センチのスタッフは、レギュラー",
+    "why": "証拠：背の低い人の姿へ（同じ大きさ・同じ位置）",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        4,
+        134,
+        325,
+        438
+       ],
+       "x": 540,
+       "y": 980,
+       "w": 860
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:40px;white-space:nowrap\">155cmのスタッフは レギュラー丈</span>",
+     "y": 306,
+     "ink": true
+    }
+   },
+   {
+    "id": "m1",
+    "says": "166センチは、トール",
+    "why": "2人が並んで、それぞれ選んだ丈",
+    "at": [
+     "ev",
+     "roku"
+    ],
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        47,
+        134,
+        230,
+        438
+       ],
+       "x": 282,
+       "y": 895,
+       "w": 460,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:58px;line-height:1.3;white-space:nowrap;text-shadow:none\">155cm<br><span style=\"font-size:40px\">レギュラー丈 113cm</span></span>",
+       "ny": -0.634,
+       "ink": true
+      },
+      {
+       "img": "a5.jpg",
+       "box": [
+        392,
+        770,
+        230,
+        438
+       ],
+       "x": 752,
+       "y": 895,
+       "w": 460,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:58px;line-height:1.3;white-space:nowrap;text-shadow:none\">166cm<br><span style=\"font-size:40px\">トール丈 130cm</span></span>",
+       "ny": -0.634,
+       "ink": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "f0",
+    "says": "目の詰まった編み地で",
+    "why": "うねのある編み地に寄る",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "plate": {
+     "img": "a2.jpg",
+     "crop": [
+      262,
+      60,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.1
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "目の詰まった<br>編み地",
+     "y": 860
+    }
+   },
+   {
+    "id": "f1",
+    "says": "ウエストから、広がる形",
+    "why": "ウエストから引いて、裾の広がりまで",
+    "at": [
+     "ev",
+     "uesto"
+    ],
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    },
+    "plate": {
+     "img": "a3.jpg",
+     "crop": [
+      0,
+      100,
+      510,
+      906
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.12,
+      1.0
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "k1",
+    "says": "アイボリー",
+    "why": "えりと裾の高さを揃え、色だけが替わる",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "plate": {
+     "img": "a8.jpg",
+     "crop": [
+      10,
+      0,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "Ivory",
+     "y": 1290,
+     "ink": true
+    }
+   },
+   {
+    "id": "k2",
+    "says": "ブルー",
+    "at": [
+     "ev",
+     "k2"
+    ],
+    "plate": {
+     "img": "a10.jpg",
+     "crop": [
+      82,
+      2,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "Blue",
+     "y": 1290,
+     "ink": true
+    }
+   },
+   {
+    "id": "k3",
+    "says": "ベージュ",
+    "at": [
+     "ev",
+     "k3"
+    ],
+    "plate": {
+     "img": "a7.jpg",
+     "crop": [
+      92,
+      0,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "Beige",
+     "y": 1290,
+     "ink": true
+    }
+   },
+   {
+    "id": "k4",
+    "says": "ブラック",
+    "at": [
+     "ev",
+     "k4"
+    ],
+    "plate": {
+     "img": "a6.jpg",
+     "crop": [
+      170,
+      10,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "Black",
+     "y": 1290
+    }
+   },
+   {
+    "id": "k5",
+    "says": "グリーン",
+    "at": [
+     "ev",
+     "k5"
+    ],
+    "plate": {
+     "img": "a9.jpg",
+     "crop": [
+      172,
+      0,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "Green",
+     "y": 1290
+    }
+   },
+   {
+    "id": "k6",
+    "says": "袖と裾の、配色も",
+    "at": [
+     "ev",
+     "k6"
+    ],
+    "plate": {
+     "img": "a12.jpg",
+     "crop": [
+      40,
+      34,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "Black × Green",
+     "y": 1290,
+     "x": 110
+    }
+   },
+   {
+    "id": "k7",
+    "says": "配色も",
+    "at": [
+     "ev",
+     "k7"
+    ],
+    "plate": {
+     "img": "a11.jpg",
+     "crop": [
+      308,
+      41,
+      392,
+      697
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "<span style=\"font-size:48px;white-space:nowrap\">Night Blue × Black</span>",
+     "y": 1290,
+     "x": -205
+    }
+   },
+   {
+    "id": "s0",
+    "says": "評価は",
+    "why": "評価の字と星が読める濃い色",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    },
+    "plate": {
+     "img": "a4.jpg",
+     "crop": [
+      178,
+      20,
+      461,
+      820
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.06,
+      1.0
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "v0",
+    "says": "レビュー",
+    "why": "レビューの人が買ったのと同じ色",
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    },
+    "plate": {
+     "img": "a13.jpg",
+     "crop": [
+      0,
+      20,
+      408,
+      725
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.08
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "e0",
+    "says": "どっち派？",
+    "why": "同じ人の2つの丈を並べて、選んでもらう",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      0,
+      -1
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        43,
+        770,
+        230,
+        438
+       ],
+       "x": 310,
+       "y": 1060,
+       "w": 400,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:58px;line-height:1.3;white-space:nowrap;text-shadow:none\">レギュラー<br><span style=\"font-size:40px\">113cm</span></span>",
+       "ny": -0.679,
+       "ink": true
+      },
+      {
+       "img": "a5.jpg",
+       "box": [
+        392,
+        770,
+        230,
+        438
+       ],
+       "x": 770,
+       "y": 1060,
+       "w": 400,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:58px;line-height:1.3;white-space:nowrap;text-shadow:none\">トール<br><span style=\"font-size:40px\">130cm</span></span>",
+       "ny": -0.679,
+       "ink": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.2
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    2.8
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    4.4
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    3.0
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    3.2
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    4.4
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    3.0
+   ]
+  ],
+  "climax": [
+   "S2",
+   "トオル"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": [],
+   "file": "06b52da50a01_0.m4a",
+   "from": 0,
+   "bed_db": 18
+  },
+  "events": [
+   {
+    "id": "take",
+    "at": [
+     "cue",
+     "S1",
+     "タケ"
+    ],
+    "what": "丈が",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "futa",
+    "at": [
+     "cue",
+     "S2",
+     "フタツ"
+    ],
+    "what": "2つ",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "regu",
+    "at": [
+     "cue",
+     "S2",
+     "レギュ"
+    ],
+    "what": "レギュラー",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "tall",
+    "at": [
+     "cue",
+     "S2",
+     "トオル"
+    ],
+    "what": "トール（山場・裾が下がる）",
+    "sfx": [
+     "impact",
+     0.5,
+     1.2
+    ]
+   },
+   {
+    "id": "roku",
+    "at": [
+     "cue",
+     "S3",
+     "ヒャクロク"
+    ],
+    "what": "166センチ",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "uesto",
+    "at": [
+     "cue",
+     "S4",
+     "ウエ"
+    ],
+    "what": "ウエストから",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "k2",
+    "at": [
+     "cue",
+     "S5",
+     "ブルウ"
+    ],
+    "what": "Blue",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k3",
+    "at": [
+     "cue",
+     "S5",
+     "ベエジュ"
+    ],
+    "what": "Beige",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k4",
+    "at": [
+     "cue",
+     "S5",
+     "ブラッ"
+    ],
+    "what": "Black",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k5",
+    "at": [
+     "cue",
+     "S5",
+     "グリイン"
+    ],
+    "what": "Green",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k6",
+    "at": [
+     "cue",
+     "S5",
+     "ソデ"
+    ],
+    "what": "Black × Green",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k7",
+    "at": [
+     "cue",
+     "S5",
+     "ハイショク"
+    ],
+    "what": "Night Blue × Black",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "rev",
+    "at": [
+     "cue",
+     "S6",
+     "レビュ"
+    ],
+    "what": "レビュー",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "w2",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.8
+    ]
+   },
+   {
+    "id": "w3",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w6",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     260,
+     4800,
+     0.7
+    ]
+   },
+   {
+    "id": "w7",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "what": "揃う",
+    "sfx": [
+     "shimmer",
+     1.0,
+     0.8
+    ]
+   }
+  ],
+  "sustain": []
+ },
+ "webgl": true
+}
