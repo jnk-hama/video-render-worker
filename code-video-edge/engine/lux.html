@@ -239,7 +239,7 @@ const affine = (s, t) => { const p = s.plate, pl = PL[s.id], cr = p.crop || [0, 
   const cx = cr[0] / pl.c.w, cy = cr[1] / pl.c.h, wx = cr[2] / pl.c.w, wy = cr[3] / pl.c.h;
   // q = c + w * ( o + K * R * (v - 0.5) )
   const A0 = wx * kx * m00, A1 = wx * kx * m01, B0 = wy * ky * m10, B1 = wy * ky * m11;
-  return { z, M0: [A0, A1, cx + wx * ox - 0.5 * (A0 + A1)], M1: [B0, B1, cy + wy * oy - 0.5 * (B0 + B1)], u, k, lo: [cx + 0.5 / pl.c.w, cy + 0.5 / pl.c.h], hi: [cx + wx - 0.5 / pl.c.w, cy + wy - 0.5 / pl.c.h] }; };
+  return { x, y, z, M0: [A0, A1, cx + wx * ox - 0.5 * (A0 + A1)], M1: [B0, B1, cy + wy * oy - 0.5 * (B0 + B1)], u, k, lo: [cx + 0.5 / pl.c.w, cy + 0.5 / pl.c.h], hi: [cx + wx - 0.5 / pl.c.w, cy + wy - 0.5 / pl.c.h] }; };
 
 const FA = fbo(W, H, true), FB = fbo(W, H, true), DA = fbo(W / 2, H / 2), DB = fbo(W / 2, H / 2), FC = fbo(W, H), Q1 = fbo(W / 4, H / 4), Q2 = fbo(W / 4, H / 4), Q3 = fbo(W / 4, H / 4), Q4 = fbo(W / 4, H / 4);
 const renderShot = (s, t, F, Dq) => { if (s.lay) layDraw(s, t); const pl = PL[s.id], af = affine(s, t), cam = s.cam || {}, fo = s.focus || {}, sw = s.sweep;
@@ -297,7 +297,7 @@ for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t ta
     U.push(() => { const t = T(); e.style.visibility = t >= s.a && t < s.z ? "visible" : "hidden"; }); }
   if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.a + i * (s.lay.stagger || 0.1) + 0.22;
     U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; e.style.opacity = clamp((t - a) / 0.15).toFixed(3);
-      const z = affine(s, t).z; e.style.transform = `translate(${((it.x - W / 2) * (z - 1)).toFixed(2)}px,${((it.y + h * (it.ny || 0.34) - H / 2) * (z - 1)).toFixed(2)}px)`; }); }); }   // 寄りと一緒に、番号も写真の上で動かす
+      const c = affine(s, t), z = c.z; e.style.transform = `translate(${((it.x - W / 2) * (z - 1) + c.x * z * H).toFixed(2)}px,${((it.y + h * (it.ny || 0.34) - H / 2) * (z - 1) + c.y * z * H).toFixed(2)}px)`; }); }); }   // 寄り・横・縦と一緒に、番号も写真の上で動かす
 
 // ---------- 細い線（カットの mark[{pts（元の写真の画素）, open, ink, at, dur}]）：写真の中の物を1本の線で囲む・指す（証拠の場面・#421）。寄り・回転と一緒に動く。言葉より先に描かない＝カットが見えてから引く ----------
 const toScreen = (s, t) => { const f = affine(s, t), c = PL[s.id].c, [a, b, e] = f.M0, [d, g, h] = f.M1, D = a * g - b * d; return ([x, y]) => { const X = x / c.w - e, Y = y / c.h - h; return [(g * X - b * Y) / D * W, (a * Y - d * X) / D * H]; }; };

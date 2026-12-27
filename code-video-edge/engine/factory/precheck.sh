@@ -19,6 +19,13 @@ export PAGE=stage/$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]
 python3 factory/card.py "$J" "$W/facts.json" > "$O/card.txt" 2>&1 || { cat "$O/card.txt"; ng "ルールカード"; }
 python3 factory/post.py "$J" "$O" > "$O/post.json" 2> "$O/post.err" || { cat "$O/post.err"; ng "投稿文"; }
 python3 factory/prechecks.py "$J" "$O/timing.json" "$W/facts.json" || ng "カット・語り・事実"
+# 止まって見える画面と要の色は、動く下書きでしか分からない（12/27：描画105分の後に落ちた・#427）。いまの設計書で合格した下書きが要る
+python3 - "$J" "$P/dr/draft_qc.json" <<'PY' || ng "下書き：factory/draft.sh を先に（$P/dr へ）"
+import hashlib, json, os, sys
+j, q = sys.argv[1:]; d = json.load(open(q)) if os.path.exists(q) else sys.exit("下書きの点検の結果が無い")
+if d["sha"] != hashlib.sha256(open(j, "rb").read()).hexdigest(): sys.exit("下書きの後に設計書が変わった")
+if not d["ok"]: sys.exit("下書きの点検が不合格：" + json.dumps({k: v for k, v in d.items() if isinstance(v, dict) and not v["ok"]}, ensure_ascii=False))
+PY
 [ $NG = 0 ] || { echo "precheck NG（画面の点検は、上を直してから）"; exit 1; }
 node factory/qcpage.mjs > "$O/page.json" 2> "$O/page.err" & node factory/qcsafe.mjs > "$O/safe.json" 2> "$O/safe.err" & QC_MISSING=1 node factory/qctext.mjs > "$O/miss.json" 2> "$O/miss.err" &
 for i in 0 1 2 3; do QC_PART=$i/4 node factory/qctext.mjs > "$O/con$i.json" 2> "$O/con$i.err" & done; wait

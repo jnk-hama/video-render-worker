@@ -2,7 +2,7 @@
 # 描かずに数秒で分かる点検。本番の点検（qc_edge.py）と描画前の precheck.sh が同じ関数を使う＝決まりを2か所に書かない。
 #   なぜ：12/23 に「絵と語りの組」の読点1つの違いのために、Actions の約105分をむだにした（DECISIONS #413）
 #   単独で：python3 factory/prechecks.py <product.json> <timing.json> <facts.json>   1つでも落ちたら exit 1
-import json, re, sys
+import hashlib, json, os, re, subprocess, sys
 
 
 def cuts(PJ, TL):
@@ -48,10 +48,55 @@ def facts(P, FA):
     return miss_id, miss_num
 
 
+def still(FF, V, end):
+    """静止0.5秒超え・黒いコマ・止まって見える時間。本番の mp4 でも 30fps の下書きでも同じ線で見る（#427）"""
+    ff = lambda vf: subprocess.run([FF, "-hide_banner", "-i", V, "-vf", vf, "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+    e = ff("blackdetect=d=0.05:pix_th=0.03,freezedetect=n=0.0005:d=0.5"); R = {}
+    R["静止0.5秒超え"] = {"ok": "freeze_start" not in e, "区間": re.findall(r"freeze_start: ([0-9.]+)", e)[:10]}
+    R["黒いコマ"] = {"ok": "black_start" not in e}
+    # 止まって見える時間（echris6/motion-video-kit の frozen-time・MIT）：上の freezedetect は「完全に同じ絵」しか拾わない。
+    #   10fps・幅320の明るさの差の平均が 0.35 未満の所を「止まって見える」とし、1か所 0.6秒を超えたら落とす（最後のボタンの 2秒は除く・キットの quality-bar）
+    yv = [float(x) for x in re.findall(r"YAVG=([0-9.]+(?:e[+-]?[0-9]+)?)", ff("fps=10,scale=320:-1,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG"))]
+    if not yv: sys.exit("止まり時間：明るさの差が1つも読めない（読まずに合格にしない）")
+    runs, cur = [], None
+    for i, y in enumerate(yv):
+        tt = (i + 1) / 10
+        if y < 0.35 and tt < end - 2.0: cur = cur or [tt, tt]; cur[1] = tt
+        elif cur: runs.append(cur); cur = None
+    if cur: runs.append(cur)
+    long_ = [[round(a, 1), round(b + 0.1, 1)] for a, b in runs if b + 0.1 - a > 0.6]
+    R["止まって見える時間"] = {"ok": not long_, "0.6秒を超えた所": long_, "合計秒": round(sum(b + 0.1 - a for a, b in runs), 1), "読んだ数": len(yv)}
+    return R
+
+
+def brand(PJ, png):
+    """地の色と要の色は設計書の brand（商品ごと）。要の色は1コマ目の決めた箱 [x0,y0,x1,y1] の中で数える"""
+    import numpy as np
+    from PIL import Image
+    im = np.array(Image.open(png).convert("RGB")).astype(int)
+    BR = PJ.get("brand") or sys.exit("設計書に brand（ground・accent・accent_box）が無い")
+    ground = im[60:120, 900:1040].reshape(-1, 3).mean(0); hexv = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)])
+    x0, y0, x1, y1 = BR["accent_box"]; reg = im[y0:y1, x0:x1].reshape(-1, 3); acc = (np.abs(reg - hexv(BR["accent"])).max(1) <= 8).sum() if len(reg) else 0
+    # 全画面の映像の型（board・#377）は「地の色」が無い：設計書の brand.ground が null の時は地の色を見ず、要の色だけ見る（画素数の下限は同じ）
+    ground_ok = BR["ground"] is None or bool(np.abs(ground - hexv(BR["ground"])).max() <= 3)
+    return {"描画されたブランド色": {"ok": bool(ground_ok and acc > 2000), "地（実測）": "#%02X%02X%02X" % tuple(int(round(v)) for v in ground), "地（設計）": BR["ground"], "要の色の画素数": int(acc)}}
+
+
+def draft(pj, outdir):
+    """下書き（draft.mp4）を見て draft_qc.json に残す。precheck.sh は、いまの設計書で合格した下書きが無ければ通さない（#427）"""
+    P = json.load(open(pj, encoding="utf-8")); FF = os.environ["FFMPEG"]; V = f"{outdir}/draft.mp4"
+    subprocess.run([FF, "-v", "error", "-y", "-i", V, "-frames:v", "1", f"{outdir}/draft0.png"], check=True)
+    R = {**still(FF, V, json.load(open(f"{outdir}/timing.json"))["end"]), **brand(P, f"{outdir}/draft0.png")}
+    json.dump({"sha": hashlib.sha256(open(pj, "rb").read()).hexdigest(), "ok": all(v["ok"] for v in R.values()), **R}, open(f"{outdir}/draft_qc.json", "w"), ensure_ascii=False)
+    return R
+
+
 if __name__ == "__main__":
-    P, TL, FA = (json.load(open(f, encoding="utf-8")) for f in sys.argv[1:4])
-    C, R = cuts(P, TL); mi, mn = facts(P, FA)
-    R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
-    if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
+    if sys.argv[1] == "draft": R = draft(*sys.argv[2:4])
+    else:
+        P, TL, FA = (json.load(open(f, encoding="utf-8")) for f in sys.argv[1:4])
+        C, R = cuts(P, TL); mi, mn = facts(P, FA)
+        R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
+        if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
     for k, v in R.items(): print("ok" if v["ok"] else "NG", k, "" if v["ok"] else json.dumps({a: b for a, b in v.items() if a != "ok"}, ensure_ascii=False))
     sys.exit(0 if all(v["ok"] for v in R.values()) else 1)

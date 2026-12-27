@@ -49,22 +49,7 @@ R["出るべき文字が見える"] = {"ok": not tx["missing"] and tx["prRatio"]
 sf = node("factory/qcsafe.mjs"); R["セーフ領域"] = {"ok": not sf["outside"], "はみ出し": sf["outside"][:10]}
 
 # 6) 凍結・静止（0.5秒を超える静止が無い）・黒いコマ・1コマだけ飛び出すコマ
-e = subprocess.run([FF, "-hide_banner", "-i", V, "-vf", "blackdetect=d=0.05:pix_th=0.03,freezedetect=n=0.0005:d=0.5", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
-R["静止0.5秒超え"] = {"ok": "freeze_start" not in e, "区間": re.findall(r"freeze_start: ([0-9.]+)", e)[:10]}
-R["黒いコマ"] = {"ok": "black_start" not in e}
-# 止まって見える時間（echris6/motion-video-kit の frozen-time・MIT）：上の freezedetect は「完全に同じ絵」しか拾わない。
-#   10fps・幅320の明るさの差の平均が 0.35 未満の所を「止まって見える」とし、1か所 0.6秒を超えたら落とす（最後のボタンの 2秒は除く・キットの quality-bar）
-e = subprocess.run([FF, "-hide_banner", "-i", V, "-vf", "fps=10,scale=320:-1,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
-yv = [float(x) for x in re.findall(r"YAVG=([0-9.]+)", e)]
-if not yv: sys.exit("止まり時間：明るさの差が1つも読めない（読まずに合格にしない）")
-runs, cur = [], None
-for i, y in enumerate(yv):
-    tt = (i + 1) / 10
-    if y < 0.35 and tt < TL["end"] - 2.0: cur = cur or [tt, tt]; cur[1] = tt
-    elif cur: runs.append(cur); cur = None
-if cur: runs.append(cur)
-long_ = [[round(a, 1), round(b + 0.1, 1)] for a, b in runs if b + 0.1 - a > 0.6]
-R["止まって見える時間"] = {"ok": not long_, "0.6秒を超えた所": long_, "合計秒": round(sum(b + 0.1 - a for a, b in runs), 1), "読んだ数": len(yv)}
+R.update(prechecks.still(FF, V, TL["end"]))   # 静止・黒いコマ・止まって見える時間。下書き（draft.sh）も同じ関数を使う（#427）
 raw = subprocess.run([FF, "-v", "error", "-i", V, "-vf", "scale=72:128,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
 fr = np.frombuffer(raw, np.uint8).reshape(-1, 128, 72).astype(np.float32)
 da, db, dc = (np.abs(fr[1:-1] - fr[:-2]).mean((1, 2)), np.abs(fr[2:] - fr[1:-1]).mean((1, 2)), np.abs(fr[2:] - fr[:-2]).mean((1, 2)))
@@ -97,15 +82,7 @@ Lq = TL["loudness"]; R["効果音は音楽より下（全体）"] = {"ok": Lq["s
 
 # 8) 色（描画されたブランド色）：1コマ目の地＝#F5F6F8・「8.6」の銅色の画素がある
 f0 = os.path.join(outdir, "frame0.png"); subprocess.run([FF, "-v", "error", "-y", "-i", V, "-frames:v", "1", f0], check=True)
-im = np.array(Image.open(f0).convert("RGB")).astype(int)
-# 地の色と要の色は設計書の brand（商品ごと）。要の色は1コマ目の大きな数字の箱 [x0,y0,x1,y1] の中で数える
-BR = json.load(open(pj)).get("brand") or sys.exit("設計書に brand（ground・accent・accent_box）が無い")
-ground = im[60:120, 900:1040].reshape(-1, 3).mean(0); hexv = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)])
-x0, y0, x1, y1 = BR["accent_box"]; reg = im[y0:y1, x0:x1].reshape(-1, 3); acc = np.abs(reg - hexv(BR["accent"])).max(1) <= 8
-# 全画面の映像の型（board・#377）は「地の色」が無い：設計書の brand.ground が null の時は地の色を見ず、要の色だけ見る（画素数の下限は同じ）
-ground_ok = BR["ground"] is None or bool(np.abs(ground - hexv(BR["ground"])).max() <= 3)
-R["描画されたブランド色"] = {"ok": bool(ground_ok and acc.sum() > 2000),
-                     "地（実測）": "#%02X%02X%02X" % tuple(int(round(v)) for v in ground), "地（設計）": BR["ground"], "要の色の画素数": int(acc.sum())}
+R.update(prechecks.brand(json.load(open(pj)), f0))
 
 # 9) 事実：画面の各文字の出典 id が facts.json にある／画面の数字がすべて facts.json の原文にある
 miss_id, miss_num = prechecks.facts(PJ, json.load(open(factsp)))
