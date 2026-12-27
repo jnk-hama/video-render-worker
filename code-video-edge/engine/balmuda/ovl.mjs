@@ -5,7 +5,7 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const TL = JSON.parse(fs.readFileSync(path.join(dir, process.env.TL || "timeline.json"), "utf8"));
 const [t0, t1, st, out] = [Number(process.argv[2]), Number(process.argv[3]), Number(process.argv[4]), process.argv[5]];
 fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--no-sandbox", "--allow-file-access-from-files"] });
+const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox", "--allow-file-access-from-files"] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.addInitScript((tl) => { window.TIMELINE = tl; }, TL);
 await p.goto("file://" + path.join(dir, process.env.PAGE || "stage/index.html")); await p.evaluate(() => window.READY); await p.waitForTimeout(250);

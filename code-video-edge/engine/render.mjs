@@ -9,8 +9,9 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const TL = JSON.parse(fs.readFileSync(path.resolve(dir, process.env.TL || "timeline.json"), "utf8"));
 const FF = process.env.FFMPEG;
 const [mode, ...args] = process.argv.slice(2);
-const browser = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: chromeArgs(["--no-sandbox", "--font-render-hinting=none", "--disable-lcd-text", "--allow-file-access-from-files"]) });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: chromeArgs(["--no-sandbox", "--font-render-hinting=none", "--disable-lcd-text", "--allow-file-access-from-files"]) });
+const [VW, VH] = (process.env.VIEW || "1080x1920").split("x").map(Number);   // 横長（1920x1080）の試作は VIEW で
+const page = await browser.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
 page.on("pageerror", (e) => console.error("PAGEERROR", e.message));
 page.on("console", (m) => { if (m.type() === "error") console.error("CONSOLE", m.text()); });
 await page.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [TL, process.env.PRODUCT ? JSON.parse(fs.readFileSync(process.env.PRODUCT, "utf8")) : null]);

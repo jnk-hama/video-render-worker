@@ -5,7 +5,7 @@ import { chromium } from "../node_modules/playwright-core/index.mjs";
 import { chromeArgs } from "../chrome.mjs";
 import fs from "node:fs"; import path from "node:path";
 const [page, tl, pj, out] = process.argv.slice(2);
-const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on("pageerror", (e) => { console.error("ERR", e.message); process.exitCode = 1; });
 await p.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [JSON.parse(fs.readFileSync(tl)), JSON.parse(fs.readFileSync(pj))]);

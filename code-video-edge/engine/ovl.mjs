@@ -6,7 +6,7 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const TL = JSON.parse(fs.readFileSync(path.resolve(dir, process.env.TL || "timeline.json"), "utf8"));
 const [t0, t1, st, out] = [Number(process.argv[2]), Number(process.argv[3]), Number(process.argv[4]), process.argv[5]];
 fs.mkdirSync(out, { recursive: true });
-const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.setDefaultTimeout(180000);   // 3D の型（CPU の WebGL・#356）は撮らずにめくった分の画面の合成が溜まり、次の撮影が 30秒を超えた
 await p.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [TL, process.env.PRODUCT ? JSON.parse(fs.readFileSync(process.env.PRODUCT, "utf8")) : null]);

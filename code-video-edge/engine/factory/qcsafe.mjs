@@ -6,7 +6,7 @@ import fs from "node:fs"; import path from "node:path";
 const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const TL = JSON.parse(fs.readFileSync(path.resolve(root, process.env.TL), "utf8"));
 const PR = JSON.parse(fs.readFileSync(process.env.PRODUCT, "utf8"));
-const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 await p.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [TL, PR]);
 await p.goto("file://" + path.join(root, process.env.PAGE)); await p.evaluate(() => window.READY);

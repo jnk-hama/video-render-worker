@@ -30,7 +30,7 @@ const out = { mojibake: [], tofu: [], missing: [], prRatio: 0 };
 const allStr = []; const all = (v) => { if (typeof v === "string") allStr.push(v); else if (v && typeof v === "object") Object.values(v).forEach(all); }; all(PR);
 allStr.forEach((s) => { if (MOJI.test(s)) out.mojibake.push(s.slice(0, 40)); });
 
-const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: chromeArgs(["--no-sandbox", "--allow-file-access-from-files"]) });
 const open = async () => { const q = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   q.setDefaultTimeout(180000);   // 3D の型（CPU の WebGL・#356）は撮らずにめくった分の画面の合成が溜まり、次の撮影が 30秒を超えた
   await q.addInitScript((a) => { window.TIMELINE = a[0]; window.PRODUCT = a[1]; }, [TL, PR]);
