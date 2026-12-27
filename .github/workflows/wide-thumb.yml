@@ -1,0 +1,26 @@
+name: wide-thumb
+# YouTube の横長動画のサムネイルを Storage へ置く（jmas 決定#429）。0円。★公開リポジトリ：商品写真はコミットしない
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 'code-video-edge/thumbs/<key>.json と .png'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  thumb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - name: 作って上げる
+        env:
+          KEY: ${{ inputs.key }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --disable-pip-version-check -c constraints.txt pillow
+          python3 code-video-edge/thumb.py "$KEY"
