@@ -24,7 +24,7 @@
    "source": "F3",
    "voice": "line0.mp3",
    "say": "贈り物に、迷ったら。",
-   "y": 606,
+   "y": 520,
    "to": [
     "ev",
     "mayo"

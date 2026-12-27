@@ -358,11 +358,12 @@ window.READY = window.READY.then(async () => { await prepare(); READYGL = true; 
   for (const w of [500, 700]) await document.fonts.load(`${w} 40px "Noto Sans JP"`, $("ui").textContent + "0123456789.");
   if (SERIF) for (const w of [400, 500]) await document.fonts.load(`${w} 60px "Noto Serif JP"`, $("ui").textContent + "0123456789.");
   // つかみ（1行目）だけ大きく：伸びた商品動画は 0〜3秒に大きな字がある（vidIQ 12/18・5本中5本）。一番長い行が幅いっぱいになる大きさ・上限 118px（2026-12-23・#411）
-  if (!SERIF) { const e = SUBS.find((q) => q.a < 0).els[0], g = document.createRange(), rows = {};   // 1行が「<b>もこもこ</b>のソファで」のように分かれていても、同じ高さの物をまとめて1行の幅にする
-    [...e.childNodes].filter((n) => n.nodeName !== "SMALL").forEach((n) => { g.selectNodeContents(n); [...g.getClientRects()].forEach((q) => { if (q.width < 1) return;
+  { const e = SUBS.find((q) => q.a < 0).els[0], [base, span, cap] = SERIF ? [74, 730, 104] : [62, 820, 118], g = document.createRange(), rows = {};   // 1行が「<b>もこもこ</b>のソファで」のように分かれていても、同じ高さの物をまとめて1行の幅にする
+    [...e.childNodes].filter((n) => !/^(SMALL|BIG)$/.test(n.nodeName)).forEach((n) => { g.selectNodeContents(n); [...g.getClientRects()].forEach((q) => { if (q.width < 1) return;
       const r = rows[Math.round(q.bottom / 20)] = rows[Math.round(q.bottom / 20)] || [1e9, -1e9]; r[0] = Math.min(r[0], q.left); r[1] = Math.max(r[1], q.right); }); });
     const w = Math.max(1, ...Object.values(rows).map((r) => r[1] - r[0]));
-    e.style.fontSize = `${Math.min(118, Math.floor(62 * 820 / w))}px`; e.style.lineHeight = "1.2"; e.querySelectorAll("b").forEach((x) => { x.style.color = "#FFEBC2"; }); }   // 大きい字の金は少し明るく（白い毛布・ボアの上で 4.5:1）
+    e.style.fontSize = `${Math.min(cap, Math.floor(base * span / w))}px`; e.style.lineHeight = SERIF ? "1.28" : "1.2"; if (SERIF) { e.style.left = "140px"; e.style.width = "800px"; e.style.fontWeight = 500; }   // この1コマ目が TikTok の表紙になる（プロフィールでは幅 125px ほど）＝明朝の題名も大きく（#433）
+    e.querySelectorAll("b").forEach((x) => { if (!SERIF) x.style.color = "#FFEBC2"; }); }   // 大きい字の金は少し明るく（白い毛布・ボアの上で 4.5:1）
   SUBS.sort((p, q) => p.a - q.a); SUBS.forEach((q) => { q.box = boxOf(q.els); if (q.card) q.box = [q.box[0], q.box[1], q.box[2] - 60, q.box[3] - 60]; });   // 札は中だけ（外へは出さない）
   window.seek(0); return true; });
 { const seek0 = window.seek; window.seek = async (t) => { if (READYGL) await seqLoad(t); seek0(t); gl.finish(); }; }   // 映像のコマを読み終えてから描く（render.mjs は seek の Promise を待つ）
