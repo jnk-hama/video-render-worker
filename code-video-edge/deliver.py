@@ -30,6 +30,7 @@ except (OSError, KeyError, IndexError, ValueError): image_url = ""
 q = {k: v for k, v in qc.items() if isinstance(v, dict)}
 notes = [f"コード動画（{P['template']}の型）",   # 前は「商品そのものの 3D」と固定で書いていた＝実物の写真の型（real・film）でも 3D と伝えていた
          "点検 %d項目すべて合格（長さ %.1f秒・音量 %.1f LUFS・声と背景の差 %.1f dB）" % (len(q), q["長さ・大きさ・fps"]["秒"], q["ラウドネス"]["LUFS"], q["声と背景の差"]["dB"])]
+if job.startswith("marie-code-yt-"): notes.insert(0, "YouTube だけに出す動画です。ボタンの名前は［TikTokに投稿］ですが、押すと YouTube に出ます（TikTok には出ません）")   # jmas #439：投稿係もこの印で見分ける
 body = {"action": "notify_review", "clip_ids": [], "notes": notes, "post_texts": {k: post[k] for k in ("tiktok", "x") if post.get(k)},
         "title": P.get("name", P["product_key"])[:60], "job_id": job,
         "affiliate_url": P.get("affiliate_url", ""), "image_url": image_url,   # TikTok の列（jmas #374）とリンク先のページに使う。形は video-scene が確かめる
