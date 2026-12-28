@@ -1,0 +1,105 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。商品は販売ページの実物の写真だけ。冒頭などの手の実写は Pexels（無料・商用可）で、商品は写っていない。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_1.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_10s.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_11.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_13.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_14.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_15.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_2.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_5s.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_6.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_7.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_8.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kitchin/pan/kaico_kettle_9.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "やかんの中が、洗いにくい人へ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "このケトルは、底と同じくらい、口が広い。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "水を入れるのも、洗うのも、ラク。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "注ぎ口は、湯切れがいい。取っ手と、つまみは、天然木。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ガス火にも、アイエイチにも。お茶の時間の、食卓にも、なじむ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.58。レビューには、中がくびれていないので、とても洗いやすいです、の声。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "あなたは、やかん派？電気ケトル派？コメントで、教えてね。",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "ef3db2e43ba4_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1348201&format=mp32",
+   "meta": {
+    "q": "soft jazz piano",
+    "slug": "ef3db2e43ba4_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Hardcore Scm",
+    "title": "Orange Tips [Jazz]",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1348201",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1348201&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Orange Tips [Jazz]\" by Hardcore Scm is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 226000,
+    "fetched_at": "2026-12-17T02:59:30Z"
+   }
+  }
+ ],
+ "videos": [
+  "https://videos.pexels.com/video-files/9474970/9474970-hd_1080_1920_24fps.mp4",
+  "https://videos.pexels.com/video-files/8296127/8296127-hd_1080_1920_30fps.mp4"
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
