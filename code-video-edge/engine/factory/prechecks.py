@@ -91,12 +91,29 @@ def draft(pj, outdir):
     return R
 
 
+def rims(P, imgdir):
+    """並べる場面（lay）の写真の端に、元の画像の白いふちが残っていないか。隣の写真と高さがずれて見える（12/28 裏起毛スカートの1コマ目・約6px）"""
+    import numpy as np
+    from PIL import Image
+    n, bad = 0, []
+    for s in (P.get("kinetic") or {}).get("shots", []):
+        for it in (s.get("lay") or {}).get("items", []):
+            n += 1; im = np.asarray(Image.open(f"{imgdir}/{it['img']}").convert("RGB")).astype(int); x, y, w, h = it.get("box") or [0, 0, im.shape[1], im.shape[0]]
+            a = im[y:y + h, x:x + w]; b = a.transpose(1, 0, 2)
+            for side, c in (("上", a), ("下", a[::-1]), ("左", b), ("右", b[::-1])):
+                for p in range(1, max(3, len(c) // 20) + 1):   # 端から5%まで：外側がほぼ白で、幅の95%以上がいっせいに変わる線＝ふち（商品の底は 0.81〜0.88 だった）
+                    if c[:p].min(2).mean() > 235 and max((np.abs(c[q] - c[p - 1]).max(1) > 5).mean() for q in (p, p + 1)) > 0.95:
+                        bad.append(f"{s['id']} {it['img']} の{side}に {p}px（box をその分だけ内側へ）"); break
+    return {"ok": not bad, "ふち": bad, "見た写真": n}
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "draft": R = draft(*sys.argv[2:4])
     else:
         P, TL, FA = (json.load(open(f, encoding="utf-8")) for f in sys.argv[1:4])
         C, R = cuts(P, TL); mi, mn = facts(P, FA)
         R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
+        R["並べる写真の白いふち"] = rims(P, os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "../img"))
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
     for k, v in R.items(): print("ok" if v["ok"] else "NG", k, "" if v["ok"] else json.dumps({a: b for a, b in v.items() if a != "ok"}, ensure_ascii=False))
     sys.exit(0 if all(v["ok"] for v in R.values()) else 1)
