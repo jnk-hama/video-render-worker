@@ -1,0 +1,106 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。見せ方 look:serif：商品は販売ページの実物の写真だけ（奥行きは使わない）。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-27.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-16.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-12.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-4.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-7.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-5.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-26.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-13.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-33.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-34.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-31.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-3.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-28.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-11.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-32.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-14.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/60903/y787-30.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "冬も、スカートが、履きたい人へ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "外は、さらっとしたシフォン。中は、裏起毛。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "肌に触れる部分は、柔らかな起毛。薄手で、ごわごわしない。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "動くと、軽やかに揺れる、プリーツ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ガラは、花が、むっつ。チェックが、ふたつ。ウエストは、総ゴム。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.42。レビューには、見た目軽やかなのに暖かいです、の声。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "あなたは、ハナガラ派？チェック派？コメントで、教えてね。",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "1f78770eb618_1.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+   "meta": {
+    "q": "happy ukulele",
+    "slug": "1f78770eb618_1",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Léo Lago",
+    "title": "Le Surfuku",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1215453",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1215453&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Le Surfuku\" by Léo Lago is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 185000,
+    "fetched_at": "2026-12-13T15:45:53Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}

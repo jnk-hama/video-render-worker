@@ -295,8 +295,8 @@ const boxAt = (t) => { const i = SUBS.findIndex((q) => t >= q.a && t < q.z); if 
 // ---------- 番号と名前（カットの tag{n, s, ink, y}）：カットの間だけ、動かさずに出す（0.3〜0.4秒で替わる・動かすと読めない）／並べる場面の番号（lay.items[].n） ----------
 for (const s of SH) { if (s.tag) { const x = s.tag, e = el("div", { class: `t tag${x.ink ? " ink" : ""}`, style: `top:${x.y || 860}px${x.x ? `;margin-left:${x.x}px` : ""}` }, `${x.n ? `<i${x.fs ? ` style="font-size:${x.fs}px"` : ""}>${x.n}</i>` : ""}${x.s || ""}`, $("ui"));
     U.push(() => { const t = T(); e.style.visibility = t >= s.a && t < s.z ? "visible" : "hidden"; }); }
-  if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.a + i * (s.lay.stagger || 0.1) + 0.22;
-    U.push(() => { const t = T(), on = t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; e.style.opacity = clamp((t - a) / 0.15).toFixed(3);
+  if (s.lay) s.lay.items.forEach((it, i) => { if (!it.n) return; const h = it.w * it.box[3] / it.box[2], e = el("div", { class: `t num${it.ink ? " ink" : ""}`, style: `left:${it.x}px;top:${Math.round(it.y + h * (it.ny || 0.34) - 33)}px` }, String(it.n), $("ui")), a = s.lay.still && s.a <= 0 ? -1 : s.a + i * (s.lay.stagger || 0.1) + 0.22;   // 1コマ目＝表紙には、写真の札も最初から出す（#433）
+    U.push(() => { const t = T(), on = !!s.plate && t >= a && t < s.z; e.style.visibility = on ? "visible" : "hidden"; if (!on) return; e.style.opacity = clamp((t - a) / 0.15).toFixed(3);
       const c = affine(s, t), z = c.z; e.style.transform = `translate(${((it.x - W / 2) * (z - 1) + c.x * z * H).toFixed(2)}px,${((it.y + h * (it.ny || 0.34) - H / 2) * (z - 1) + c.y * z * H).toFixed(2)}px)`; }); }); }   // 寄り・横・縦と一緒に、番号も写真の上で動かす
 
 // ---------- 細い線（カットの mark[{pts（元の写真の画素）, open, ink, at, dur}]）：写真の中の物を1本の線で囲む・指す（証拠の場面・#421）。寄り・回転と一緒に動く。言葉より先に描かない＝カットが見えてから引く ----------

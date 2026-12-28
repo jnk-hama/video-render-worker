@@ -1,0 +1,978 @@
+{
+ "product_key": "hugu-fleece-chiffon",
+ "template": "lux",
+ "name": "HUG.U 裏起毛シフォンスカート",
+ "item_no": "hhh-style:10027641",
+ "genre": "fashion",
+ "card": {
+  "who": "冬もスカートを履きたい人",
+  "pain": "スカートは履きたいが、冬は寒そう",
+  "fact": "F1",
+  "sentence": "冬もスカートを履きたい人へ、外はシフォンで中は裏起毛のスカート"
+ },
+ "target": {
+  "who": "冬もスカートを履きたい",
+  "source": "販売ページの画像「1年中スカートを穿きたいけど冷えが気になる…」（F9）とレビュー「見た目軽やかなのに暖かいです。」（F6）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.2
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1,F9",
+   "voice": "line0.mp3",
+   "say": "冬も、スカートが、履きたい人へ。",
+   "y": 300,
+   "ink": true,
+   "sub": "冬もスカートを<br>履きたい人へ"
+  },
+  {
+   "kind": "S2",
+   "source": "F1",
+   "voice": "line1.mp3",
+   "say": "外は、さらっとしたシフォン。中は、裏起毛。",
+   "y": 840,
+   "at": [
+    "ev",
+    "naka"
+   ],
+   "sub": "中は、<big>裏起毛</big>"
+  },
+  {
+   "kind": "S3",
+   "source": "F2",
+   "voice": "line2.mp3",
+   "say": "肌に触れる部分は、柔らかな起毛。薄手で、ごわごわしない。",
+   "y": 840,
+   "to": [
+    "ev",
+    "usu"
+   ],
+   "sub": "肌に触れる部分は<br>柔らかな起毛<small>※写真は販売ページより。</small>"
+  },
+  {
+   "kind": "S4",
+   "source": "F3",
+   "voice": "line3.mp3",
+   "say": "動くと、軽やかに揺れる、プリーツ。",
+   "y": 330,
+   "x": -48,
+   "to": [
+    "ev",
+    "puri"
+   ],
+   "sub": "動くと<br>軽やかに揺れる"
+  },
+  {
+   "kind": "S5",
+   "source": "F4,F5",
+   "voice": "line4.mp3",
+   "say": "ガラは、花が、むっつ。チェックが、ふたつ。ウエストは、総ゴム。",
+   "y": 400,
+   "ink": true,
+   "at": [
+    "ev",
+    "west"
+   ],
+   "sub": "ウエストは総ゴム<small>※総丈97cm・ウエスト66〜96cm</small>"
+  },
+  {
+   "kind": "S6",
+   "source": "F6,F7",
+   "voice": "line5.mp3",
+   "say": "評価は、4.42。レビューには、見た目軽やかなのに暖かいです、の声。",
+   "y": 780,
+   "to": [
+    "ev",
+    "rev"
+   ],
+   "sub": "<big>4.42</big>購入者の評価<em>レビュー368件</em><small>楽天市場 2026年12月28日時点<br>※評価・件数は販売ページの表示です。</small>",
+   "rating": "4.42",
+   "review": {
+    "name": "購入者さん",
+    "meta": "50代・女性・チェックブロンズ",
+    "date": "2026/12/12",
+    "stars": 5,
+    "text": "見た目軽やかなのに暖かいです。",
+    "src": "購入者のレビューより（楽天市場）",
+    "y": 860,
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "full": true
+   }
+  },
+  {
+   "kind": "S7",
+   "source": "F4,F8",
+   "voice": "line6.mp3",
+   "say": "あなたは、ハナガラ派？チェック派？コメントで、教えてね。",
+   "y": 212,
+   "ink": true,
+   "sub": "どっち派？<em>商品は @jmasselect から</em><small>HUG.U 裏起毛シフォンスカート（総丈97cm）<br>※価格・在庫・柄はリンク先でご確認ください。</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#7A3E48",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00s53cn.sdgff850.g00s53cn.sdgfg8c2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhhh-style%2Fy787%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhhh-style%2Fi%2F10027641%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "hhh-style:10027641",
+ "post": {
+  "text": "冬もスカートを履きたい人へ。\nHUG.Uのスカートは、外はさらっとしたシフォン、中は裏起毛。薄手なので、ごわごわしません。\n「見た目軽やかなのに暖かいです」という購入者の声も。\n総丈97cmのワンサイズ。小柄な人には長めなので、丈を確かめてください。\nあなたは花柄派？チェック派？",
+  "tags": [
+   "裏起毛スカート",
+   "シフォンスカート",
+   "冬コーデ"
+  ]
+ },
+ "kinetic": {
+  "native": true,
+  "look": "serif",
+  "suby": 860,
+  "grade": {
+   "bloom": 0.0,
+   "grain": 0.02,
+   "vig": 0.0,
+   "bandH": 0.15
+  },
+  "stars": {
+   "beat": "S6",
+   "at": [
+    "t0",
+    "S6"
+   ],
+   "y": 1250,
+   "size": 74,
+   "to": [
+    "ev",
+    "rev"
+   ]
+  },
+  "shots": [
+   {
+    "id": "c0",
+    "says": "冬も、スカートが",
+    "why": "答えの絵を1コマ目から：同じスカートの外側と、裏返した内側（next.md の「次」）",
+    "at": [
+     "t0",
+     "S1"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a0.jpg",
+       "box": [
+        4,
+        54,
+        206,
+        424
+       ],
+       "x": 296,
+       "y": 1138,
+       "w": 436,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:46px;line-height:1.3;white-space:nowrap;text-shadow:none\">外側はシフォン</span>",
+       "ny": -0.55,
+       "ink": true
+      },
+      {
+       "img": "a1.jpg",
+       "box": [
+        36,
+        322,
+        216,
+        444
+       ],
+       "x": 748,
+       "y": 1138,
+       "w": 436,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:46px;line-height:1.3;white-space:nowrap;text-shadow:none\">内側は裏起毛</span>",
+       "ny": -0.55,
+       "ink": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "c1",
+    "says": "履きたい人へ",
+    "why": "履いた姿：字はクリーム色のニットの上（墨色）",
+    "at": [
+     "ev",
+     "suka"
+    ],
+    "plate": {
+     "img": "a4.jpg",
+     "crop": [
+      78,
+      0,
+      562,
+      1000
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "x0",
+    "says": "外は、さらっとしたシフォン",
+    "why": "生地だけに寄る",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        18,
+        97,
+        244,
+        434
+       ],
+       "x": 540,
+       "y": 960,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "x9",
+    "says": "中は、裏起毛",
+    "why": "山場：腰から中をのぞく。この後の寄りが、どこの布か分かるように",
+    "at": [
+     "ev",
+     "naka"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.04
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a10.jpg",
+       "box": [
+        20,
+        508,
+        146,
+        260
+       ],
+       "x": 540,
+       "y": 960,
+       "w": 1080
+      }
+     ]
+    }
+   },
+   {
+    "id": "m0",
+    "says": "肌に触れる部分は、柔らかな起毛",
+    "why": "起毛の寄りを画面いっぱいに",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        384,
+        570,
+        241,
+        428
+       ],
+       "x": 540,
+       "y": 960,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "m1",
+    "says": "薄手で",
+    "why": "めくって見えた内側（ページの写真）",
+    "at": [
+     "ev",
+     "usu"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a1.jpg",
+       "box": [
+        318,
+        541,
+        300,
+        229
+       ],
+       "x": 540,
+       "y": 1100,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:74px;white-space:nowrap\">薄手で<br>ごわごわしない</span>",
+     "y": 410,
+     "ink": true
+    }
+   },
+   {
+    "id": "w0",
+    "says": "動くと、軽やかに",
+    "why": "歩いている所。字は濃いグレーのニットの上",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "plate": {
+     "img": "a11.jpg",
+     "crop": [
+      172,
+      0,
+      344,
+      612
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "w1",
+    "says": "プリーツ",
+    "why": "裾が開いた所",
+    "at": [
+     "ev",
+     "puri"
+    ],
+    "plate": {
+     "img": "a5.jpg",
+     "crop": [
+      104,
+      0,
+      433,
+      770
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "p1",
+    "says": "ガラは、花が、むっつ",
+    "why": "6つが並ぶページの一覧",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.02
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a8.jpg",
+       "box": [
+        22,
+        66,
+        618,
+        930
+       ],
+       "skip": [
+        [
+         0,
+         60,
+         37,
+         620
+        ]
+       ],
+       "x": 540,
+       "y": 1010,
+       "w": 1040
+      }
+     ]
+    }
+   },
+   {
+    "id": "p2",
+    "says": "チェックが、ふたつ",
+    "why": "2つが並ぶページの一覧",
+    "at": [
+     "ev",
+     "chek"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a9.jpg",
+       "box": [
+        40,
+        120,
+        590,
+        500
+       ],
+       "x": 540,
+       "y": 1010,
+       "w": 1000
+      }
+     ]
+    }
+   },
+   {
+    "id": "p3",
+    "says": "ウエストは、総ゴム",
+    "why": "手で引いて伸びる腰",
+    "at": [
+     "ev",
+     "west"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a10.jpg",
+       "box": [
+        326,
+        128,
+        280,
+        224
+       ],
+       "x": 540,
+       "y": 1100,
+       "w": 1080
+      }
+     ]
+    }
+   },
+   {
+    "id": "s0",
+    "says": "評価は",
+    "why": "星が読める濃い色",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "plate": {
+     "img": "a15.jpg",
+     "crop": [
+      110,
+      300,
+      330,
+      587
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.05,
+      1.0
+     ],
+     "over": 1.0
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "v0",
+    "says": "レビュー",
+    "why": "レビューの人が買ったのと同じ柄（チェックブロンズ）",
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "plate": {
+     "img": "a12.jpg",
+     "crop": [
+      118,
+      0,
+      433,
+      770
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.08
+     ],
+     "over": 1.0
+    },
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    }
+   },
+   {
+    "id": "e0",
+    "says": "ハナガラ派？チェック派？",
+    "why": "2つを並べて、選んでもらう",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        176,
+        330,
+        310,
+        655
+       ],
+       "x": 312,
+       "y": 1110,
+       "w": 420,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:58px;line-height:1.3;white-space:nowrap;text-shadow:none\">花柄</span>",
+       "ny": -0.575,
+       "ink": true
+      },
+      {
+       "img": "a15.jpg",
+       "box": [
+        100,
+        290,
+        310,
+        655
+       ],
+       "x": 768,
+       "y": 1110,
+       "w": 420,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:58px;line-height:1.3;white-space:nowrap;text-shadow:none\">チェック</span>",
+       "ny": -0.575,
+       "ink": true
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      0,
+      -1
+     ]
+    }
+   }
+  ]
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.2
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    3.0
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    4.2
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    2.6
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    4.0
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    4.4
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    3.0
+   ]
+  ],
+  "climax": [
+   "S2",
+   "ウラ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": [],
+   "file": "1f78770eb618_1.m4a",
+   "from": 0,
+   "bed_db": 18
+  },
+  "events": [
+   {
+    "id": "suka",
+    "at": [
+     "cue",
+     "S1",
+     "ハキ"
+    ],
+    "what": "履きたい",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "naka",
+    "at": [
+     "cue",
+     "S2",
+     "ナカ"
+    ],
+    "what": "中は",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "ura",
+    "at": [
+     "cue",
+     "S2",
+     "ウラ"
+    ],
+    "what": "裏起毛（山場）",
+    "sfx": [
+     "impact",
+     0.5,
+     1.2
+    ]
+   },
+   {
+    "id": "usu",
+    "at": [
+     "cue",
+     "S3",
+     "ウス"
+    ],
+    "what": "薄手で",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "karo",
+    "at": [
+     "cue",
+     "S4",
+     "カロ"
+    ],
+    "what": "軽やかに",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "puri",
+    "at": [
+     "cue",
+     "S4",
+     "プリ"
+    ],
+    "what": "プリーツ",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "hana",
+    "at": [
+     "cue",
+     "S5",
+     "ハナ"
+    ],
+    "what": "花が6つ",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "chek",
+    "at": [
+     "cue",
+     "S5",
+     "チェ"
+    ],
+    "what": "チェックが2つ",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "west",
+    "at": [
+     "cue",
+     "S5",
+     "ウエ"
+    ],
+    "what": "ウエスト",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "rev",
+    "at": [
+     "cue",
+     "S6",
+     "レビュ"
+    ],
+    "what": "レビュー",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "w2",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.8
+    ]
+   },
+   {
+    "id": "w3",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w4",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w6",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w7",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "what": "揃う",
+    "sfx": [
+     "shimmer",
+     1.0,
+     0.8
+    ]
+   }
+  ],
+  "sustain": []
+ },
+ "webgl": true
+}
