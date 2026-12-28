@@ -1,0 +1,1236 @@
+{
+ "product_key": "sesame-boa-sofa-serif",
+ "template": "lux",
+ "name": "KUFUL SOFA 2P",
+ "item_no": "sesame-kagu:10001421",
+ "genre": "furniture",
+ "card": {
+  "who": "冬の夜を家のソファで過ごす人",
+  "pain": "ソファがひんやりして、くつろげない",
+  "fact": "F1",
+  "sentence": "冬の夜にひんやりするソファを、温かみのあるシープボア調の生地で包む"
+ },
+ "target": {
+  "who": "もこもこのソファで",
+  "source": "生地「温かみのあるシープボア調生地」（F1）・季節（冬）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.2
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1",
+   "y": 250,
+   "ink": true,
+   "sub": "冬の夜<br>もこもこの<br>ソファで<small>※写真は販売ページより。</small>",
+   "voice": "line0.mp3",
+   "say": "冬の夜、もこもこのソファで、くつろぎたい人へ。"
+  },
+  {
+   "kind": "S2",
+   "source": "F1",
+   "y": 1200,
+   "ink": true,
+   "sub": "温かみのある<br>シープボア調の生地",
+   "voice": "line1.mp3",
+   "say": "温かみのある、シープボア調の生地。"
+  },
+  {
+   "kind": "S3",
+   "source": "F2",
+   "y": 1200,
+   "to": [
+    "ev",
+    "hai"
+   ],
+   "sub": "頭まで<br>預けられる",
+   "voice": "line2.mp3",
+   "say": "頭まで預けられる、ハイバック。"
+  },
+  {
+   "kind": "S4",
+   "source": "F3",
+   "voice": "line3.mp3",
+   "say": "座っても、寝ころんでも、本を読んでも。"
+  },
+  {
+   "kind": "S5",
+   "source": "F4",
+   "y": 250,
+   "ink": true,
+   "at": [
+    "ev",
+    "soji"
+   ],
+   "sub": "一人で動かせる<small>中材はオールウレタン</small>",
+   "voice": "line4.mp3",
+   "say": "軽いから、掃除の時も、一人で動かせる。"
+  },
+  {
+   "kind": "S6",
+   "source": "F9",
+   "voice": "line5.mp3",
+   "say": "オフホワイト、グレージュ、ライトグレー、ラテブラウン、ブルーグレー。"
+  },
+  {
+   "kind": "S7",
+   "source": "F5,F6",
+   "y": 280,
+   "to": [
+    "ev",
+    "rev"
+   ],
+   "sub": "<big>4.61</big>購入者の評価<em>レビュー346件</em><small>楽天市場 2026年12月17日時点<br>※評価・件数は販売ページの表示です。</small>",
+   "rating": "4.61",
+   "review": {
+    "name": "購入者さん",
+    "meta": "40代・女性",
+    "date": "2025/12/29",
+    "stars": 4,
+    "text": "ふわふわで気持ちがいい！",
+    "src": "購入者のレビューより（楽天市場）",
+    "y": 900,
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "full": true
+   },
+   "voice": "line6.mp3",
+   "say": "評価は、4.61。レビューには、ふわふわで気持ちがいい、の声。",
+   "ink": true
+  },
+  {
+   "kind": "S8",
+   "source": "F7,F9",
+   "y": 212,
+   "ink": true,
+   "sub": "何番が好き？<em>商品は @jmasselect から</em><small>KUFUL SOFA 2P（シープボア調）<br>※価格・在庫・色はリンク先でご確認ください。</small>",
+   "voice": "line7.mp3",
+   "say": "あなたは、何番が好き？コメントで、教えてね。"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#6E5A48",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00s6fxn.sdgffed2.g00s6fxn.sdgfg35b/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsesame-kagu%2Fz181100%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsesame-kagu%2Fi%2F10001421%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "sesame-kagu:10001421",
+ "post": {
+  "text": "冬の夜、もこもこのソファでくつろぎたい人へ。\n温かみのあるシープボア調の生地で、色も選べます。\nあなたは何番が好き？",
+  "tags": [
+   "ソファ",
+   "シープボア",
+   "冬のインテリア"
+  ]
+ },
+ "kinetic": {
+  "native": true,
+  "look": "serif",
+  "suby": 860,
+  "grade": {
+   "bloom": 0.0,
+   "grain": 0.02,
+   "vig": 0.0,
+   "bandH": 0.15
+  },
+  "stars": {
+   "beat": "S7",
+   "at": [
+    "t0",
+    "S7"
+   ],
+   "y": 790,
+   "size": 74,
+   "to": [
+    "ev",
+    "rev"
+   ]
+  },
+  "shots": [
+   {
+    "id": "c0",
+    "says": "冬の夜",
+    "why": "掴み：白い壁の前にソファを1つ大きく（余白に題名）",
+    "plate": {
+     "img": "a22.jpg",
+     "crop": [
+      400,
+      82,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "c1",
+    "says": "もこもこ",
+    "why": "もこもこの毛足そのもの",
+    "at": [
+     "ev",
+     "moko"
+    ],
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    },
+    "plate": {
+     "img": "a18.jpg",
+     "crop": [
+      700,
+      90,
+      410,
+      730
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.08
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "f0",
+    "says": "温かみのある",
+    "why": "手で触れる",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    },
+    "plate": {
+     "img": "a14.jpg",
+     "crop": [
+      560,
+      90,
+      390,
+      693
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "f1",
+    "says": "シープボア調の生地",
+    "why": "生地に寄る",
+    "at": [
+     "ev",
+     "boa"
+    ],
+    "plate": {
+     "img": "a18.jpg",
+     "crop": [
+      420,
+      80,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.1
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "h0",
+    "says": "頭まで預けられる",
+    "why": "頭を預けた人",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    },
+    "plate": {
+     "img": "a15.jpg",
+     "crop": [
+      480,
+      80,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "h1",
+    "says": "ハイバック",
+    "why": "背の高さが分かる全体",
+    "at": [
+     "ev",
+     "hai"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a23.jpg",
+       "box": [
+        0,
+        82,
+        1200,
+        728
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1240
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:96px;white-space:nowrap\">ハイバック</span>",
+     "y": 380,
+     "ink": true
+    }
+   },
+   {
+    "id": "u0",
+    "says": "座っても",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    },
+    "plate": {
+     "img": "a27.jpg",
+     "crop": [
+      520,
+      80,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.04
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "<span style=\"font-size:74px;white-space:nowrap\">座っても</span>",
+     "y": 1290
+    }
+   },
+   {
+    "id": "u1",
+    "says": "寝ころんでも",
+    "at": [
+     "ev",
+     "neko"
+    ],
+    "plate": {
+     "img": "a30.jpg",
+     "crop": [
+      420,
+      80,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.04
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "<span style=\"font-size:74px;white-space:nowrap\">寝ころんでも</span>",
+     "y": 1290,
+     "ink": true
+    }
+   },
+   {
+    "id": "u2",
+    "says": "本を読んでも",
+    "at": [
+     "ev",
+     "hon"
+    ],
+    "plate": {
+     "img": "a28.jpg",
+     "crop": [
+      300,
+      80,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.04
+     ],
+     "over": 1.0
+    },
+    "tag": {
+     "s": "<span style=\"font-size:74px;white-space:nowrap\">本を読んでも</span>",
+     "y": 1290,
+     "ink": true
+    }
+   },
+   {
+    "id": "w0",
+    "says": "軽いから",
+    "why": "一人で立てている全体",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a29.jpg",
+       "box": [
+        0,
+        82,
+        1200,
+        728
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1240
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:96px;white-space:nowrap\">軽いから</span>",
+     "y": 380,
+     "ink": true
+    }
+   },
+   {
+    "id": "w1",
+    "says": "掃除の時も",
+    "at": [
+     "ev",
+     "soji"
+    ],
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    },
+    "plate": {
+     "img": "a29.jpg",
+     "crop": [
+      640,
+      80,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "k1",
+    "says": "オフホワイト",
+    "why": "同じ大きさ・同じ位置で色だけが替わる",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.015
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        72,
+        548,
+        600,
+        588
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:88px;white-space:nowrap\">オフホワイト</span>",
+     "y": 320,
+     "ink": true
+    }
+   },
+   {
+    "id": "k2",
+    "says": "グレージュ",
+    "why": "同じ大きさ・同じ位置で色だけが替わる",
+    "at": [
+     "ev",
+     "k2"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.015
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        72,
+        2,
+        600,
+        588
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:88px;white-space:nowrap\">グレージュ</span>",
+     "y": 320,
+     "ink": true
+    }
+   },
+   {
+    "id": "k3",
+    "says": "ライトグレー",
+    "why": "同じ大きさ・同じ位置で色だけが替わる",
+    "at": [
+     "ev",
+     "k3"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.015
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        72,
+        1168,
+        600,
+        588
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:88px;white-space:nowrap\">ライトグレー</span>",
+     "y": 320,
+     "ink": true
+    }
+   },
+   {
+    "id": "k4",
+    "says": "ラテブラウン",
+    "why": "同じ大きさ・同じ位置で色だけが替わる",
+    "at": [
+     "ev",
+     "k4"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.015
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        72,
+        2,
+        600,
+        588
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:88px;white-space:nowrap\">ラテブラウン</span>",
+     "y": 320,
+     "ink": true
+    }
+   },
+   {
+    "id": "k5",
+    "says": "ブルーグレー",
+    "why": "同じ大きさ・同じ位置で色だけが替わる",
+    "at": [
+     "ev",
+     "k5"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.015
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        72,
+        1168,
+        600,
+        588
+       ],
+       "x": 540,
+       "y": 1050,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:88px;white-space:nowrap\">ブルーグレー</span>",
+     "y": 320,
+     "ink": true
+    }
+   },
+   {
+    "id": "s0",
+    "says": "評価は",
+    "why": "白い余白に評価の字（墨色で読める）・下にソファの全体",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a22.jpg",
+       "box": [
+        0,
+        82,
+        1200,
+        728
+       ],
+       "x": 540,
+       "y": 1330,
+       "w": 1240
+      }
+     ]
+    }
+   },
+   {
+    "id": "v0",
+    "says": "レビュー",
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    },
+    "plate": {
+     "img": "a23.jpg",
+     "crop": [
+      560,
+      82,
+      416,
+      740
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0
+    }
+   },
+   {
+    "id": "e0",
+    "says": "何番が好き",
+    "why": "5色を番号で並べて選んでもらう",
+    "at": [
+     "t0",
+     "S8"
+    ],
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      0,
+      -1
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.07
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        160,
+        738,
+        430,
+        320
+       ],
+       "x": 312,
+       "y": 760,
+       "w": 370,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:36px;line-height:66px;white-space:nowrap;text-shadow:none\">1　オフホワイト</span>",
+       "ny": -0.64,
+       "ink": true
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        160,
+        172,
+        430,
+        320
+       ],
+       "x": 728,
+       "y": 760,
+       "w": 370,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:36px;line-height:66px;white-space:nowrap;text-shadow:none\">2　グレージュ</span>",
+       "ny": -0.64,
+       "ink": true
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        160,
+        1338,
+        430,
+        320
+       ],
+       "x": 312,
+       "y": 1130,
+       "w": 370,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:36px;line-height:66px;white-space:nowrap;text-shadow:none\">3　ライトグレー</span>",
+       "ny": -0.64,
+       "ink": true
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        160,
+        172,
+        430,
+        320
+       ],
+       "x": 728,
+       "y": 1130,
+       "w": 370,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:36px;line-height:66px;white-space:nowrap;text-shadow:none\">4　ラテブラウン</span>",
+       "ny": -0.64,
+       "ink": true
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        160,
+        1338,
+        430,
+        320
+       ],
+       "x": 520,
+       "y": 1500,
+       "w": 370,
+       "n": "<span style=\"display:block;width:480px;margin-left:-180px;font-size:36px;line-height:66px;white-space:nowrap;text-shadow:none\">5　ブルーグレー</span>",
+       "ny": -0.64,
+       "ink": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.4
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    2.0
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    2.0
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    2.4
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    2.4
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    3.0
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    4.2
+   ],
+   [
+    "S8",
+    "line7.mp3",
+    2.8
+   ]
+  ],
+  "climax": [
+   "S6",
+   "オフ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": [],
+   "file": "ef3db2e43ba4_0.m4a",
+   "from": 0,
+   "bed_db": 18
+  },
+  "events": [
+   {
+    "id": "moko",
+    "at": [
+     "cue",
+     "S1",
+     "モコモコ"
+    ],
+    "what": "モコモコ",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "boa",
+    "at": [
+     "cue",
+     "S2",
+     "シイプ"
+    ],
+    "what": "シイプ",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "hai",
+    "at": [
+     "cue",
+     "S3",
+     "ハイバ"
+    ],
+    "what": "ハイバ",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "neko",
+    "at": [
+     "cue",
+     "S4",
+     "ネコロ"
+    ],
+    "what": "ネコロ",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "hon",
+    "at": [
+     "cue",
+     "S4",
+     "ホン"
+    ],
+    "what": "ホン",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "soji",
+    "at": [
+     "cue",
+     "S5",
+     "ソオジ"
+    ],
+    "what": "ソオジ",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "k2",
+    "at": [
+     "cue",
+     "S6",
+     "グレエジュ"
+    ],
+    "what": "グレエジュ",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k3",
+    "at": [
+     "cue",
+     "S6",
+     "ライト"
+    ],
+    "what": "ライト",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k4",
+    "at": [
+     "cue",
+     "S6",
+     "ラテ"
+    ],
+    "what": "ラテ",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "k5",
+    "at": [
+     "cue",
+     "S6",
+     "ブルウ"
+    ],
+    "what": "ブルウ",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "rev",
+    "at": [
+     "cue",
+     "S7",
+     "レビュ"
+    ],
+    "what": "レビュ",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "w2",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w3",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w4",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w5",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w7",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w8",
+    "at": [
+     "t0",
+     "S8"
+    ],
+    "what": "揃う",
+    "sfx": [
+     "shimmer",
+     1.0,
+     0.8
+    ]
+   }
+  ],
+  "sustain": []
+ },
+ "webgl": true
+}
