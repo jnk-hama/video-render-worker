@@ -107,6 +107,12 @@ def rims(P, imgdir):
     return {"ok": not bad, "ふち": bad, "見た写真": n}
 
 
+def opening(P):
+    """キッチン（product_key が yt-）の最初の1カットは実写の映像（plate.seq）。伸びた台所の動画16本は全部動きから始まり、うちの5本は全部止まった写真から始まっていた（#442・12/29）。服は写真だけの型もあるので見ない"""
+    s = P["kinetic"]["shots"][0]
+    return {"ok": bool((s.get("plate") or {}).get("seq")), "最初のカット": s["id"], "直し方": "最初のカットを手元の実写（plate.seq）にする"}
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "draft": R = draft(*sys.argv[2:4])
     else:
@@ -114,6 +120,7 @@ if __name__ == "__main__":
         C, R = cuts(P, TL); mi, mn = facts(P, FA)
         R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
         R["並べる写真の白いふち"] = rims(P, os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "../img"))
+        if P["product_key"].startswith("yt-"): R["最初の1コマから動く"] = opening(P)
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
     for k, v in R.items(): print("ok" if v["ok"] else "NG", k, "" if v["ok"] else json.dumps({a: b for a, b in v.items() if a != "ok"}, ensure_ascii=False))
     sys.exit(0 if all(v["ok"] for v in R.values()) else 1)
