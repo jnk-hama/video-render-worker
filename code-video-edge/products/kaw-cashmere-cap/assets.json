@@ -1,0 +1,106 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。商品は販売ページの実物の写真だけ。寒さ・手元の実写は Pexels（無料・商用可）で、商品は写っていない。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-ca.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-a2.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-be2.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-lg2.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-m2.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-b.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-gr2.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-lb2.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-db.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-wn.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-dp3.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-lgm.jpg",
+  "https://image.rakuten.co.jp/kawabuchi/cabinet/cableami/cbl-41689-bem.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ニット帽は、これしか、かぶれない。そんな声の帽子です。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ウールのチクチク感と、締め付けが、ダメな人が、選んだ帽子。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "カシミヤ、ひゃくパーセントで、約、さんじゅうにグラム。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "深くかぶると、耳まで、隠れます。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "薄いから、たたんで、バッグの中へ。手洗いも、できます。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.78。レビューには、薄いのに暖かくて、締め付けが無い、の声。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "あなたは、何番が好き？コメントで、教えてね。",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "160ce988ba5d_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+   "meta": {
+    "q": "soft cinematic piano",
+    "slug": "160ce988ba5d_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Ehma",
+    "title": "Les épaules légères",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1687399",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Les épaules légères\" by Ehma is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 142000,
+    "fetched_at": "2026-12-15T22:09:10Z"
+   }
+  }
+ ],
+ "videos": [
+  "https://videos.pexels.com/video-files/10453249/10453249-hd_1080_2048_25fps.mp4",
+  "https://videos.pexels.com/video-files/7794088/7794088-hd_1080_1920_30fps.mp4"
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
