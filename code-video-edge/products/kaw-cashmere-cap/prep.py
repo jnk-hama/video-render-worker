@@ -8,7 +8,7 @@ import imageio_ffmpeg
 
 src, out = sys.argv[1:3]; root = os.path.dirname(out.rstrip("/")); img, fv = os.path.join(root, "img"), os.path.join(root, "fv"); os.makedirs(img, exist_ok=True); os.makedirs(fv, exist_ok=True)
 for i in range(13): Image.open(os.path.join(src, f"asp{i}.jpg")).convert("RGB").save(os.path.join(img, f"a{i}.jpg"), quality=95)
-CLIPS = [('mimi', 0, 0.0, 75, 'scale=1080:-2,pad=1080:ih+350:0:350,fillborders=top=350:mode=smear,crop=1080:1920:0:0,', 1.0), ('wool', 1, 9.0, 75, '', 1.12)]   # (名前, 取った映像の番号, 始まりの秒, コマ数, 寄る切り取り, 明るさ)
+CLIPS = [('mimi', 0, 0.0, 75, 'scale=1080:-2,pad=1080:ih+350:0:350,fillborders=top=350:mode=smear,crop=1080:1920:0:0,', 1.0), ('wool', 1, 9.0, 75, '', 0.95)]   # (名前, 取った映像の番号, 始まりの秒, コマ数, 寄る切り取り, 明るさ)
 for name, k, ss, n, near, g in CLIPS:
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-ss", str(ss), "-i", os.path.join(src, f"vid{k}.mp4"), "-frames:v", str(n), "-vf", near + "fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,eq=gamma=%g:saturation=1.05" % g,
                     "-q:v", "3", "-start_number", "0", os.path.join(fv, name + "_%04d.jpg")], check=True)

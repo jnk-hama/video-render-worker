@@ -28,7 +28,8 @@ if not d["ok"]: sys.exit("下書きの点検が不合格：" + json.dumps({k: v 
 PY
 [ $NG = 0 ] || { echo "precheck NG（画面の点検は、上を直してから）"; exit 1; }
 node factory/qcpage.mjs > "$O/page.json" 2> "$O/page.err" & node factory/qcsafe.mjs > "$O/safe.json" 2> "$O/safe.err" & QC_MISSING=1 node factory/qctext.mjs > "$O/miss.json" 2> "$O/miss.err" &
-for i in 0 1 2 3; do QC_PART=$i/4 node factory/qctext.mjs > "$O/con$i.json" 2> "$O/con$i.err" & done; wait
+# 字の明るさの差は本番（4.5:1）より厳しく見る：手元で通った境目の字が、本番のブラウザで 4.5 を少し下回り、描画77分の後に落ちた（12/30 ニット帽）
+for i in 0 1 2 3; do QC_CONTRAST=4.8 QC_PART=$i/4 node factory/qctext.mjs > "$O/con$i.json" 2> "$O/con$i.err" & done; wait
 export CUTS=$(python3 -c "import json,sys;sys.path.insert(0,'factory');import prechecks;print(json.dumps(prechecks.cuts(json.load(open(sys.argv[1])),json.load(open(sys.argv[2])))[0]))" "$J" "$O/timing.json")
 for i in 0 1 2 3; do QC_PART=$i/4 node factory/qcmotion.mjs > "$O/mot$i.json" 2> "$O/mot$i.err" & done; wait
 python3 - "$O" <<'PY' || NG=1
