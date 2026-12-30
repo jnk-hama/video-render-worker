@@ -1,0 +1,103 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。商品は販売ページの実物の写真だけ。手元の実写は Pexels（無料・商用可）で、商品は写っていない。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_3.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_1.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_15.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_5.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_7.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_13.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_4.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/kaden4/kk2/epc01a20_6.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/500cart_all/500cart_ca2_7/asg2006-sx03b-1_cv01.jpg",
+  "https://image.rakuten.co.jp/roomy/cabinet/item_cat_bnr/flink02/asg2006-sx03b-1_afwi.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "煮込んでる間、コンロから、あまり離れられないし。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "そんな人が選んだのが、この、電気圧力鍋。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ボタンひとつで、あとは、おまかせ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "圧力は、最大、1.8気圧。スペアリブも、ほろほろに。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ごはんは、25分。4合まで、炊けます。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.58。レビューには、25分程で美味しく炊けました、の声。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "あなたは、白派？黒派？コメントで、教えてね。",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "06b52da50a01_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+   "meta": {
+    "q": "acoustic guitar upbeat",
+    "slug": "06b52da50a01_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Jesse Keller",
+    "title": "Lucky Acoustic",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1540859",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Lucky Acoustic\" by Jesse Keller is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 202000,
+    "fetched_at": "2026-12-04T12:05:38Z"
+   }
+  }
+ ],
+ "videos": [
+  "https://videos.pexels.com/video-files/4253146/4253146-hd_1080_2048_25fps.mp4",
+  "https://videos.pexels.com/video-files/6873448/6873448-hd_1080_1920_24fps.mp4"
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}

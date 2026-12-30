@@ -178,12 +178,12 @@ const P_BLUR = prog(`uniform sampler2D S; uniform vec2 d; void main(){ vec3 a = 
   a += texture(S, v).rgb * w[0]; for (int i = 1; i < 5; i++) { a += texture(S, v + d * float(i)).rgb * w[i]; a += texture(S, v - d * float(i)).rgb * w[i]; } o = vec4(a, 1.0); }`);
 // 仕上げ：にじみ・赤いハレーション・字幕の帯だけ少しぼかして少し落とす・ごく弱い周辺の陰り・フィルムの粒・色ずれ（端だけ）・やわらかい肩のトーン
 const P_FINAL = prog(`
-uniform sampler2D S, Bl, Bs; uniform float t, bloom, bandAmt, grain, vig; uniform vec2 res; uniform vec4 box;
+uniform sampler2D S, Bl, Bs; uniform float t, bloom, bandAmt, grain, vig, fringe; uniform vec2 res; uniform vec4 box;
 float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
 vec3 tone(vec3 c){ return c * (1.0 + c / 9.0) / (1.0 + c / 1.9) * 1.32; }   // 肩だけ丸める（暗部と中間はほぼそのまま＝暗くしない）
 void main(){
   vec2 cc = v - 0.5; float r2 = dot(cc * vec2(0.5625, 1.0), cc * vec2(0.5625, 1.0));
-  vec2 ca = cc * r2 * 0.006;   // 色ずれ：端だけ・最大 2px ほど
+  vec2 ca = cc * r2 * 0.006 * fringe;   // 色ずれ：端だけ・最大 2px ほど。無地に写真を置く serif では切る（写真の端が橙色の線になった・2026-12-30）
   vec3 c = vec3(texture(S, v + ca).r, texture(S, v).g, texture(S, v - ca).b);
   vec2 bq = abs(v * res - box.xy) - max(box.zw - 20.0, 0.0); float bd = length(max(bq, 0.0));   // 字幕の字の四角からの距離（px）
   float bm = exp(-bd * bd / 11000.0);   // 字の周りだけ。画面の端から端までの帯は、白い写真で灰色の汚れに見えた（EMU・2026-12-22）
@@ -268,7 +268,7 @@ const frame = (t) => {
   draw(Q4, P_BLUR, (u) => { bindT(0, Q3.t); gl.uniform1i(u.S, 0); gl.uniform2f(u.d, 0, 1.6 / (H / 4)); });
   const G = K.grade || {};
   draw(null, P_FINAL, (u) => { bindT(0, FC.t); bindT(1, Q1.t); bindT(2, Q4.t); gl.uniform1i(u.S, 0); gl.uniform1i(u.Bl, 1); gl.uniform1i(u.Bs, 2);
-    gl.uniform1f(u.t, t); gl.uniform1f(u.bloom, G.bloom == null ? 0.22 : G.bloom); gl.uniform1f(u.grain, G.grain == null ? 0.045 : G.grain); gl.uniform1f(u.vig, G.vig == null ? 0.16 : G.vig);
+    gl.uniform1f(u.t, t); gl.uniform1f(u.bloom, G.bloom == null ? 0.22 : G.bloom); gl.uniform1f(u.grain, G.grain == null ? 0.045 : G.grain); gl.uniform1f(u.fringe, SERIF ? 0 : 1); gl.uniform1f(u.vig, G.vig == null ? 0.16 : G.vig);
     const bx = boxAt(t); gl.uniform4f(u.box, ...(bx || [0, 0, 0, 0])); gl.uniform1f(u.bandAmt, bx && !SERIF ? 1 : 0); gl.uniform2f(u.res, W, H); });
 };
 let READYGL = false;   // 写真を板にする前（SK.boot の最初の seek）は描かない

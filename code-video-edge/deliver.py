@@ -22,8 +22,6 @@ try:
 except urllib.error.HTTPError as e: sys.exit("Storage へ上げられません（HTTP %d）" % e.code)
 # 表紙（1コマ目）も置く。失敗しても動画は届ける（投稿係は表紙が無ければ付けずに出す）
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "cover.py"), job, os.path.join(outdir, "final.mp4")])
-# QUIET=1：もう LINE へ届けた動画の中身だけを差し替える（同じ job_id・LINE は1日1通 jmas #398 を守る）。表も LINE も触らない
-if os.environ.get("QUIET") == "true": print("差し替えだけ（LINE へは送りません）"); sys.exit(0)
 # 商品の写真の住所（販売ページの1枚目）。products/<key>/assets.json の asp_images の先頭。無ければ空（写真なしで並ぶ）
 try: image_url = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "products", P["product_key"], "assets.json")))["asp_images"][0]
 except (OSError, KeyError, IndexError, ValueError): image_url = ""
@@ -32,6 +30,8 @@ body = {"action": "notify_review", "clip_ids": [], "notes": notes, "post_texts":
         "title": P.get("name", P["product_key"])[:60], "job_id": job,
         "affiliate_url": P.get("affiliate_url", ""), "image_url": image_url,   # TikTok の列（jmas #374）とリンク先のページに使う。形は video-scene が確かめる
         "video_url": f"https://{host}/storage/v1/object/public/videos/{path}"}
+# QUIET=1：LINE へ送らない（LINE は1日1通 jmas #398）。中身だけの差し替えか、作り置き。後で送る時は send-review.yml に job_id を渡す（承認依頼の本文を review.json に残す・jmas #448）
+if os.environ.get("QUIET") == "true": json.dump(body, open(os.path.join(outdir, "review.json"), "w", encoding="utf-8"), ensure_ascii=False); print("置いただけ（LINE へは送りません）"); sys.exit(0)
 req = urllib.request.Request(f"https://{host}/functions/v1/video-scene", data=json.dumps(body).encode(), headers=dict(H, **{"Content-Type": "application/json"}))
 try:
     with urllib.request.urlopen(req, timeout=40) as r: print("LINE へ承認依頼を送りました（HTTP %d・1通の形: %s）" % (r.status, json.loads(r.read() or b"{}").get("single")))

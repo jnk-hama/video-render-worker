@@ -1,0 +1,1015 @@
+{
+ "product_key": "yt-rede-pot",
+ "template": "lux",
+ "name": "Re・De Pot 電気圧力鍋",
+ "item_no": "roomy:10014664",
+ "genre": "kitchen",
+ "card": {
+  "who": "煮込みの間、コンロの前から離れにくい人",
+  "pain": "煮込んでいる間、火のそばにいないといけない",
+  "fact": "F1",
+  "sentence": "煮込みの間コンロから離れにくい人へ、ボタンひとつで任せられる電気圧力鍋"
+ },
+ "target": {
+  "who": "コンロからあまり離れられない",
+  "source": "レビュー「煮込んでる間コンロからあまり離れられないし」（F1）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.2
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "source": "F1",
+   "voice": "line0.mp3",
+   "say": "煮込んでる間、コンロから、あまり離れられないし。",
+   "y": 300,
+   "sub": "<span style=\"display:inline-block;background:rgba(30,24,20,.62);padding:22px 34px 26px;border-radius:12px\"><em>電気圧力鍋を買う前の悩み</em>「煮込んでる間<br>コンロから<br>あまり離れられないし」<small>★5・40代女性・2026/7/30・楽天市場のレビューより</small></span>"
+  },
+  {
+   "kind": "S2",
+   "source": "F1,F8",
+   "voice": "line1.mp3",
+   "say": "そんな人が選んだのが、この、電気圧力鍋。",
+   "y": 330,
+   "ink": true,
+   "to": [
+    "ev",
+    "nabe"
+   ],
+   "sub": "そんな人が<br>選んだのが"
+  },
+  {
+   "kind": "S3",
+   "source": "F2",
+   "voice": "line2.mp3",
+   "say": "ボタンひとつで、あとは、おまかせ。",
+   "y": 330,
+   "ink": true,
+   "to": [
+    "ev",
+    "maka"
+   ],
+   "sub": "ボタンひとつで<small>※自動メニュー8種類の時</small>"
+  },
+  {
+   "kind": "S4",
+   "source": "F3,F4",
+   "voice": "line3.mp3",
+   "say": "圧力は、最大、1.8気圧。スペアリブも、ほろほろに。",
+   "y": 330,
+   "ink": true,
+   "to": [
+    "ev",
+    "supe"
+   ],
+   "sub": "圧力は最大<big>1.8気圧</big>"
+  },
+  {
+   "kind": "S5",
+   "source": "F5",
+   "voice": "line4.mp3",
+   "say": "ごはんは、25分。4合まで、炊けます。",
+   "y": 330,
+   "ink": true,
+   "to": [
+    "ev",
+    "yon"
+   ],
+   "sub": "ごはんは<big>25分</big><small>※販売ページの記載</small>"
+  },
+  {
+   "kind": "S6",
+   "source": "F6,F7",
+   "voice": "line5.mp3",
+   "say": "評価は、4.58。レビューには、25分程で美味しく炊けました、の声。",
+   "y": 330,
+   "ink": true,
+   "to": [
+    "ev",
+    "rev"
+   ],
+   "sub": "<big>4.58</big>購入者の評価<em>レビュー860件</em><small>楽天市場 2026年12月30日時点<br>※販売ページの表示。旧モデルへの声も含みます。</small>",
+   "rating": "4.58",
+   "review": {
+    "name": "購入者さん",
+    "meta": "50代・女性・ブラック",
+    "date": "2026/12/14",
+    "stars": 4,
+    "text": "本当に洗米後直ぐにスイッチ入れて25分程で美味しく炊けました。",
+    "src": "購入者のレビューより（楽天市場）",
+    "y": 300,
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "full": true
+   }
+  },
+  {
+   "kind": "S7",
+   "source": "F8",
+   "voice": "line6.mp3",
+   "say": "あなたは、白派？黒派？コメントで、教えてね。",
+   "y": 212,
+   "ink": true,
+   "sub": "白派？<br>黒派？<em>コメントで教えてね</em><small>Re・De Pot 電気圧力鍋 2L<br>商品はプロフィールのリンクから<br>※価格・在庫はリンク先で</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#7A5230",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00qb0ln.sdgfff32.g00qb0ln.sdgfgbc5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Froomy%2Fasg22jan18h01%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Froomy%2Fi%2F10014664%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "roomy:10014664",
+ "post": {
+  "text": "煮込みの間、コンロの前から離れにくい人へ。\nRe・De Potは、ボタンひとつで任せられる電気圧力鍋。スペアリブも、ごはんも作れます。\n白米は25分で、4合まで。調理できる量は1.2Lなので、たっぷり作りたい家には小さめです。\nふたは取り外し式。食洗機は使えません。カレーやシチューは、ふたをせずに調理します。\nあなたは白派？黒派？",
+  "tags": [
+   "電気圧力鍋",
+   "時短家電",
+   "キッチン家電"
+  ]
+ },
+ "kinetic": {
+  "native": true,
+  "look": "serif",
+  "suby": 860,
+  "grade": {
+   "bloom": 0.0,
+   "grain": 0.02,
+   "vig": 0.0,
+   "bandH": 0.15
+  },
+  "stars": {
+   "beat": "S6",
+   "at": [
+    "t0",
+    "S6"
+   ],
+   "y": 880,
+   "size": 74,
+   "to": [
+    "ev",
+    "rev"
+   ]
+  },
+  "shots": [
+   {
+    "id": "c0",
+    "says": "煮込んでる間、コンロから、あまり離れられないし",
+    "why": "最初の1コマから：湯気の立つ鍋を、コンロの前でずっと混ぜている手",
+    "at": [
+     "t0",
+     "S1"
+    ],
+    "plate": {
+     "seq": "stir",
+     "n": 90,
+     "rate": 1
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    },
+    "grade_note": "Pexels 4253146（無料・商用可）。商品は写っていない",
+    "tag": {
+     "s": "<span style=\"font-size:30px;white-space:nowrap;background:rgba(40,36,32,.55);padding:6px 16px;border-radius:6px;color:#fff;text-shadow:none\">※映像はイメージです。</span>",
+     "y": 1370
+    }
+   },
+   {
+    "id": "k0",
+    "says": "そんな人が選んだのが",
+    "why": "台所に置いた電気圧力鍋（白）",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a1.jpg",
+       "box": [
+        790,
+        120,
+        800,
+        800
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "k1",
+    "says": "電気圧力鍋",
+    "why": "食卓の電気圧力鍋（黒。この声の人と同じ色）",
+    "at": [
+     "ev",
+     "nabe"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a0.jpg",
+       "box": [
+        195,
+        0,
+        800,
+        800
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;white-space:nowrap\">電気圧力鍋</span>",
+     "y": 380,
+     "ink": true
+    }
+   },
+   {
+    "id": "b0",
+    "says": "ボタンひとつで",
+    "why": "操作部のある正面（表示は消えている）へ寄る",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.07
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a9.jpg",
+       "box": [
+        200,
+        230,
+        800,
+        800
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "c1",
+    "says": "あとは、おまかせ",
+    "why": "その間に、お茶を飲みながら本を読む人",
+    "at": [
+     "ev",
+     "maka"
+    ],
+    "plate": {
+     "seq": "tea",
+     "n": 75,
+     "rate": 1
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.04
+     ],
+     "over": 1.0
+    },
+    "grade_note": "Pexels 6873448（無料・商用可）。商品は写っていない",
+    "tag": {
+     "s": "<span style=\"font-size:74px;white-space:nowrap\"><span style=\"background:rgba(30,24,20,.62);padding:10px 30px 16px;border-radius:12px;color:#fff\">あとは、おまかせ</span></span><br><span style=\"font-size:30px;white-space:nowrap;background:rgba(40,36,32,.55);padding:6px 16px;border-radius:6px;color:#fff;text-shadow:none\">※映像はイメージです。</span>",
+     "y": 1230
+    }
+   },
+   {
+    "id": "p0",
+    "says": "圧力は、最大、1.8気圧",
+    "why": "中の圧力の図（販売ページ）",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        200,
+        0,
+        800,
+        800
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "p1",
+    "says": "スペアリブも",
+    "why": "鍋から、骨つきの肉をすくう手",
+    "at": [
+     "ev",
+     "supe"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        90,
+        0,
+        800,
+        800
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:84px;white-space:nowrap\">スペアリブも</span>",
+     "y": 380,
+     "ink": true
+    }
+   },
+   {
+    "id": "p2",
+    "says": "ほろほろに",
+    "why": "山場：鍋の中のスペアリブ（販売ページが「ほろほろとやわらか」と書いている写真）へ寄る",
+    "at": [
+     "ev",
+     "horo"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.12
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        60,
+        60,
+        1080,
+        1080
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;white-space:nowrap\">ほろほろに</span>",
+     "y": 380,
+     "ink": true
+    }
+   },
+   {
+    "id": "g0",
+    "says": "ごはんは、25分",
+    "why": "ふたを開けた炊きたて。明るい所へ寄る",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a6.jpg",
+       "box": [
+        520,
+        330,
+        750,
+        750
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "g1",
+    "says": "4合まで、炊けます",
+    "why": "しゃもじで混ぜる手（上の丸い説明は切る）",
+    "at": [
+     "ev",
+     "yon"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a7.jpg",
+       "box": [
+        0,
+        345,
+        1200,
+        855
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 1080
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:74px;white-space:nowrap\">4合まで<br>炊けます<br><span style=\"font-size:32px\">※調理できる量は1.2L</span></span>",
+     "y": 380,
+     "ink": true
+    }
+   },
+   {
+    "id": "r0",
+    "says": "評価は",
+    "why": "全体と星（黒）",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "cam": {
+     "z": [
+      1.06,
+      1.0
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a8.jpg",
+       "box": [
+        595,
+        280,
+        570,
+        530
+       ],
+       "x": 540,
+       "y": 1410,
+       "w": 840
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "v0",
+    "says": "25分程で美味しく炊けました",
+    "why": "炊きたてのごはんを、しゃもじで",
+    "at": [
+     "ev",
+     "rev"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.12
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a7.jpg",
+       "box": [
+        150,
+        345,
+        900,
+        855
+       ],
+       "x": 540,
+       "y": 1340,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "zoom",
+     "dur": 0.3
+    }
+   },
+   {
+    "id": "e0",
+    "says": "白派？",
+    "why": "白",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a8.jpg",
+       "box": [
+        20,
+        280,
+        570,
+        530
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 900
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      0,
+      -1
+     ]
+    }
+   },
+   {
+    "id": "e1",
+    "says": "黒派？",
+    "why": "黒",
+    "at": [
+     "ev",
+     "kuro"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.06
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "still": true,
+     "items": [
+      {
+       "img": "a8.jpg",
+       "box": [
+        595,
+        280,
+        570,
+        530
+       ],
+       "x": 540,
+       "y": 1200,
+       "w": 900
+      }
+     ]
+    }
+   },
+   {
+    "id": "e2",
+    "says": "コメントで、教えてね",
+    "why": "2台を並べる",
+    "at": [
+     "ev",
+     "kome"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.07
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "stagger": 0.08,
+     "items": [
+      {
+       "img": "a8.jpg",
+       "box": [
+        20,
+        280,
+        570,
+        530
+       ],
+       "x": 320,
+       "y": 960,
+       "w": 560,
+       "from": [
+        -700,
+        0
+       ]
+      },
+      {
+       "img": "a8.jpg",
+       "box": [
+        595,
+        280,
+        570,
+        530
+       ],
+       "x": 745,
+       "y": 1420,
+       "w": 560,
+       "from": [
+        700,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    3.0
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    3.0
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    2.35
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    3.9
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    2.95
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    5.0
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    3.2
+   ]
+  ],
+  "climax": [
+   "S4",
+   "ホロ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": [],
+   "file": "06b52da50a01_0.m4a",
+   "from": 0,
+   "bed_db": 18
+  },
+  "events": [
+   {
+    "id": "nabe",
+    "at": [
+     "cue",
+     "S2",
+     "デン"
+    ],
+    "what": "電気圧力鍋",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "maka",
+    "at": [
+     "cue",
+     "S3",
+     "アト"
+    ],
+    "what": "あとはおまかせ",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "supe",
+    "at": [
+     "cue",
+     "S4",
+     "スペ"
+    ],
+    "what": "スペアリブ",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "horo",
+    "at": [
+     "cue",
+     "S4",
+     "ホロ"
+    ],
+    "what": "ほろほろ（山場）",
+    "sfx": [
+     "impact",
+     0.45,
+     1.2
+    ]
+   },
+   {
+    "id": "yon",
+    "at": [
+     "cue",
+     "S5",
+     "ヨン"
+    ],
+    "what": "4合",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "kuro",
+    "at": [
+     "cue",
+     "S7",
+     "クロ"
+    ],
+    "what": "黒派",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "kome",
+    "at": [
+     "cue",
+     "S7",
+     "コメ"
+    ],
+    "what": "コメントで",
+    "sfx": [
+     "tick",
+     0.55
+    ]
+   },
+   {
+    "id": "rev",
+    "at": [
+     "cue",
+     "S6",
+     "ニジュ"
+    ],
+    "what": "レビュー",
+    "sfx": [
+     "whoosh",
+     0.3,
+     260,
+     4200,
+     0.5
+    ]
+   },
+   {
+    "id": "w2",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w3",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w4",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w5",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w6",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w7",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "what": "締め",
+    "sfx": [
+     "shimmer",
+     1.0,
+     0.8
+    ]
+   }
+  ],
+  "sustain": []
+ },
+ "webgl": true
+}

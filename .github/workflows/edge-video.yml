@@ -16,7 +16,7 @@ on:
         type: boolean
         default: true
       quiet:
-        description: 'もう届けた動画の中身だけ差し替える（LINE へ送らない）'
+        description: 'LINE へ送らない（作り置き・中身だけの差し替え）。後で送る時は send-review に job_id'
         type: boolean
         default: false
 
@@ -99,5 +99,6 @@ jobs:
           cp "$O/final.mp4" out.mp4
           python3 -c "import json,sys;p=json.load(open(sys.argv[1]));json.dump({k:p[k] for k in ('tiktok','x') if k in p},open('post.json','w'),ensure_ascii=False)" "$O/post.json"
           # GAS の「X投稿 <job_id>」（LINE の［Xに投稿］）が動画と投稿文を取りに来る（jmas 決定#245）
-          gh release create "render-$job" out.mp4 post.json --title "render-$job" --notes "edge-video" \
-            || gh release upload "render-$job" out.mp4 post.json --clobber
+          A="out.mp4 post.json"; if [ -f "$O/review.json" ]; then cp "$O/review.json" review.json; A="$A review.json"; fi   # 作り置き（quiet）を後で LINE へ送るため（send-review・jmas #448）
+          gh release create "render-$job" $A --title "render-$job" --notes "edge-video" \
+            || gh release upload "render-$job" $A --clobber

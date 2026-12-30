@@ -1,5 +1,5 @@
 name: send-review
-# ★保留した承認依頼を LINE へ送る（jmas E-040・#246）。render-video が hold の回に Storage へ置いた
+# ★保留した承認依頼を LINE へ送る（jmas E-040・#246）。render-video が hold の回・edge-video が quiet の回に置いた
 #   Release render-<job_id> の review.json をそのまま video-scene の notify_review へ渡す。描き直さないので、点検した動画と同じ物が届く
 on:
   workflow_dispatch:
