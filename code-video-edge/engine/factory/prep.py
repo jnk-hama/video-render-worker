@@ -35,7 +35,10 @@ def vv_synth(d, out):
     sp = next((s for s in json.loads(api("/speakers")) if s["name"] == d["speaker"]), None)
     st = sp and next((t for t in sp["styles"] if t["name"] == d["style"]), None)
     if not st: sys.exit(f"VOICEVOX に無い話者・型: {d['speaker']} / {d['style']}")
-    q = json.loads(api(f"/audio_query?speaker={st['id']}&text=" + urllib.parse.quote(d["text"]), b""))
+    text = d["text"]
+    for k, v in json.load(open(os.path.join(HERE, "readings.json"))).items():   # 読み違える言葉だけ、正しい読みにして渡す（#447）
+        if k != "_": text = text.replace(k, v)
+    q = json.loads(api(f"/audio_query?speaker={st['id']}&text=" + urllib.parse.quote(text), b""))
     q["speedScale"] = d["speed"]
     # 句読点の間（pause_mora）だけを縮める（#339・25秒に収めるため）。問い合わせ結果そのものを書き換えるので、下の時刻の計算にも同じ値が入る
     for ap in q["accent_phrases"]:

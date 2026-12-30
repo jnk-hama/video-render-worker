@@ -9,6 +9,9 @@ J=$P/v/product.json; W=${WORKS:-/home/user/jmas-ai-os/samples/motion/works}/$K; 
 ng() { echo "NG $1"; NG=1; }
 for f in "$W/product.json" "$R/product.json"; do cmp -s "$J" "$f" || ng "設計書が違う：$f（描かれるのは worker の物）"; done
 cmp -s "$W/facts.json" "$R/facts.json" || ng "facts.json が jmas と worker で違う"
+# 声の読み違い（#447）：VOICEVOX の読みを別の辞書と比べる。辞書は初回だけ .ff に入れる
+Y=.ff/sudachi-20261015; [ -d "$Y" ] || python3 -m pip install -q --disable-pip-version-check --target "$Y" sudachipy==0.7.0 sudachidict_core==20261015 || { rm -rf "$Y"; echo "precheck NG：読みの辞書を入れられない"; exit 1; }
+PYTHONPATH="$PWD/$Y" python3 factory/yomi.py "$R/assets.json" "$P/voice" || ng "声の読み（factory/readings.json に正しい読みを足して録り直す）"
 # 声の長さは ffmpeg の版で変わる（12/23：手元の 9.0.2 は 24.0秒・本番は 24.5秒）。本番が固定している版を worker の constraints.txt から読んで使う
 V=$(sed -n 's/^imageio-ffmpeg==//p' "${WORKER:-/home/user/video-render-worker}/constraints.txt"); [ -n "$V" ] || { echo "precheck NG：本番の ffmpeg の版が読めない"; exit 1; }
 [ -d ".ff/$V" ] || python3 -m pip install -q --disable-pip-version-check --no-deps --target ".ff/$V" "imageio-ffmpeg==$V" || { rm -rf ".ff/$V"; echo "precheck NG：ffmpeg $V を入れられない"; exit 1; }
