@@ -42,8 +42,7 @@ def facts(P, FA):
         for i in [x.strip() for x in b.get("source", "").split(",") if x.strip()]:
             if i not in ids: miss_id.append(f'{b["kind"]}:{i}')
         for s in strings(b):
-            for n in re.findall(r"\d+(?:\.\d+)?", s):
-                if n == "4" and "F7" in b.get("source", ""): continue    # 「4色」＝F7 の色の数（グレー 水色 ホワイト ピンク）
+            for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"<[^>]+>", " ", s)):    # 字の飾り（style）の数字は画面に出ない
                 if n not in corpus: miss_num.append(f'{b["kind"]}「{s[:16]}」の {n}')
     return miss_id, miss_num
 
