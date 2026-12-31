@@ -41,7 +41,7 @@
   body.sans .t.subt { font:700 74px/1.42 "Noto Sans JP"; letter-spacing:.02em; } body.sans .t.subt b { font-weight:700; } body.sans .t.subt big { font:700 118px/1.2 "Noto Sans JP"; } body.sans .t.subt small { font:500 28px/1.6 "Noto Sans JP"; letter-spacing:.02em; } body.sans .t.subt em { font:700 46px/1.5 "Noto Sans JP"; letter-spacing:.01em; }
   body.sans .t.tag { left:64px; width:auto; padding:22px 34px 24px 30px; background:#fff; color:#1E1A17; text-align:left; font:700 46px/1.25 "Noto Sans JP"; letter-spacing:.01em; text-shadow:none; } body.sans .t.tag i { font:700 150px/1 "Noto Sans JP"; letter-spacing:-.02em; margin:0 0 8px -4px; font-variant-numeric:tabular-nums; }
   body.sans .t.tag small { display:block; font:500 30px/1.5 "Noto Sans JP"; margin-top:4px; }
-  body.sans .t.num { width:76px; margin-left:-38px; padding:12px 0 14px; background:#fff; color:#1E1A17; font:700 44px/1 "Noto Sans JP"; text-shadow:none; } body.sans .t.num.nm { width:auto; padding:10px 16px 12px; text-align:left; } body.sans .t.num.nm span { font-size:31px; margin-left:14px; vertical-align:4px; }
+  body.sans .t.num { width:76px; margin-left:-38px; padding:12px 0 14px; background:#fff; color:#1E1A17; font:700 44px/1 "Noto Sans JP"; text-shadow:none; } body.sans .t.num.nm { width:auto; padding:10px 16px 12px; text-align:left; } body.sans .t.num.nm span { display:block; font-size:28px; margin-top:8px; }
   body.serif .t.ink { color:#1E1A17; text-shadow:0 0 22px rgba(255,255,255,.55); }
   body.serif .rvw { background:rgba(26,21,18,.78); }
   body.serif .rvw .rvt { font:500 54px/1.45 "Noto Serif JP"; letter-spacing:.02em; }   /* 引用が一番効く字＝大きく・rv.full で最初から全文 */
@@ -214,7 +214,7 @@ const seqLoad = async (t) => { const need = SH.filter((s) => s.plate && s.plate.
     gl.bindTexture(gl.TEXTURE_2D, q.c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, im); q.c.w = im.naturalWidth; q.c.h = im.naturalHeight; q.src = src; } };
 // 並べる場面（lay・look:"serif"）：無地の上に、商品の写真が1点ずつ滑り込んで揃う（伸びた平置きコーデの動画：0.08〜0.12秒ずつ・少し行き過ぎて止まる）。
 //   切り抜かない：白い背景で撮られた販売ページの写真を、明るい地に掛け合わせ（multiply）で置く＝写真の影も形もそのまま
-//   lay{ground, stagger, still（最初から置いてある・1コマ目に使う）, items[{img, box:[x,y,w,h]（写真の中の範囲）, x, y（置く中心）, w（置く幅）, from:[dx,dy], n（番号）, s（番号の横の名前・sans だけ）, nx・ny（番号の場所＝真ん中からの割合）, skip:[[x,y,w,h]]}]}
+//   lay{ground, stagger, still（最初から置いてある・1コマ目に使う）, items[{img, box:[x,y,w,h]（写真の中の範囲）, x, y（置く中心）, w（置く幅）, from:[dx,dy], n（番号）, s（番号の下の名前・sans だけ）, nx・ny（番号の場所＝真ん中からの割合）, skip:[[x,y,w,h]]}]}
 const layDraw = (s, t) => { const q = PL[s.id].lay, g = q.g, L = s.lay; g.globalCompositeOperation = "source-over"; g.fillStyle = L.ground || "#F7F5F1"; g.fillRect(0, 0, W, H);
   if (!L.flat) { const sh2 = g.createLinearGradient(0, 0, W, H); sh2.addColorStop(0, "rgba(255,255,255,.55)"); sh2.addColorStop(1, "rgba(120,104,88,.10)"); g.fillStyle = sh2; g.fillRect(0, 0, W, H); } g.globalCompositeOperation = "multiply";   // flat＝地に濃淡を付けない（色を比べる場面。右下の色が濁って見えないように）
   L.items.forEach((it, i) => { const u = t - s.a - i * (L.stagger || 0.1), k = L.still ? 1 : SP(u, 0.42, 0.22); if (u < 0 && !L.still) return; const b = it.box, h = it.w * b[3] / b[2], f = it.from || [0, 900];
