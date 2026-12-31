@@ -20,6 +20,8 @@ import synth, timeline; g = dict(vars(synth))
 SR, FF = synth.SR, synth.FF
 OUT, VDIR = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 SC = json.load(open(sys.argv[3]))["score"]
+if SC.get("beat"):   # 声なし＝曲の拍で切る動画（#454）。出す物の形は同じ
+    import score_beat; score_beat.main(OUT, VDIR, sys.argv[3]); sys.exit()
 
 FPS, BPM = 60, 120
 B = 60 / BPM                                  # 1拍＝0.5秒＝30フレーム

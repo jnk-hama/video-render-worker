@@ -40,6 +40,7 @@ def diff(text, kana):
 
 
 if __name__ == "__main__":
+    if "lines" not in json.load(open(sys.argv[1])): print("ok 声なし（語りの行が無い）"); sys.exit()   # 曲の拍で切る動画（#454）。語りがあるのに書き忘れた時は、score_edge.py が声の数の違いで止める
     lines = [l["text"] for l in json.load(open(sys.argv[1]))["lines"]]; rd = {k: v for k, v in json.load(open(os.path.join(HERE, "readings.json"))).items() if k != "_"}; ng = 0
     if not lines: sys.exit("読みの点検：語りが1行も無い（読まずに合格にしない）")
     for i, t in enumerate(lines):

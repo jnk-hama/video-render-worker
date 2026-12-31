@@ -42,6 +42,8 @@ case("映る物と語りが違う", lambda: cut(edit(lambda p, s, b: s[1].update
 case("根拠に無い数字", lambda: fact(edit(lambda p, s, b: b[0].update(sub="約290g"))), "290"); case("数字の一部だけ同じ（28 と 280）", lambda: fact(edit(lambda p, s, b: b[0].update(sub="約28g"))), "28"); case("出典の番号と同じ数字", lambda: fact(edit(lambda p, s, b: b[0].update(sub="2つ"))), "2つ"); case("寸法線に根拠に無い数字", lambda: fact(edit(lambda p, s, b: s[1].update(dim=[{"n": 39}]))), "寸法線の 39"); case("無い出典の番号", lambda: fact(edit(lambda p, s, b: b[0].update(source="F9"))), "F9")
 case("5色と言って4枚", lambda: q.counts(edit(lambda p, s, b: s[2].update(lay=lay(4, True)))), "見せた数 4"); case("5色と言って4枚（番号なし）", lambda: q.counts(edit(lambda p, s, b: s[2].update(lay=lay(4, False)))), "見せた数 4")
 case("番号の札が1つ足りない", lambda: q.counts(tags(5, (3,))), "番号の札"); case("番号の札がそろう", lambda: q.counts(tags(5)), "", True)
+case("番号を札と並びに分けて5つ", lambda: q.counts(edit(lambda p, s, b: (s[1].update(tag={"n": "4"}), s[0].update(tag={"n": "5"}), s[2].update(lay=lay(3, True))))), "", True)
+case("全部は番号で見せて、予告は3枚", lambda: q.counts(edit(lambda p, s, b: (b[0].update(sub="全5色"), s[0].update(lay=lay(3, False)), s[2].update(lay=lay(5, True))))), "", True); case("番号が4つで、予告は3枚", lambda: q.counts(edit(lambda p, s, b: (b[0].update(sub="全5色"), s[0].update(lay=lay(3, False)), s[2].update(lay=lay(4, True))))), "見せた数 4")
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)
 case("キッチンの頭が写真", lambda: q.opening(edit(lambda p, s, b: s[0].update(plate={"img": "a.png"}))), "a")
 row = lambda k, v, look="語りの字幕": dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲", "見せ方"), (k, *v, look)))   # 直近の動画と同じ作り（#452・#453）

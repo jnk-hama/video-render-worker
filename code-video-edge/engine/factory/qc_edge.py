@@ -73,7 +73,9 @@ if "voice_over_bed_db" in TL["loudness"]:   # 語りの時：声と背景の差�
     R["声と背景の差"] = {"ok": TL["loudness"]["voice_over_bed_db"] >= 9, "dB": TL["loudness"]["voice_over_bed_db"]}
 if tx.get("credit") is not None:   # #308 VOICEVOX の声の時だけ。クレジット「VOICEVOX:話者名」が出ているか
     R["VOICEVOXクレジット"] = {"ok": tx["credit"]["ok"], **{k: v for k, v in tx["credit"].items() if k != "ok"}}
-if TL.get("music_file"):   # 既製の曲（#386）：120BPM の格子が無い＝拍は測れない。切り替えは「カットは語りか言葉の頭」で見る native の時だけ通す（測らずに合格にしない）
+if TL.get("silent"):   # 声なし・曲の拍で切る動画（#454）：拍は使った曲から測り直してある（score_beat.py）。1.5コマ＝25ミリ秒。聞こえた拍が半分に満たなければ、測れていない＝不合格
+    R["拍の同期"] = {"ok": TL["beat_sync_worst_frames"] <= 1.5 and TL["beats_heard"] * 2 >= len(TL["beats"]), "ずれ（コマ・90%点）": TL["beat_sync_worst_frames"], "聞こえた拍": f"{TL['beats_heard']}/{len(TL['beats'])}"}
+elif TL.get("music_file"):   # 既製の曲（#386）：120BPM の格子が無い＝拍は測れない。切り替えは「カットは語りか言葉の頭」で見る native の時だけ通す（測らずに合格にしない）
     R["拍の同期"] = {"ok": bool(KN.get("native")) and "カットは語りか言葉の頭" in R, "既製の曲": TL["music_file"], "見方": "拍ではなく言葉の頭で切る（native）"}
 else:
     R["拍の同期"] = {"ok": TL["beat_sync_worst_frames"] <= 1.0, "最大のずれ（フレーム）": TL["beat_sync_worst_frames"], "休符": [b["b"] for b in TL["beats"] if b.get("rest")]}

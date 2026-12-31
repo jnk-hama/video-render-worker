@@ -43,9 +43,9 @@ for m in A.get("music", []):   # 既製の曲（jmas #386 #393：商品ごとに
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-i", raw, "-vn", "-c:a", "aac", "-b:a", "192k", f"{md}/{m['file']}"], check=True)
     json.dump(m["meta"], open(os.path.join(md, m["file"].rsplit(".", 1)[0] + ".json"), "w"), ensure_ascii=False, indent=1)
 sys.path.insert(0, "factory"); import prep
-for i, line in enumerate(A["lines"]):
+for i, line in enumerate(A.get("lines", [])):
     prep.vv_synth(line, f"{vdir}/line{i}.mp3")
-print("画像", len(A["asp_images"]), "枚・映像", len(A.get("videos", [])), "本・声", len(A["lines"]), "行")
+print("画像", len(A["asp_images"]), "枚・映像", len(A.get("videos", [])), "本・声", len(A.get("lines", [])), "行")
 PY
 # 写真の奥行き（jmas #343・#377）：assets.json に "depth": true がある商品だけ。モデルは Depth Anything V2 Small（Apache-2.0＝商用可）。版は depth.py が固定。
 #   取り寄せの仕組み（jmas-ai-os の motion-sample-fetch）と同じ版の torch・transformers を入れる（版が違うと奥行きが変わり、絵が黙って変わる）

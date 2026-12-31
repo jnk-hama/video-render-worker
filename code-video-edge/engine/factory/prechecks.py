@@ -112,11 +112,13 @@ def counts(P):
     word = lambda b: re.sub(r"<[^>]+>", "", "\n".join(v for k, v in b.items() if isinstance(v, str) and k not in ("voice", "source", "kind")))
     said = lambda tx: {int(x) for x in re.findall(r"(\d+) ?(?:色|柄|COLORS)", tx)}
     SH = (P.get("kinetic") or {}).get("shots", []); whole = "\n".join(map(word, P["beats"]))
-    see = [("番号の札", len({str(s["tag"]["n"]) for s in SH if str((s.get("tag") or {}).get("n", "")).isdigit()}), whole)]
+    num = {str(n) for s in SH for n in [(s.get("tag") or {}).get("n", "")] + [x.get("n", "") for x in (s.get("lay") or {}).get("items", [])] if str(n).isdigit()}   # 1つずつの札と、並べた写真の番号を合わせて数える
+    see = [("番号の札", len(num), whole)]
     for s in SH:
         it = (s.get("lay") or {}).get("items", [])
-        see.append((s["id"], len(it), whole if any(x.get("n") for x in it) else "\n".join(word(b) for b in P["beats"] if s.get("says") and s["says"] in b.get("say", ""))))
-    see = [x for x in see if x[1] > 2 and said(x[2])]
+        if any(x.get("n") for x in it): continue
+        see.append((s["id"], len(it), "\n".join(word(b) for b in P["beats"] if s.get("says") and s["says"] in b.get("say", ""))))
+    see = [x for x in see if x[1] > 2 and said(x[2]) and (x[0] == "番号の札" or len(num) not in said(x[2]))]   # 番号で全部を1つずつ見せる動画なら、予告に4枚だけ並べてよい（#454）
     bad = [f"{i}：言った数 {sorted(said(tx))}・見せた数 {g}" for i, g, tx in see if g not in said(tx) and not re.search("一部|ほか", tx)]
     return {"ok": not bad, "数が違う": bad, "見た並び": len(see)}
 
@@ -127,7 +129,7 @@ def variety(P, rows):
     K = P["product_key"]; me = next((r for r in rows if r["key"] == K), None)
     if not me: return {"ok": False, "行が無い": f"patterns.csv に {K} の行を足す"}
     old = rows[:rows.index(me)]; song = ((P.get("score") or {}).get("music") or {}).get("file"); bad = []
-    look = "明朝" if (P.get("kinetic") or {}).get("look") == "serif" else "語りの字幕"
+    look = {"serif": "明朝", "sans": "ゴシックの札"}.get((P.get("kinetic") or {}).get("look"), "語りの字幕")
     if me["見せ方"] != look: bad.append(f"表の見せ方 {me['見せ方']} と設計書の {look} が違う")
     if look == "明朝" and old and old[-1]["見せ方"] == "明朝": bad.append("無地に細い明朝が2本続く（2本に1本まで）")
     if me["終わり"] == "問い" and "問い" in [r["終わり"] for r in old[-2:]]: bad.append("最後の問いかけは3本に1本まで")
