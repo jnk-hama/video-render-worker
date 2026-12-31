@@ -127,10 +127,15 @@ def variety(P, rows):
     K = P["product_key"]; me = next((r for r in rows if r["key"] == K), None)
     if not me: return {"ok": False, "行が無い": f"patterns.csv に {K} の行を足す"}
     old = rows[:rows.index(me)]; song = ((P.get("score") or {}).get("music") or {}).get("file"); bad = []
+    look = "明朝" if (P.get("kinetic") or {}).get("look") == "serif" else "語りの字幕"
+    if me["見せ方"] != look: bad.append(f"表の見せ方 {me['見せ方']} と設計書の {look} が違う")
+    if look == "明朝" and old and old[-1]["見せ方"] == "明朝": bad.append("無地に細い明朝が2本続く（2本に1本まで）")
+    if me["終わり"] == "問い" and "問い" in [r["終わり"] for r in old[-2:]]: bad.append("最後の問いかけは3本に1本まで")
+    if any(b.get("rating") for b in P["beats"]) != (me["構成"] == "証拠から"): bad.append("評価の場面は、評価を売り文句にする時（構成「証拠から」）だけ・その時は必ず")
     if me["曲"] != song: bad.append(f"表の曲 {me['曲']} と設計書の曲 {song} が違う")
     for k, n in (("構成", 3), ("曲", 3)):
         if me[k] in [r[k] for r in old[-n:]]: bad.append(f"{k}「{me[k]}」は直近{n}本で使った")
-    for k in ("始まり", "証拠", "終わり"):
+    for k in ("始まり", "証拠"):
         if len(old) > 1 and {r[k] for r in old[-2:]} == {me[k]}: bad.append(f"{k}「{me[k]}」が3本続く")
     return {"ok": not bad, "同じ": bad, "比べた本数": len(old)}
 

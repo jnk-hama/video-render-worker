@@ -44,11 +44,15 @@ case("5色と言って4枚", lambda: q.counts(edit(lambda p, s, b: s[2].update(l
 case("番号の札が1つ足りない", lambda: q.counts(tags(5, (3,))), "番号の札"); case("番号の札がそろう", lambda: q.counts(tags(5)), "", True)
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)
 case("キッチンの頭が写真", lambda: q.opening(edit(lambda p, s, b: s[0].update(plate={"img": "a.png"}))), "a")
-row = lambda k, v: dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲"), (k, *v)))   # 直近の動画と同じ作り（#452）
-PV = edit(lambda p, s, b: p.update(score={"music": {"file": "m"}})); OLD = [row("p1", "abcdx"), row("p2", "efghy"), row("p3", "ijklz")]
-case("構成が変わっている", lambda: q.variety(PV, OLD + [row("yt-test", "nabcm")]), "", True)
+row = lambda k, v, look="語りの字幕": dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲", "見せ方"), (k, *v, look)))   # 直近の動画と同じ作り（#452・#453）
+PV = edit(lambda p, s, b: p.update(score={"music": {"file": "m"}})); OLD = [row("p1", "abcdx"), row("p2", "efghy"), row("p3", "ijklz")]; ME = row("yt-test", "nabcm"); QA = lambda *e: [row(f"p{i}", (f"{i}", f"{i}", f"{i}", x, f"{i}")) for i, x in enumerate(e)]
+SERIF = edit(lambda p, s, b: (p.update(score={"music": {"file": "m"}}), p["kinetic"].update(look="serif"))); RATE = edit(lambda p, s, b: (p.update(score={"music": {"file": "m"}}), b[1].update(rating="4.6")))
+case("構成が変わっている", lambda: q.variety(PV, OLD + [ME]), "", True); case("表に行が無い", lambda: q.variety(PV, OLD), "行が無い")
 case("構成が3本前と同じ", lambda: q.variety(PV, OLD + [row("yt-test", "aopqm")]), "構成「a」"); case("曲が3本前と同じ", lambda: q.variety(edit(lambda p, s, b: p.update(score={"music": {"file": "x"}})), OLD + [row("yt-test", "nopqx")]), "曲「x」")
-case("終わり方が3本続く", lambda: q.variety(PV, [row("p1", "abc問x"), row("p2", "efg問y"), row("yt-test", "nop問m")]), "終わり「問」"); case("表に行が無い", lambda: q.variety(PV, OLD), "行が無い")
+case("始まりが3本続く", lambda: q.variety(PV, [row("p1", "a困cdx"), row("p2", "e困ghy"), row("yt-test", "n困pqm")]), "始まり「困」")
+case("問いかけが2本前にもある", lambda: q.variety(PV, QA("問い", "答え") + [row("yt-test", ("n", "o", "p", "問い", "m"))]), "問いかけは3本に1本"); case("問いかけが3本ぶり", lambda: q.variety(PV, QA("問い", "答え", "注意") + [row("yt-test", ("n", "o", "p", "問い", "m"))]), "", True)
+case("明朝が2本続く", lambda: q.variety(SERIF, [row("p1", "abcdx", "明朝"), row("yt-test", "nopqm", "明朝")]), "明朝が2本"); case("明朝が1本おき", lambda: q.variety(SERIF, OLD + [row("yt-test", "nopqm", "明朝")]), "", True)
+case("売り文句でないのに評価", lambda: q.variety(RATE, OLD + [ME]), "評価の場面"); case("評価が売り文句", lambda: q.variety(RATE, OLD + [row("yt-test", ("証拠から", "a", "b", "c", "m"))]), "", True)
 with tempfile.TemporaryDirectory() as d:
     im = np.random.default_rng(1).integers(40, 160, (200, 200, 3), dtype=np.uint8); Image.fromarray(im).save(f"{d}/a.png"); case("ふちの無い写真", lambda: q.rims(P, d), "", True)
     for side, cutx in (("上", np.s_[:4]), ("下", np.s_[-4:]), ("左", np.s_[:, :4]), ("右", np.s_[:, -4:])):
