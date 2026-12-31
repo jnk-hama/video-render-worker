@@ -1,0 +1,103 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。商品は販売ページの実物の写真だけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_ltbeige.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_bkbk.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_das.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_gre.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_01_r.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_ltgray.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_09_r.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_03.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_navy.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_lgre.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_furgybe.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_leocha.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_ldas.jpg",
+  "https://image.rakuten.co.jp/vitafelice/cabinet/bag18/vinb-9r010z_leogbe.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ナイロンバッグは、安っぽく見えないか、気になる。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "でも、モチテは、ほんがわ。金具は、ゴールド。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "小さめなのに、ペットボトルも、本も、お財布も、入ります。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "重さは、約、にひゃくはちじゅうグラム。ポケットは、いつつ。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "水をはじく、加工つき。肩にも、かけられます。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "評価は、4.6。気にしていた人も、きれいめ感がありますし、何より軽くて楽、と。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "色は、ぜんぶで、じゅういっしょく。あなたは、何番が好き？",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "06b52da50a01_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+   "meta": {
+    "q": "acoustic guitar upbeat",
+    "slug": "06b52da50a01_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Jesse Keller",
+    "title": "Lucky Acoustic",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1540859",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1540859&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Lucky Acoustic\" by Jesse Keller is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 202000,
+    "fetched_at": "2026-12-04T12:05:38Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
