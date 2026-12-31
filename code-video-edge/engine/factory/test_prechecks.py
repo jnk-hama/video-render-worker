@@ -39,7 +39,7 @@ case("正しい設計書：カット", lambda: cut(P, "カットは語りか言�
 case("正しい設計書：事実", lambda: fact(P), "", True); case("正しい設計書：数", lambda: q.counts(P), "", True); case("正しい設計書：最初の1コマ", lambda: q.opening(P), "", True)
 case("カットが言葉の途中", lambda: cut(edit(lambda p, s, b: s[1].update(at=1.5)), "カットは語りか言葉の頭"), "1.5")
 case("映る物と語りが違う", lambda: cut(edit(lambda p, s, b: s[1].update(says="布製")), "絵と語りの組"), "布製")
-case("根拠に無い数字", lambda: fact(edit(lambda p, s, b: b[0].update(sub="約290g"))), "290"); case("数字の一部だけ同じ（28 と 280）", lambda: fact(edit(lambda p, s, b: b[0].update(sub="約28g"))), "28"); case("出典の番号と同じ数字", lambda: fact(edit(lambda p, s, b: b[0].update(sub="2つ"))), "2つ"); case("無い出典の番号", lambda: fact(edit(lambda p, s, b: b[0].update(source="F9"))), "F9")
+case("根拠に無い数字", lambda: fact(edit(lambda p, s, b: b[0].update(sub="約290g"))), "290"); case("数字の一部だけ同じ（28 と 280）", lambda: fact(edit(lambda p, s, b: b[0].update(sub="約28g"))), "28"); case("出典の番号と同じ数字", lambda: fact(edit(lambda p, s, b: b[0].update(sub="2つ"))), "2つ"); case("寸法線に根拠に無い数字", lambda: fact(edit(lambda p, s, b: s[1].update(dim=[{"n": 39}]))), "寸法線の 39"); case("無い出典の番号", lambda: fact(edit(lambda p, s, b: b[0].update(source="F9"))), "F9")
 case("5色と言って4枚", lambda: q.counts(edit(lambda p, s, b: s[2].update(lay=lay(4, True)))), "見せた数 4"); case("5色と言って4枚（番号なし）", lambda: q.counts(edit(lambda p, s, b: s[2].update(lay=lay(4, False)))), "見せた数 4")
 case("番号の札が1つ足りない", lambda: q.counts(tags(5, (3,))), "番号の札"); case("番号の札がそろう", lambda: q.counts(tags(5)), "", True)
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)

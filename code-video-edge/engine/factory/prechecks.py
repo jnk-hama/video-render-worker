@@ -42,6 +42,8 @@ def facts(P, FA):
         for s in strings(b, ("kind", "source", "voice", "x", "y", "at", "to")):
             for n in num(s):
                 if n not in have: miss_num.append(f'{b["kind"]}「{s[:16]}」の {n}')
+    for h in (P.get("kinetic") or {}).get("shots", []):   # 寸法線（dim）の数字も画面に出る（#451）
+        miss_num += [f'{h["id"]} の寸法線の {m["n"]}' for m in h.get("dim", []) if str(m["n"]) not in have]
     return miss_id, miss_num
 
 

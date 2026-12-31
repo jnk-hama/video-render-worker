@@ -36,6 +36,7 @@
   .t.tag { left:180px; width:720px; text-align:center; font:400 60px/1.2 "Noto Serif JP"; letter-spacing:.08em; text-shadow:0 2px 26px rgba(16,10,6,.5), 0 1px 4px rgba(16,10,6,.35); }
   .t.tag i { display:block; font:400 210px/1 "Noto Serif JP"; letter-spacing:0; margin-bottom:10px; }
   .t.num { font:400 66px/1 "Noto Serif JP"; width:120px; margin-left:-60px; text-align:center; text-shadow:0 1px 14px rgba(16,10,6,.45); }
+  .t.dimn { width:600px; text-align:center; font:400 104px/1.2 "Noto Serif JP"; letter-spacing:0; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 2px 22px rgba(16,10,6,.6), 0 1px 4px rgba(16,10,6,.45); } .t.dimn small { font-size:.46em; letter-spacing:.04em; margin:0 .08em; }
   body.serif .t.ink { color:#1E1A17; text-shadow:0 0 22px rgba(255,255,255,.55); }
   body.serif .rvw { background:rgba(26,21,18,.78); }
   body.serif .rvw .rvt { font:500 54px/1.45 "Noto Serif JP"; letter-spacing:.02em; }   /* 引用が一番効く字＝大きく・rv.full で最初から全文 */
@@ -276,7 +277,7 @@ U.push(() => { if (READYGL && !window.__nogl) frame(T()); });
 
 // ---------- 字幕（語りの1行ごと・その場面の sub）：言葉の頭で下から少し浮いて現れる（0.35秒・行き過ぎなし） ----------
 const SUBS = [];
-TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return; if (b && !b.sub && SH.some((s) => s.tag && COPY[v.scene] && (s.at || ["t0", TL.voice[0].scene])[1] === v.scene)) return;   // 番号（tag）を出す場面は字幕の代わりに番号
+TL.voice.forEach((v, i) => { const b = COPY[v.scene]; if (b && b.review && !b.sub) return; if (b && !b.sub && SH.some((s) => (s.tag && (s.at || ["t0", TL.voice[0].scene])[1] === v.scene) || (s.dim || []).some((m) => m.at && R(m.at) >= v.start - 0.2 && R(m.at) < v.start + v.len + 0.3))) return;   // 番号（tag）と寸法線（dim）を出す場面は、字幕の代わりにそれ
   if (!b || !b.sub) throw new Error(`字幕：場面 ${v.scene} に sub が無い`);
   const sc = TL.scenes.find((x) => x.id === v.scene), zn = i + 1 < TL.voice.length ? TL.voice[i + 1].start - 0.05 : TL.end + 1;
   const a = b.at ? R(b.at) : Math.max(0, v.start - 0.05), z = b.to ? R(b.to) : sc && i + 1 < TL.voice.length ? Math.min(zn, sc.t1) : zn;   // b.to＝字を途中で消す時刻（次の絵が明るくて白い字が読めない時）
@@ -307,6 +308,15 @@ for (const s of SH) for (const m of s.mark || []) { if (s.lay || !(m.pts && m.pt
   const a = m.at ? R(m.at) : s.a + s.h + 0.05, z = s.z - (s.nx ? s.nx.h : 0);
   U.push(() => { const t = T(), on = READYGL && t >= a && t < z; v.style.visibility = on ? "visible" : "hidden"; if (!on) return; const f = toScreen(s, t);
     q.setAttribute("d", "M" + m.pts.map((o) => f(o).map((x) => x.toFixed(2)).join(" ")).join("L") + (m.open ? "" : "Z")); q.setAttribute("stroke-dashoffset", (1 - E.inOutCubic(clamp((t - a) / (m.dur || 0.45)))).toFixed(4)); }); }
+// ---------- 寸法線（カットの dim[{a, b（元の写真の画素・線の両端）, i（並べる場面なら何番目の写真か）, n（数字）, pre, unit, lx, ly（字を線の真ん中からずらす画面の px）, off（線を横へ離す px）, at, dur, ink, fs}]）：実物の写真の上を、端から端まで線が伸び、数字が線と一緒に増えて止まる（#451）。
+//   端の短い棒で「どこからどこまで」を示す。数字と測る場所は販売ページの寸法図のとおり。線は商品と一緒に動く。並べる場面の写真の画素は、置いた位置に直してから画面へ
+for (const s of SH) for (const m of s.dim || []) { const it = s.lay ? s.lay.items[m.i || 0] : null, pt = (o) => it ? [it.x - it.w / 2 + (o[0] - it.box[0]) * it.w / it.box[2], it.y - it.w * it.box[3] / it.box[2] / 2 + (o[1] - it.box[1]) * it.w / it.box[2]] : o;
+  const v = document.createElementNS(SK.NS, "svg"), q = document.createElementNS(SK.NS, "path"); Object.entries({ width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: `position:absolute;left:0;top:0;visibility:hidden;${m.ink ? "" : "filter:drop-shadow(0 0 5px rgba(16,10,6,.55))"}` }).forEach(([k, x]) => v.setAttribute(k, x));
+  Object.entries({ fill: "none", stroke: m.ink ? "#2A2622" : "#fff", "stroke-width": 5, "stroke-linecap": "butt" }).forEach(([k, x]) => q.setAttribute(k, x)); v.appendChild(q); $("ui").appendChild(v);
+  const e = el("div", { class: `t dimn${m.ink ? " ink" : ""}`, style: `font-size:${m.fs || 104}px` }, `<small>${m.pre || ""}</small><span></span><small>${m.unit || "cm"}</small>`, $("ui")), num = e.querySelector("span"), a = m.at ? R(m.at) : s.a + s.h + 0.05, z = s.z - (s.nx ? s.nx.h : 0);
+  U.push(() => { const t = T(), on = READYGL && t >= a && t < z; v.style.visibility = e.style.visibility = on ? "visible" : "hidden"; if (!on) return; const f = toScreen(s, t), A = f(pt(m.a)), B = f(pt(m.b)), L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, o = m.off || 0, k = E.inOutCubic(clamp((t - a) / (m.dur || 0.6)));
+    const P = (d, r) => `${(A[0] + ux * d - uy * (o + r)).toFixed(2)} ${(A[1] + uy * d + ux * (o + r)).toFixed(2)}`, d = L * k; q.setAttribute("d", `M${P(0, -24)}L${P(0, 24)}M${P(0, 0)}L${P(d, 0)}M${P(d, -24)}L${P(d, 24)}`);
+    num.textContent = String(Math.round(m.n * k)); e.style.left = `${((A[0] + B[0]) / 2 - uy * o + (m.lx || 0) - 300).toFixed(2)}px`; e.style.top = `${((A[1] + B[1]) / 2 + ux * o + (m.ly || 0) - (m.fs || 104) * 0.6).toFixed(2)}px`; e.style.opacity = clamp((t - a) / 0.12).toFixed(3); }); }
 // 写真の切り取りの外へ何px 出るか（出た分は端の画素が横に伸びて筋になる・トート 2026-12-26）。描く前の precheck が読む
 window.__edges = () => SH.filter((s) => !s.lay).map((s) => { const c = PL[s.id].c; let m = 0; for (let i = 0; i <= 8; i++) { const f = affine(s, s.a + (s.z - s.a) * i / 8), k = Math.hypot(f.M0[0] * c.w, f.M1[0] * c.h) / W;
   for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const q = [f.M0, f.M1].map((M) => M[0] * x + M[1] * y + M[2]); q.forEach((v, j) => { m = Math.max(m, (f.lo[j] - v) * (j ? c.h : c.w) / k, (v - f.hi[j]) * (j ? c.h : c.w) / k); }); } } return [s.id, Math.round(m)]; });
