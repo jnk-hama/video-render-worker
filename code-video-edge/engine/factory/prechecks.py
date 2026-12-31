@@ -106,6 +106,21 @@ def rims(P, imgdir):
     return {"ok": not bad, "ふち": bad, "見た写真": n}
 
 
+def counts(P):
+    """「11色」と言う動画で並べる写真（lay）と番号の札（tag.n）の数が、言った数と同じか。11色と言って9枚だった（12/31 ナイロントート・審査役が見つけた）。
+    番号を付けた物は動画全体の「◯色」と、番号の無い並びはその場面の「◯色」とだけ比べる。一部だけ見せる時は、画面に「一部」か「ほか」と書く"""
+    word = lambda b: re.sub(r"<[^>]+>", "", "\n".join(v for k, v in b.items() if isinstance(v, str) and k not in ("voice", "source", "kind")))
+    said = lambda tx: {int(x) for x in re.findall(r"(\d+) ?(?:色|柄|COLORS)", tx)}
+    SH = (P.get("kinetic") or {}).get("shots", []); whole = "\n".join(map(word, P["beats"]))
+    see = [("番号の札", len({str(s["tag"]["n"]) for s in SH if str((s.get("tag") or {}).get("n", "")).isdigit()}), whole)]
+    for s in SH:
+        it = (s.get("lay") or {}).get("items", [])
+        see.append((s["id"], len(it), whole if any(x.get("n") for x in it) else "\n".join(word(b) for b in P["beats"] if s.get("says") and s["says"] in b.get("say", ""))))
+    see = [x for x in see if x[1] > 2 and said(x[2])]
+    bad = [f"{i}：言った数 {sorted(said(tx))}・見せた数 {g}" for i, g, tx in see if g not in said(tx) and not re.search("一部|ほか", tx)]
+    return {"ok": not bad, "数が違う": bad, "見た並び": len(see)}
+
+
 def opening(P):
     """キッチン（product_key が yt-）の最初の1カットは実写の映像（plate.seq）。伸びた台所の動画16本は全部動きから始まり、うちの5本は全部止まった写真から始まっていた（#442・12/29）。服は写真だけの型もあるので見ない"""
     s = P["kinetic"]["shots"][0]
@@ -119,6 +134,7 @@ if __name__ == "__main__":
         C, R = cuts(P, TL); mi, mn = facts(P, FA)
         R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
         R["並べる写真の白いふち"] = rims(P, os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "../img"))
+        R["言った数と並べた数"] = counts(P)
         if P["product_key"].startswith("yt-"): R["最初の1コマから動く"] = opening(P)
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
     for k, v in R.items(): print("ok" if v["ok"] else "NG", k, "" if v["ok"] else json.dumps({a: b for a, b in v.items() if a != "ok"}, ensure_ascii=False))
