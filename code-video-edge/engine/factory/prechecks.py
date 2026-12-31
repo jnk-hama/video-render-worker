@@ -2,7 +2,7 @@
 # 描かずに数秒で分かる点検。本番の点検（qc_edge.py）と描画前の precheck.sh が同じ関数を使う＝決まりを2か所に書かない。
 #   なぜ：12/23 に「絵と語りの組」の読点1つの違いのために、Actions の約105分をむだにした（DECISIONS #413）
 #   単独で：python3 factory/prechecks.py <product.json> <timing.json> <facts.json>   1つでも落ちたら exit 1
-import hashlib, json, os, re, subprocess, sys
+import csv, hashlib, json, os, re, subprocess, sys
 
 
 def cuts(PJ, TL):
@@ -121,6 +121,20 @@ def counts(P):
     return {"ok": not bad, "数が違う": bad, "見た並び": len(see)}
 
 
+def variety(P, rows):
+    """直近の動画と同じ作りになっていないか（オーナー 12/31「毎回同じような構成では視聴者も飽きる」・#452）。rows＝docs/growth/patterns.csv（古い順）。この商品の行を先に足しておく。
+    なぜ機械で見るか：「前の動画と変える」（#302）は文章の決まりだけで、13本続けて最後から2つ目あたりが評価とレビュー、7本続けて最後が問いかけになった"""
+    K = P["product_key"]; me = next((r for r in rows if r["key"] == K), None)
+    if not me: return {"ok": False, "行が無い": f"patterns.csv に {K} の行を足す"}
+    old = rows[:rows.index(me)]; song = ((P.get("score") or {}).get("music") or {}).get("file"); bad = []
+    if me["曲"] != song: bad.append(f"表の曲 {me['曲']} と設計書の曲 {song} が違う")
+    for k, n in (("構成", 3), ("曲", 3)):
+        if me[k] in [r[k] for r in old[-n:]]: bad.append(f"{k}「{me[k]}」は直近{n}本で使った")
+    for k in ("始まり", "証拠", "終わり"):
+        if len(old) > 1 and {r[k] for r in old[-2:]} == {me[k]}: bad.append(f"{k}「{me[k]}」が3本続く")
+    return {"ok": not bad, "同じ": bad, "比べた本数": len(old)}
+
+
 def opening(P):
     """キッチン（product_key が yt-）の最初の1カットは実写の映像（plate.seq）。伸びた台所の動画16本は全部動きから始まり、うちの5本は全部止まった写真から始まっていた（#442・12/29）。服は写真だけの型もあるので見ない"""
     s = P["kinetic"]["shots"][0]
@@ -135,6 +149,7 @@ if __name__ == "__main__":
         R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
         R["並べる写真の白いふち"] = rims(P, os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "../img"))
         R["言った数と並べた数"] = counts(P)
+        with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])), "../../../../docs/growth/patterns.csv"), encoding="utf-8") as f: R["構成が続いていない"] = variety(P, list(csv.DictReader(f)))
         if P["product_key"].startswith("yt-"): R["最初の1コマから動く"] = opening(P)
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
     for k, v in R.items(): print("ok" if v["ok"] else "NG", k, "" if v["ok"] else json.dumps({a: b for a, b in v.items() if a != "ok"}, ensure_ascii=False))

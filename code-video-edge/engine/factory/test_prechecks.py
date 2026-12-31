@@ -44,6 +44,11 @@ case("5色と言って4枚", lambda: q.counts(edit(lambda p, s, b: s[2].update(l
 case("番号の札が1つ足りない", lambda: q.counts(tags(5, (3,))), "番号の札"); case("番号の札がそろう", lambda: q.counts(tags(5)), "", True)
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)
 case("キッチンの頭が写真", lambda: q.opening(edit(lambda p, s, b: s[0].update(plate={"img": "a.png"}))), "a")
+row = lambda k, v: dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲"), (k, *v)))   # 直近の動画と同じ作り（#452）
+PV = edit(lambda p, s, b: p.update(score={"music": {"file": "m"}})); OLD = [row("p1", "abcdx"), row("p2", "efghy"), row("p3", "ijklz")]
+case("構成が変わっている", lambda: q.variety(PV, OLD + [row("yt-test", "nabcm")]), "", True)
+case("構成が3本前と同じ", lambda: q.variety(PV, OLD + [row("yt-test", "aopqm")]), "構成「a」"); case("曲が3本前と同じ", lambda: q.variety(edit(lambda p, s, b: p.update(score={"music": {"file": "x"}})), OLD + [row("yt-test", "nopqx")]), "曲「x」")
+case("終わり方が3本続く", lambda: q.variety(PV, [row("p1", "abc問x"), row("p2", "efg問y"), row("yt-test", "nop問m")]), "終わり「問」"); case("表に行が無い", lambda: q.variety(PV, OLD), "行が無い")
 with tempfile.TemporaryDirectory() as d:
     im = np.random.default_rng(1).integers(40, 160, (200, 200, 3), dtype=np.uint8); Image.fromarray(im).save(f"{d}/a.png"); case("ふちの無い写真", lambda: q.rims(P, d), "", True)
     for side, cutx in (("上", np.s_[:4]), ("下", np.s_[-4:]), ("左", np.s_[:, :4]), ("右", np.s_[:, -4:])):
