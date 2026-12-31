@@ -1,7 +1,7 @@
 {
- "_comment": "素材の取り方（edge-video.yml）。見せ方 look:serif：商品は販売ページの実物の写真だけ（奥行きは使わない）。実行時に取り、ここには置かない",
+ "_comment": "素材の取り方（edge-video.yml）。声なし・曲の拍で切る（score.beat・#454）。商品は販売ページの実物の写真だけ。実行時に取り、ここには置かない",
  "asp_images": [
-  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick3.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817022a02.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick10.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick11.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick12.jpg",
@@ -14,85 +14,27 @@
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817024a02.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/67817025a02.jpg",
   "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817021a02.jpg",
-  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817022a02.jpg",
-  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817023a02.jpg"
- ],
- "lines": [
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "贈り物に、迷ったら。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "カシミヤ、ひゃくパーセントの、大判ストール。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "巻く。垂らす。羽織る。",
-   "speed": 1.15,
-   "pause": 0.5
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "イニシャルを、ひともじ、ししゅうで入れられます。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "ピンク、モカ、イエロー、エメラルド、ボルドー。全部で、にじゅっしょく。",
-   "speed": 1.15,
-   "pause": 0.2
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "ひょうかは、よんてん、ろく、に。レビューには、大きいので、巻き方いろいろ楽しめます、の声。",
-   "speed": 1.2,
-   "pause": 0.1
-  },
-  {
-   "engine": "voicevox",
-   "speaker": "WhiteCUL",
-   "style": "ノーマル",
-   "text": "贈るなら、何色か、コメントで、教えてね。リンクは、プロフィールから。",
-   "speed": 1.2,
-   "pause": 0.1
-  }
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/25aw/6781700_img/67817023a02.jpg",
+  "https://image.rakuten.co.jp/islandstyle-kawabe/cabinet/imc/26aw/6781700_img/flick19.jpg"
  ],
  "music": [
   {
-   "file": "3d4fe7a00bc6_2.m4a",
-   "url": "https://prod-1.storage.jamendo.com/?trackid=693404&format=mp32",
+   "file": "d45e2f8dfd9d_2.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1761752&format=mp32",
    "meta": {
-    "q": "christmas",
-    "slug": "3d4fe7a00bc6_2",
+    "q": "upbeat happy",
+    "slug": "d45e2f8dfd9d_2",
     "license": "by",
     "attribution_required": true,
-    "creator": "Stellar Art Wars Free License",
-    "title": "Best Christmas Yet",
+    "creator": "Square a Saw",
+    "title": "A Little Of Hope",
     "license_url": "https://creativecommons.org/licenses/by/3.0/",
-    "foreign_landing_url": "https://www.jamendo.com/track/693404",
-    "url": "https://prod-1.storage.jamendo.com/?trackid=693404&format=mp32",
+    "foreign_landing_url": "https://www.jamendo.com/track/1761752",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1761752&format=mp32",
     "source": "jamendo",
-    "attribution": "\"Best Christmas Yet\" by Stellar Art Wars Free License is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
-    "duration": 205000,
-    "fetched_at": "2026-12-11T10:03:30Z"
+    "attribution": "\"A Little Of Hope\" by Square a Saw is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 139000,
+    "fetched_at": "2026-12-27T11:29:31Z"
    }
   }
  ],
