@@ -28,22 +28,20 @@ def cuts(PJ, TL):
 
 
 def facts(P, FA):
-    """(出典の無い id, 原文に無い数字)：画面の各文字の出典 id が facts.json にある／画面の数字がすべて facts.json の原文にある"""
-    ids = {c["id"] for c in FA["claims"]}; corpus = json.dumps(FA, ensure_ascii=False)
-    def strings(v):
-        if isinstance(v, str): yield v
-        elif isinstance(v, list):
-            for x in v: yield from strings(x)
-        elif isinstance(v, dict):
-            for k, x in v.items():
-                if k not in ("kind", "source"): yield from strings(x)
-    miss_id, miss_num = [], []
+    """(出典の無い id, 原文に無い数字)：画面の各文字の出典 id が facts.json にある／画面の数字がすべて facts.json の原文にある。
+    数字は1つまるごとで比べる（「28」を「280」や出典の番号 F28 で通さない・12/31 test_prechecks.py が見つけた穴）"""
+    ids = {c["id"] for c in FA["claims"]}; num = lambda s: re.findall(r"(?<!\d)0*(\d+(?:\.\d+)?)", re.sub(r"<[^>]+>", " ", s).replace(",", ""))    # 字の飾り（style）の数字は画面に出ない
+    def strings(v, skip):
+        if isinstance(v, (str, int, float)): yield str(v)
+        for k, x in (v.items() if isinstance(v, dict) else enumerate(v) if isinstance(v, list) else ()):
+            if k not in skip: yield from strings(x, skip)
+    have = {n for s in strings(FA, ("id",)) for n in num(s)}; miss_id, miss_num = [], []
     for b in P["beats"]:
         for i in [x.strip() for x in b.get("source", "").split(",") if x.strip()]:
             if i not in ids: miss_id.append(f'{b["kind"]}:{i}')
-        for s in strings(b):
-            for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"<[^>]+>", " ", s)):    # 字の飾り（style）の数字は画面に出ない
-                if n not in corpus: miss_num.append(f'{b["kind"]}「{s[:16]}」の {n}')
+        for s in strings(b, ("kind", "source", "voice", "x", "y", "at", "to")):
+            for n in num(s):
+                if n not in have: miss_num.append(f'{b["kind"]}「{s[:16]}」の {n}')
     return miss_id, miss_num
 
 

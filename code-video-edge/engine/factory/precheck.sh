@@ -16,6 +16,7 @@ PYTHONPATH="$PWD/$Y" python3 factory/yomi.py "$R/assets.json" "$P/voice" || ng "
 V=$(sed -n 's/^imageio-ffmpeg==//p' "${WORKER:-/home/user/video-render-worker}/constraints.txt"); [ -n "$V" ] || { echo "precheck NG：本番の ffmpeg の版が読めない"; exit 1; }
 [ -d ".ff/$V" ] || python3 -m pip install -q --disable-pip-version-check --no-deps --target ".ff/$V" "imageio-ffmpeg==$V" || { rm -rf ".ff/$V"; echo "precheck NG：ffmpeg $V を入れられない"; exit 1; }
 export FFMPEG=$(ls "$PWD/.ff/$V"/imageio_ffmpeg/binaries/ffmpeg-*)
+python3 factory/test_prechecks.py > "$O/self.log" 2>&1 || { grep -v "^ok" "$O/self.log"; echo "precheck NG：点検そのものが壊れている（わざと壊した物を見逃す）"; exit 1; }
 python3 factory/score_edge.py "$O" "$P/voice" "$J" > "$O/score.log" 2>&1 || { tail -5 "$O/score.log"; echo "precheck NG：時刻表が作れない"; exit 1; }
 export CHROME=${CHROME:-$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | tail -1)} TL=$O/timing.json PRODUCT=$J
 export PAGE=stage/$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['template'])" "$J").html WEBGL=$(python3 -c "import json,sys;print('1' if json.load(open(sys.argv[1])).get('webgl') else '')" "$J")
