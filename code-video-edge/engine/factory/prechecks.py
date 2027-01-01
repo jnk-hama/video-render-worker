@@ -123,6 +123,17 @@ def counts(P):
     return {"ok": not bad, "数が違う": bad, "見た並び": len(see)}
 
 
+def named(P):
+    """番号を付けて見せる物（3つ以上）は、店の色や柄の名前も1回は画面に出ているか（カットの tag.s か、並べた写真の s）。
+    なぜ：ニット帽（12/31）とナイロントート（1/1）は「何番が好き？」と聞くのに、何番が何色か書いていなかった＝気に入っても楽天で選べない（改善係 1/1・#454 の決まりを機械に）"""
+    got = {}
+    for s in (P.get("kinetic") or {}).get("shots", []):
+        for x in [s.get("tag") or {}] + (s.get("lay") or {}).get("items", []):
+            if str(x.get("n", "")).isdigit(): got[str(x["n"])] = got.get(str(x["n"]), False) or bool(re.sub(r"<[^>]+>|\s", "", x.get("s") or ""))
+    no = sorted((n for n, ok in got.items() if not ok), key=int)
+    return {"ok": len(got) < 3 or not no, "名前の無い番号": no, "番号の数": len(got)}
+
+
 def variety(P, rows):
     """直近の動画と同じ作りになっていないか（オーナー 12/31「毎回同じような構成では視聴者も飽きる」・#452）。rows＝docs/growth/patterns.csv（古い順）。この商品の行を先に足しておく。
     なぜ機械で見るか：「前の動画と変える」（#302）は文章の決まりだけで、13本続けて最後から2つ目あたりが評価とレビュー、7本続けて最後が問いかけになった"""
@@ -156,6 +167,7 @@ if __name__ == "__main__":
         R["事実（出典）"] = {"ok": not mi and not mn, "出典の無い id": mi, "原文に無い数字": mn}
         R["並べる写真の白いふち"] = rims(P, os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "../img"))
         R["言った数と並べた数"] = counts(P)
+        R["番号に店の名前がある"] = named(P)
         with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])), "../../../../docs/growth/patterns.csv"), encoding="utf-8") as f: R["構成が続いていない"] = variety(P, list(csv.DictReader(f)))
         if P["product_key"].startswith("yt-"): R["最初の1コマから動く"] = opening(P)
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")

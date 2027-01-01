@@ -44,6 +44,9 @@ case("5色と言って4枚", lambda: q.counts(edit(lambda p, s, b: s[2].update(l
 case("番号の札が1つ足りない", lambda: q.counts(tags(5, (3,))), "番号の札"); case("番号の札がそろう", lambda: q.counts(tags(5)), "", True)
 case("番号を札と並びに分けて5つ", lambda: q.counts(edit(lambda p, s, b: (s[1].update(tag={"n": "4"}), s[0].update(tag={"n": "5"}), s[2].update(lay=lay(3, True))))), "", True)
 case("全部は番号で見せて、予告は3枚", lambda: q.counts(edit(lambda p, s, b: (b[0].update(sub="全5色"), s[0].update(lay=lay(3, False)), s[2].update(lay=lay(5, True))))), "", True); case("番号が4つで、予告は3枚", lambda: q.counts(edit(lambda p, s, b: (b[0].update(sub="全5色"), s[0].update(lay=lay(3, False)), s[2].update(lay=lay(4, True))))), "見せた数 4")
+NM = lambda *names: edit(lambda p, s, b: s.__setitem__(slice(2, 3), [{"id": f"t{i}", "says": "いち", "tag": {"n": str(i + 1), "s": x}} for i, x in enumerate(names)]))
+case("番号に名前が無い", lambda: q.named(tags(5)), "'5'"); case("1つだけ名前が無い（字の飾りだけ）", lambda: q.named(NM("赤", "<b> </b>", "青")), "'2'"); case("番号に名前がある", lambda: q.named(NM("赤", "黒", "青")), "", True)
+case("並べた写真だけ番号・名前は前のカット", lambda: q.named(edit(lambda p, s, b: (s[0].update(tag={"n": "1", "s": "赤"}), s[1].update(tag={"n": "2", "s": "青"}), s[2].update(lay={"items": [{"n": 1}, {"n": 2}, {"n": 3}]})))), "'3'"); case("番号の無い並び", lambda: q.named(edit(lambda p, s, b: s[2].update(lay=lay(5, False)))), "", True)
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)
 case("キッチンの頭が写真", lambda: q.opening(edit(lambda p, s, b: s[0].update(plate={"img": "a.png"}))), "a")
 row = lambda k, v, look="語りの字幕": dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲", "見せ方"), (k, *v, look)))   # 直近の動画と同じ作り（#452・#453）
