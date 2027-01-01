@@ -47,6 +47,9 @@ case("全部は番号で見せて、予告は3枚", lambda: q.counts(edit(lambda
 NM = lambda *names: edit(lambda p, s, b: s.__setitem__(slice(2, 3), [{"id": f"t{i}", "says": "いち", "tag": {"n": str(i + 1), "s": x}} for i, x in enumerate(names)]))
 case("番号に名前が無い", lambda: q.named(tags(5)), "'5'"); case("1つだけ名前が無い（字の飾りだけ）", lambda: q.named(NM("赤", "<b> </b>", "青")), "'2'"); case("番号に名前がある", lambda: q.named(NM("赤", "黒", "青")), "", True)
 case("並べた写真だけ番号・名前は前のカット", lambda: q.named(edit(lambda p, s, b: (s[0].update(tag={"n": "1", "s": "赤"}), s[1].update(tag={"n": "2", "s": "青"}), s[2].update(lay={"items": [{"n": 1}, {"n": 2}, {"n": 3}]})))), "'3'"); case("番号の無い並び", lambda: q.named(edit(lambda p, s, b: s[2].update(lay=lay(5, False)))), "", True)
+SZ = lambda *ws: {"kinetic": {"shots": [{"id": f"c{i}", "plate": {"img": "a"}} if w is None else {"id": f"c{i}", "lay": {"items": [{"box": [0, 0, 9, 16], "x": 540, "y": 960, "w": w}]}} for i, w in enumerate(ws)]}}
+case("全部が画面いっぱい", lambda: q.size(SZ(None, None, None)), "", True); case("並べる場面が1つだけ小さい", lambda: q.size(SZ(None, None, None, None, 400)), "", True)
+case("小さい写真ばかり", lambda: q.size(SZ(None, 500, 500, 500)), "c1"); case("最初の1カットが小さい", lambda: q.size(SZ(600, *[None] * 9)), "31%"); case("写真のカットが無い", lambda: q.size(SZ()), "読めない")
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)
 case("キッチンの頭が写真", lambda: q.opening(edit(lambda p, s, b: s[0].update(plate={"img": "a.png"}))), "a")
 row = lambda k, v, look="語りの字幕": dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲", "見せ方"), (k, *v, look)))   # 直近の動画と同じ作り（#452・#453）

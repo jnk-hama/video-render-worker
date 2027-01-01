@@ -153,6 +153,24 @@ def variety(P, rows):
     return {"ok": not bad, "同じ": bad, "比べた本数": len(old)}
 
 
+def size(P, W=1080, H=1920, G=12):
+    """写真が画面に占める広さ。カットの平均が8割以上・最初の1カットは75%以上。
+    なぜ：白い地に小さく並べたデニム（1/2）は平均37%で、オーナーに「画面も小さかった」と言われた。字やアプリの部品をよけるうちに写真が縮んでいた（#457）。
+    手本にしたコート・ソファは100%"""
+    got = {}
+    for s in (P.get("kinetic") or {}).get("shots", []):
+        it = (s.get("lay") or {}).get("items", []); z = max((s.get("cam") or {}).get("z") or [1])
+        if not it:
+            if s.get("plate"): got[s["id"]] = 1.0
+            continue
+        R = [(W/2 + (i["x"] - W/2 - i["w"]/2)*z, H/2 + (i["y"] - H/2 - i["w"]*i["box"][3]/i["box"][2]/2)*z, W/2 + (i["x"] - W/2 + i["w"]/2)*z, H/2 + (i["y"] - H/2 + i["w"]*i["box"][3]/i["box"][2]/2)*z) for i in it]
+        pt = [(x, y) for x in range(G//2, W, G) for y in range(G//2, H, G)]
+        got[s["id"]] = sum(any(a <= x <= c and b <= y <= d for a, b, c, d in R) for x, y in pt) / len(pt)
+    if not got: return {"ok": False, "読めない": "写真のあるカットが1つも無い"}
+    av = sum(got.values()) / len(got); first = next(iter(got.values()))
+    return {"ok": av >= .8 and first >= .75, "平均": f"{av:.0%}", "最初": f"{first:.0%}", "小さいカット": {k: f"{v:.0%}" for k, v in got.items() if v < .6}, "直し方": "1枚を画面いっぱい（plate）にして、字を写真の上に置く。並べる場面は3つまで"}
+
+
 def opening(P):
     """キッチン（product_key が yt-）の最初の1カットは実写の映像（plate.seq）。伸びた台所の動画16本は全部動きから始まり、うちの5本は全部止まった写真から始まっていた（#442・12/29）。服は写真だけの型もあるので見ない"""
     s = P["kinetic"]["shots"][0]
@@ -168,6 +186,7 @@ if __name__ == "__main__":
         R["並べる写真の白いふち"] = rims(P, os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "../img"))
         R["言った数と並べた数"] = counts(P)
         R["番号に店の名前がある"] = named(P)
+        if P.get("template") == "lux": R["写真の大きさ"] = size(P)
         with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])), "../../../../docs/growth/patterns.csv"), encoding="utf-8") as f: R["構成が続いていない"] = variety(P, list(csv.DictReader(f)))
         if P["product_key"].startswith("yt-"): R["最初の1コマから動く"] = opening(P)
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
