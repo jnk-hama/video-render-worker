@@ -1,0 +1,97 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。商品は販売ページの実物の写真だけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-26.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-25.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-12.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-40.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-42.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-20.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-9.jpg",
+  "https://image.rakuten.co.jp/hhh-style/cabinet/50422/jp144-5.jpg"
+ ],
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "デニムの裾、いつも、切っていませんか？",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "これは、丈が、よっつ。ショート、レギュラー、トール、ちょうトール。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "身長、ひゃくよんじゅうはっセンチのスタッフは、ショート。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ひゃくろくじゅうはっセンチのスタッフは、ちょうトール。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "そのまま着用できるのが嬉しい、と、身長、ひゃくごじゅっセンチの人の声。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "冬は、裏起毛の、ごくだんタイプも。",
+   "speed": 1.2,
+   "pause": 0.12
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "切る前に、丈から、選べます。",
+   "speed": 1.2,
+   "pause": 0.12
+  }
+ ],
+ "music": [
+  {
+   "file": "d45e2f8dfd9d_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1761753&format=mp32",
+   "meta": {
+    "q": "upbeat happy",
+    "slug": "d45e2f8dfd9d_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Square a Saw",
+    "title": "Think About You",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1761753",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1761753&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Think About You\" by Square a Saw is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 176000,
+    "fetched_at": "2027-01-01T03:20:09Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}

@@ -1,0 +1,1283 @@
+{
+ "product_key": "hugu-4length-denim",
+ "template": "lux",
+ "name": "HUG.U 新感覚デニム",
+ "item_no": "hhh-style:10027488",
+ "genre": "fashion",
+ "card": {
+  "who": "デニムの裾を、いつも切っている人",
+  "pain": "店のデニムは長さが合わず、裾上げが要る",
+  "fact": "F2",
+  "sentence": "裾上げが面倒な人へ、148cmでも裾上げなしで着用できそうな、4つの丈から選べるデニム"
+ },
+ "target": {
+  "who": "デニムの裾",
+  "source": "レビュー「デニムは市販店で購入すると、大体裾詰めが必要なので」（F4）"
+ },
+ "prep": {
+  "voice": "voicevox:WhiteCUL",
+  "speed": 1.2
+ },
+ "beats": [
+  {
+   "kind": "S1",
+   "voice": "line0.mp3",
+   "say": "デニムの裾、いつも、切っていませんか？",
+   "source": "F1",
+   "y": 240,
+   "ink": true,
+   "sub": "デニムの裾<br>切っていませんか？"
+  },
+  {
+   "kind": "S2",
+   "voice": "line1.mp3",
+   "say": "これは、丈が、4つ。ショート、レギュラー、トール、超トール。",
+   "source": "F1"
+  },
+  {
+   "kind": "S3",
+   "voice": "line2.mp3",
+   "say": "身長、148センチのスタッフは、ショート。",
+   "source": "F2",
+   "at": [
+    "ev",
+    "s3a"
+   ],
+   "y": 1250,
+   "ink": true,
+   "sub": "<span style='font-size:39px;line-height:1.5'>「裾上げなしで着用できそうです。」</span><small>148cmのスタッフ（販売ページより）</small>"
+  },
+  {
+   "kind": "S4",
+   "voice": "line3.mp3",
+   "say": "168センチのスタッフは、超トール。",
+   "source": "F3",
+   "at": [
+    "ev",
+    "s4a"
+   ],
+   "y": 1250,
+   "ink": true,
+   "sub": "<span style='font-size:42px;line-height:1.5'>「足の甲にかかるくらいの丈感」</span><small>168cmのスタッフ（販売ページより）</small>"
+  },
+  {
+   "kind": "S5",
+   "voice": "line4.mp3",
+   "say": "そのまま着用できるのが嬉しい、と、身長、150センチの人の声。",
+   "source": "F4",
+   "review": {
+    "name": "購入者さん",
+    "meta": "30代・女性・身長150cm",
+    "date": "2026/05/12 投稿",
+    "stars": 5,
+    "text": "デニムは市販店で購入すると、大体裾詰めが必要なので、そのまま着用できるのが嬉しい。",
+    "src": "購入者のレビューより（楽天市場）",
+    "y": 330,
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "full": true
+   }
+  },
+  {
+   "kind": "S6",
+   "voice": "line5.mp3",
+   "say": "冬は、裏起毛の、極暖タイプも。",
+   "source": "F5",
+   "y": 250,
+   "ink": true,
+   "sub": "裏起毛の<br>極暖タイプも<em>レギュラー丈・トール丈</em>"
+  },
+  {
+   "kind": "S7",
+   "voice": "line6.mp3",
+   "say": "切る前に、丈から、選べます。",
+   "source": "F1",
+   "y": 860,
+   "sub": "切る前に<br>丈から選ぶ<em>HUG.U 新感覚デニム<br>商品は @jmasselect から</em><small>※写真は販売ページより。<br>価格・在庫・色はリンク先でご確認ください。</small>"
+  }
+ ],
+ "brand": {
+  "ground": null,
+  "accent": "#2F4A7A",
+  "accent_box": [
+   60,
+   170,
+   144,
+   220
+  ]
+ },
+ "affiliate_url": "https://hb.afl.rakuten.co.jp/hgc/g00s53cn.sdgff850.g00s53cn.sdgfg8c2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhhh-style%2Fjp144%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhhh-style%2Fi%2F10027488%2F&rafcid=wsc_i_is_9b3ed67a-9239-467c-8315-9a36173a599b",
+ "item_code": "hhh-style:10027488",
+ "post": {
+  "text": "デニムの裾を、いつも切っている人へ。\nHUG.Uの新感覚デニムは、ショート・レギュラー・トール・超トールの4つの丈から選べます。Mサイズの総丈は90.5〜109cmです。\n148cmのスタッフはショート丈、168cmのスタッフは超トール丈を選んでいます。\n裏起毛の極暖タイプは、レギュラー丈とトール丈です。ウエストのゴムは伸びが少ないと感じた人もいるので、サイズ表も見てください。",
+  "tags": [
+   "デニムパンツ",
+   "低身長",
+   "冬コーデ"
+  ]
+ },
+ "score": {
+  "scenes": [
+   [
+    "S1",
+    "line0.mp3",
+    2.5
+   ],
+   [
+    "S2",
+    "line1.mp3",
+    3.5
+   ],
+   [
+    "S3",
+    "line2.mp3",
+    4.0
+   ],
+   [
+    "S4",
+    "line3.mp3",
+    4.0
+   ],
+   [
+    "S5",
+    "line4.mp3",
+    4.5
+   ],
+   [
+    "S6",
+    "line5.mp3",
+    2.5
+   ],
+   [
+    "S7",
+    "line6.mp3",
+    3.0
+   ]
+  ],
+  "climax": [
+   "S2",
+   "チョウ"
+  ],
+  "music": {
+   "quiet": [],
+   "hush": [],
+   "file": "d45e2f8dfd9d_0.m4a",
+   "from": 0,
+   "bed_db": 18
+  },
+  "events": [
+   {
+    "id": "kitte",
+    "at": [
+     "cue",
+     "S1",
+     "キッテ"
+    ],
+    "what": "切って",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "sho",
+    "at": [
+     "cue",
+     "S2",
+     "ショオト"
+    ],
+    "what": "ショート",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "reg",
+    "at": [
+     "cue",
+     "S2",
+     "レギュ"
+    ],
+    "what": "レギュラー",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "tal",
+    "at": [
+     "cue",
+     "S2",
+     "トオル"
+    ],
+    "what": "トール",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "cho",
+    "at": [
+     "cue",
+     "S2",
+     "チョウ"
+    ],
+    "what": "超トール（山場・4つ揃う）",
+    "sfx": [
+     "impact",
+     0.5,
+     1.2
+    ]
+   },
+   {
+    "id": "s3a",
+    "at": [
+     "cue",
+     "S3",
+     "スタッ"
+    ],
+    "what": "2枚並べる"
+   },
+   {
+    "id": "s3b",
+    "at": [
+     "cue",
+     "S3",
+     "ショオト"
+    ],
+    "what": "ショート",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "s4b",
+    "at": [
+     "cue",
+     "S4",
+     "チョウ"
+    ],
+    "what": "超トール",
+    "sfx": [
+     "tick",
+     0.6
+    ]
+   },
+   {
+    "id": "s4a",
+    "at": [
+     "cue",
+     "S4",
+     "スタッ"
+    ],
+    "what": "2枚並べる"
+   },
+   {
+    "id": "koe",
+    "at": [
+     "cue",
+     "S5",
+     "シンチョ"
+    ],
+    "what": "声の人",
+    "sfx": [
+     "tick",
+     0.5
+    ]
+   },
+   {
+    "id": "w2",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w3",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w4",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w5",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w6",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "what": "ホイップ",
+    "sfx": [
+     "whoosh",
+     0.36,
+     300,
+     5200,
+     0.7
+    ]
+   },
+   {
+    "id": "w7",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "what": "締め",
+    "sfx": [
+     "shimmer",
+     1.0,
+     0.8
+    ]
+   }
+  ],
+  "sustain": []
+ },
+ "webgl": true,
+ "kinetic": {
+  "native": true,
+  "look": "serif",
+  "suby": 860,
+  "grade": {
+   "bloom": 0,
+   "grain": 0.02,
+   "vig": 0,
+   "bandH": 0.15
+  },
+  "shots": [
+   {
+    "id": "c0",
+    "says": "デニムの裾",
+    "why": "最初の1コマ＝表紙：裾と靴が画面の真ん中に大きく",
+    "cam": {
+     "z": [
+      1.0,
+      1.07
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a0.jpg",
+       "box": [
+        170,
+        395,
+        520,
+        435
+       ],
+       "x": 540,
+       "y": 975,
+       "w": 1080
+      }
+     ]
+    }
+   },
+   {
+    "id": "r0",
+    "says": "これは",
+    "why": "先に4つ全部を見せる（店の写真。152・157・162・166cm の人）",
+    "at": [
+     "t0",
+     "S2"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.035
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        0,
+        401,
+        160,
+        396
+       ],
+       "x": 150,
+       "y": 930.6,
+       "w": 250
+      },
+      {
+       "img": "a2.jpg",
+       "box": [
+        180,
+        389,
+        159,
+        408
+       ],
+       "x": 410,
+       "y": 919.2,
+       "w": 250
+      },
+      {
+       "img": "a2.jpg",
+       "box": [
+        361,
+        376,
+        158,
+        421
+       ],
+       "x": 670,
+       "y": 906.9,
+       "w": 250
+      },
+      {
+       "img": "a2.jpg",
+       "box": [
+        540,
+        365,
+        160,
+        432
+       ],
+       "x": 930,
+       "y": 902.5,
+       "w": 250
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">丈は、4つ</span><span style=\"display:block;font-size:40px;margin-top:16px;letter-spacing:.04em\">総丈 90.5〜109cm（Mサイズ）</span>",
+     "y": 250,
+     "ink": true
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "r1",
+    "says": "ショート",
+    "why": "言った丈を、足もとを同じ位置にして替える＝丈だけが伸びる",
+    "at": [
+     "ev",
+     "sho"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.01
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        0,
+        401,
+        160,
+        396
+       ],
+       "x": 540,
+       "y": 992.5,
+       "w": 360
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">丈は、4つ</span><span style=\"display:block;font-size:40px;margin-top:16px;letter-spacing:.04em\">総丈 90.5〜109cm（Mサイズ）</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "r2",
+    "says": "レギュラー",
+    "why": "言った丈を、足もとを同じ位置にして替える＝丈だけが伸びる",
+    "at": [
+     "ev",
+     "reg"
+    ],
+    "cam": {
+     "z": [
+      1.01,
+      1.02
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        180,
+        389,
+        159,
+        408
+       ],
+       "x": 540,
+       "y": 976.1,
+       "w": 360
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">丈は、4つ</span><span style=\"display:block;font-size:40px;margin-top:16px;letter-spacing:.04em\">総丈 90.5〜109cm（Mサイズ）</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "r3",
+    "says": "トール",
+    "why": "言った丈を、足もとを同じ位置にして替える＝丈だけが伸びる",
+    "at": [
+     "ev",
+     "tal"
+    ],
+    "cam": {
+     "z": [
+      1.02,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        361,
+        376,
+        158,
+        421
+       ],
+       "x": 540,
+       "y": 958.4,
+       "w": 360
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">丈は、4つ</span><span style=\"display:block;font-size:40px;margin-top:16px;letter-spacing:.04em\">総丈 90.5〜109cm（Mサイズ）</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "r4",
+    "says": "超トール",
+    "why": "山場：4つの丈が揃う（店の写真。152・157・162・166cm の人）",
+    "at": [
+     "ev",
+     "cho"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a2.jpg",
+       "box": [
+        0,
+        401,
+        160,
+        396
+       ],
+       "x": 150,
+       "y": 930.6,
+       "w": 250
+      },
+      {
+       "img": "a2.jpg",
+       "box": [
+        180,
+        389,
+        159,
+        408
+       ],
+       "x": 410,
+       "y": 919.2,
+       "w": 250
+      },
+      {
+       "img": "a2.jpg",
+       "box": [
+        361,
+        376,
+        158,
+        421
+       ],
+       "x": 670,
+       "y": 906.9,
+       "w": 250
+      },
+      {
+       "img": "a2.jpg",
+       "box": [
+        540,
+        365,
+        160,
+        432
+       ],
+       "x": 930,
+       "y": 902.5,
+       "w": 250
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">丈は、4つ</span><span style=\"display:block;font-size:40px;margin-top:16px;letter-spacing:.04em\">総丈 90.5〜109cm（Mサイズ）</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "sa",
+    "says": "身長",
+    "why": "148cm の人が4本はき比べた写真",
+    "at": [
+     "t0",
+     "S3"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.12
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        26,
+        155,
+        648,
+        408
+       ],
+       "x": 540,
+       "y": 789.4,
+       "w": 955
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:80px;line-height:1.35;white-space:nowrap\">148cmのスタッフ</span>",
+     "y": 250,
+     "ink": true
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "sb",
+    "says": "スタッフは",
+    "why": "ひざから下だけを2枚並べる（赤い枠＝店のスタッフが選んだ印）",
+    "at": [
+     "ev",
+     "s3a"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        188,
+        155,
+        166,
+        43
+       ],
+       "x": 290,
+       "y": 585.6,
+       "w": 420
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        188,
+        368,
+        166,
+        150
+       ],
+       "x": 290,
+       "y": 830.2,
+       "w": 420
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        512,
+        160,
+        159,
+        43
+       ],
+       "x": 790,
+       "y": 583.2,
+       "w": 420
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        512,
+        364,
+        159,
+        150
+       ],
+       "x": 790,
+       "y": 837.9,
+       "w": 420
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:80px;line-height:1.35;white-space:nowrap\">148cmのスタッフ</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "sc",
+    "says": "ショート",
+    "why": "答えの言葉と一緒に、見出しが替わって寄る",
+    "at": [
+     "ev",
+     "s3b"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.085
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a3.jpg",
+       "box": [
+        188,
+        155,
+        166,
+        43
+       ],
+       "x": 290,
+       "y": 559.1,
+       "w": 470
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        188,
+        368,
+        166,
+        150
+       ],
+       "x": 290,
+       "y": 832.7,
+       "w": 470
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        512,
+        160,
+        159,
+        43
+       ],
+       "x": 790,
+       "y": 556.4,
+       "w": 470
+      },
+      {
+       "img": "a3.jpg",
+       "box": [
+        512,
+        364,
+        159,
+        150
+       ],
+       "x": 790,
+       "y": 841.3,
+       "w": 470
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">ショート丈</span><span style=\"display:block;font-size:40px;margin-top:10px;letter-spacing:.04em\">右は、レギュラー丈</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "la",
+    "says": "168センチ",
+    "why": "168cm の人が4本はき比べた写真",
+    "at": [
+     "t0",
+     "S4"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.12
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        26,
+        1229,
+        648,
+        408
+       ],
+       "x": 540,
+       "y": 789.4,
+       "w": 955
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:80px;line-height:1.35;white-space:nowrap\">168cmのスタッフ</span>",
+     "y": 250,
+     "ink": true
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "lb",
+    "says": "スタッフは",
+    "why": "ひざから下だけを2枚並べる（赤い枠＝店のスタッフが選んだ印）",
+    "at": [
+     "ev",
+     "s4a"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.03
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        30,
+        1237,
+        157,
+        43
+       ],
+       "x": 290,
+       "y": 582.5,
+       "w": 420
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        30,
+        1441,
+        157,
+        150
+       ],
+       "x": 290,
+       "y": 840.4,
+       "w": 420
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        347,
+        1230,
+        168,
+        43
+       ],
+       "x": 790,
+       "y": 586.2,
+       "w": 420
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        347,
+        1445,
+        168,
+        150
+       ],
+       "x": 790,
+       "y": 827.5,
+       "w": 420
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:80px;line-height:1.35;white-space:nowrap\">168cmのスタッフ</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "lc",
+    "says": "超トール",
+    "why": "答えの言葉と一緒に、見出しが替わって寄る",
+    "at": [
+     "ev",
+     "s4b"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.085
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a4.jpg",
+       "box": [
+        30,
+        1237,
+        157,
+        43
+       ],
+       "x": 290,
+       "y": 555.6,
+       "w": 470
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        30,
+        1441,
+        157,
+        150
+       ],
+       "x": 290,
+       "y": 844.5,
+       "w": 470
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        347,
+        1230,
+        168,
+        43
+       ],
+       "x": 790,
+       "y": 559.9,
+       "w": 470
+      },
+      {
+       "img": "a4.jpg",
+       "box": [
+        347,
+        1445,
+        168,
+        150
+       ],
+       "x": 790,
+       "y": 830.2,
+       "w": 470
+      }
+     ]
+    },
+    "tag": {
+     "s": "<span style=\"font-size:92px;line-height:1.35;white-space:nowrap\">超トール丈</span><span style=\"display:block;font-size:40px;margin-top:10px;letter-spacing:.04em\">左は、トール丈</span>",
+     "y": 250,
+     "ink": true
+    }
+   },
+   {
+    "id": "v0",
+    "says": "そのまま着用できる",
+    "why": "声の人が買った色と同じ、ワンウォッシュ。裾がアプリの部品に隠れない高さまで写真を上げる",
+    "at": [
+     "t0",
+     "S5"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a5.jpg",
+       "box": [
+        70,
+        262,
+        430,
+        573
+       ],
+       "x": 540,
+       "y": 720,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "id": "v1",
+    "says": "身長、150センチの人の声",
+    "why": "もう1色（同じ商品）",
+    "at": [
+     "ev",
+     "koe"
+    ],
+    "cam": {
+     "z": [
+      1.05,
+      1.0
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a1.jpg",
+       "box": [
+        10,
+        250,
+        430,
+        573
+       ],
+       "x": 540,
+       "y": 720,
+       "w": 1080
+      }
+     ]
+    }
+   },
+   {
+    "id": "w0",
+    "says": "冬は",
+    "why": "極暖タイプの裏地（販売ページの「全面トリコット仕立て」の写真）",
+    "at": [
+     "t0",
+     "S6"
+    ],
+    "cam": {
+     "z": [
+      1.0,
+      1.08
+     ],
+     "over": 1.0,
+     "snap": 0
+    },
+    "lay": {
+     "ground": "#FFFFFF",
+     "flat": true,
+     "still": true,
+     "items": [
+      {
+       "img": "a7.jpg",
+       "box": [
+        150,
+        278,
+        550,
+        318
+       ],
+       "x": 540,
+       "y": 960,
+       "w": 1080
+      }
+     ]
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      0,
+      -1
+     ]
+    }
+   },
+   {
+    "id": "e0",
+    "says": "切る前に",
+    "why": "締め：最初の問いへの答え。濃い紺の上に白い字",
+    "at": [
+     "t0",
+     "S7"
+    ],
+    "plate": {
+     "img": "a6.jpg",
+     "crop": [
+      205,
+      0,
+      440,
+      782
+     ],
+     "focal": [
+      0.5,
+      0.5
+     ]
+    },
+    "cam": {
+     "z": [
+      1.0,
+      1.05
+     ],
+     "over": 1.0
+    },
+    "tin": {
+     "fx": "whip",
+     "dur": 0.3,
+     "dir": [
+      1,
+      0
+     ]
+    }
+   }
+  ]
+ }
+}
