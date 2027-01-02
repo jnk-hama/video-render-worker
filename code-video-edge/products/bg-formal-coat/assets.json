@@ -1,0 +1,110 @@
+{
+ "_comment": "素材の取り方（edge-video.yml）。映画のカメラの型 lux：商品は販売ページの実物の写真と奥行きだけ。実行時に取り、ここには置かない",
+ "asp_images": [
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-4.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-2.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-15.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-14.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-18.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-5.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-9.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-6.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-8.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-19.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-13.jpg",
+  "https://image.rakuten.co.jp/b-galleryshop/cabinet/2025_itemimg/70717-5/70717-5-17.jpg"
+ ],
+ "depth": true,
+ "lines": [
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "急なお葬式。黒いコート、ありますか？",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "レビューにも、急に葬儀が決まり、の声。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "このコートは、中のライナーが。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ボタンで、外せます。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "寒い日は、付けて。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "春と秋は、外して。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "衿の形は、ふたつから。",
+   "speed": 1.2,
+   "pause": 0.1
+  },
+  {
+   "engine": "voicevox",
+   "speaker": "WhiteCUL",
+   "style": "ノーマル",
+   "text": "ビーギャラリーの、フォーマルコート。リンクは、プロフィールから。",
+   "speed": 1.2,
+   "pause": 0.1
+  }
+ ],
+ "music": [
+  {
+   "file": "160ce988ba5d_0.m4a",
+   "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+   "meta": {
+    "q": "soft cinematic piano",
+    "slug": "160ce988ba5d_0",
+    "license": "by",
+    "attribution_required": true,
+    "creator": "Ehma",
+    "title": "Les épaules légères",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "foreign_landing_url": "https://www.jamendo.com/track/1687399",
+    "url": "https://prod-1.storage.jamendo.com/?trackid=1687399&format=mp32",
+    "source": "jamendo",
+    "attribution": "\"Les épaules légères\" by Ehma is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "duration": 142000,
+    "fetched_at": "2026-12-15T22:09:10Z"
+   }
+  }
+ ],
+ "prep": [
+  [
+   "all"
+  ]
+ ]
+}
