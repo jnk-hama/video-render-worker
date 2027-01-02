@@ -52,6 +52,8 @@ case("全部が画面いっぱい", lambda: q.size(SZ(None, None, None)), "", Tr
 case("小さい写真ばかり", lambda: q.size(SZ(None, 500, 500, 500)), "c1"); case("最初の1カットが小さい", lambda: q.size(SZ(600, *[None] * 9)), "31%"); case("写真のカットが無い", lambda: q.size(SZ()), "読めない")
 case("一部と書いてある", lambda: q.counts(edit(lambda p, s, b: (s[2].update(lay=lay(3, True)), b[1].update(sub="全5色の一部")))), "", True)
 case("キッチンの頭が写真", lambda: q.opening(edit(lambda p, s, b: s[0].update(plate={"img": "a.png"}))), "a")
+FU = lambda **c: edit(lambda p, s, b: (p.update(product_key="fuku"), s[0].pop("plate"), s[0].update(c)))
+case("服の頭が商品の写真", lambda: q.opening(FU(plate={"img": "a.png"})), "", True); case("服の頭が借り物の映像", lambda: q.opening(FU(plate={"seq": "x"})), "商品の写真"); case("服の頭が並べた写真", lambda: q.opening(FU(lay=lay(2, False))), "商品の写真")
 row = lambda k, v, look="語りの字幕": dict(zip(("key", "構成", "始まり", "証拠", "終わり", "曲", "見せ方"), (k, *v, look)))   # 直近の動画と同じ作り（#452・#453）
 PV = edit(lambda p, s, b: p.update(score={"music": {"file": "m"}})); OLD = [row("p1", "abcdx"), row("p2", "efghy"), row("p3", "ijklz")]; ME = row("yt-test", "nabcm"); QA = lambda *e: [row(f"p{i}", (f"{i}", f"{i}", f"{i}", x, f"{i}")) for i, x in enumerate(e)]
 SERIF = edit(lambda p, s, b: (p.update(score={"music": {"file": "m"}}), p["kinetic"].update(look="serif"))); RATE = edit(lambda p, s, b: (p.update(score={"music": {"file": "m"}}), b[1].update(rating="4.6")))

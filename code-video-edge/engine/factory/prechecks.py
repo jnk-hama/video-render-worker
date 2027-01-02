@@ -172,9 +172,11 @@ def size(P, W=1080, H=1920, G=12):
 
 
 def opening(P):
-    """キッチン（product_key が yt-）の最初の1カットは実写の映像（plate.seq）。伸びた台所の動画16本は全部動きから始まり、うちの5本は全部止まった写真から始まっていた（#442・12/29）。服は写真だけの型もあるので見ない"""
-    s = P["kinetic"]["shots"][0]
-    return {"ok": bool((s.get("plate") or {}).get("seq")), "最初のカット": s["id"], "直し方": "最初のカットを手元の実写（plate.seq）にする"}
+    """最初の1カット。キッチン（product_key が yt-）は実写の映像（plate.seq）：伸びた台所の動画16本は全部動きから始まっていた（#442）。
+    服と小物は、商品の写真1枚を画面いっぱい（plate.img）：そう始めた6本は YouTube で 493〜1,076回（真ん中 約1,000）、
+    並べた写真や借り物の映像で始めた6本は 86〜1,019回（真ん中 174）だった（2027-01-02・#459。原因と決まったわけではない）"""
+    s = P["kinetic"]["shots"][0]; p = s.get("plate") or {}; yt = P["product_key"].startswith("yt-")
+    return {"ok": bool(p.get("seq") if yt else p.get("img") and not s.get("lay")), "最初のカット": s["id"], "直し方": "手元の実写（plate.seq）にする" if yt else "商品の写真1枚を画面いっぱい（plate.img）にして、最初のコマからカメラを動かす"}
 
 
 if __name__ == "__main__":
@@ -188,7 +190,7 @@ if __name__ == "__main__":
         R["番号に店の名前がある"] = named(P)
         if P.get("template") == "lux": R["写真の大きさ"] = size(P)
         with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])), "../../../../docs/growth/patterns.csv"), encoding="utf-8") as f: R["構成が続いていない"] = variety(P, list(csv.DictReader(f)))
-        if P["product_key"].startswith("yt-"): R["最初の1コマから動く"] = opening(P)
+        if P.get("template") == "lux": R["最初の1カット"] = opening(P)
         if (P.get("kinetic") or {}).get("native") and len(C) < 1: sys.exit("カットが1つも読めない（読まずに合格にしない）")
     for k, v in R.items(): print("ok" if v["ok"] else "NG", k, "" if v["ok"] else json.dumps({a: b for a, b in v.items() if a != "ok"}, ensure_ascii=False))
     sys.exit(0 if all(v["ok"] for v in R.values()) else 1)
